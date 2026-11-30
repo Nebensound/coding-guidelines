@@ -1,6 +1,6 @@
 //! Tests of `markdown`: what the generator reads from a text.
 
-use xtask::markdown::{LongForm, Reference, Shape, line, scan};
+use xtask::markdown::{Block, LongForm, Reference, Shape, line, scan};
 
 fn reference(range: std::ops::Range<usize>, label: &str, shape: Shape) -> Reference {
     Reference {
@@ -123,4 +123,26 @@ fn names_a_long_form_inside_a_list_a_quote_or_another_html_block() {
     let scan = scan(text);
     assert!(scan.long_forms.is_empty(), "{:?}", scan.long_forms);
     assert_eq!(scan.misplaced_long_forms, [33, 57, 79]);
+}
+
+#[test]
+fn names_every_block_at_the_top_level() {
+    let text = "# Title\n\nSummary.\n\n## Part\n\n<!-- item: R0001 -->\n\n<!-- note -->\n\n- list\n\n---\n";
+    let kinds: Vec<_> = scan(text)
+        .blocks
+        .into_iter()
+        .map(|(_, kind)| kind)
+        .collect();
+    assert_eq!(
+        kinds,
+        [
+            Block::Title,
+            Block::Paragraph,
+            Block::Heading,
+            Block::LongForm,
+            Block::Html,
+            Block::Other,
+            Block::Other
+        ]
+    );
 }

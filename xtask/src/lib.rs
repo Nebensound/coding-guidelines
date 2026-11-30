@@ -93,7 +93,8 @@ enum CheckTask {
     /// the wrong place, an item file that does not read as its kind, a
     /// reference or long form to an item that does not exist or that is not
     /// written as the model writes it, a long form that does not stand on a
-    /// line of its own at the top level of a page source, a long form or a
+    /// line of its own at the top level of a page source, text that follows
+    /// a long form without a heading of its own, a long form or a
     /// relative link in the text of an item, a group whose `rules` or
     /// `groups` name an item that does not exist or that includes itself, an
     /// item set in with headings below level 6, a heading in the text of an

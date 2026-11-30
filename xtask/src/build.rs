@@ -9,7 +9,7 @@
 use crate::finding::Finding;
 use crate::id::Id;
 use crate::item::{Body, Item, Rule, Status};
-use crate::markdown::{self, Scan, Shape};
+use crate::markdown::{self, Block, Scan, Shape};
 use crate::repository::{ITEM_PAGES, PAGES, Repository, SOURCES};
 use std::collections::{BTreeMap, BTreeSet};
 use std::ops::Range;
@@ -225,6 +225,26 @@ impl<'a> Page<'a> {
                  other HTML block"
                     .to_owned(),
             );
+        }
+        let mut after_long_form = false;
+        for &(start, kind) in &scan.blocks {
+            match kind {
+                Block::LongForm => after_long_form = true,
+                Block::Title | Block::Heading => after_long_form = false,
+                Block::Html => {}
+                Block::Paragraph | Block::Other => {
+                    if after_long_form {
+                        self.report(
+                            origin,
+                            start,
+                            "follows a long form and would read as part of the item set in \
+                             there; give it a heading of its own"
+                                .to_owned(),
+                        );
+                    }
+                    after_long_form = false;
+                }
+            }
         }
         for long in &scan.long_forms {
             let start = long.range.start;

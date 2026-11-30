@@ -437,6 +437,7 @@ fn names_every_reference_that_does_not_resolve() {
             "pages-src/index.md:3: refers to D0001, which does not exist",
             "pages-src/index.md:3: refers to R0009, which does not exist",
             "pages-src/index.md:7: a long form stands on a line of its own, outside any paragraph, list, quote or other HTML block",
+            "pages-src/index.md:7: follows a long form and would read as part of the item set in there; give it a heading of its own",
             "pages-src/index.md:9: is no long form as the model writes it: `<!-- item: R0042 -->`",
             "pages-src/index.md:11: `X1` is not written as an identifier, such as `R0042`",
             "pages-src/index.md:13: refers to P0009, which does not exist",
@@ -506,7 +507,8 @@ fn holds_every_page_source_to_its_start() {
     assert_eq!(
         fixture.findings(),
         [
-            "pages-src/index.md: does not start with its title, a top-level heading, followed by its summary, a paragraph"
+            "pages-src/index.md: does not start with its title, a top-level heading, followed by its summary, a paragraph",
+            "pages-src/index.md:3: follows a long form and would read as part of the item set in there; give it a heading of its own",
         ]
     );
     assert_eq!(
@@ -633,5 +635,21 @@ fn keeps_the_list_of_fields_tight_while_no_value_spans_paragraphs() {
             "- `addressee`: `change`\n- `applies-when`: A change adds code\n  over two lines.\n- `existing`: `on-touch`\n"
         ),
         "a value over two lines in one paragraph keeps the list tight"
+    );
+}
+
+#[test]
+fn names_text_that_follows_a_long_form_without_a_heading() {
+    let fixture = Fixture::new();
+    fixture.file("rules/R0001.yaml", &rule("one", "")).file(
+        "pages-src/index.md",
+        "# Start\n\nSummary.\n\n<!-- item: R0001 -->\n\n<!-- item: R0001 -->\n\n<!-- a note -->\n\nA connecting sentence.\n\n## Next\n\nText under its own heading.\n\n<!-- item: R0001 -->\n\n- a list\n",
+    );
+    assert_eq!(
+        fixture.findings(),
+        [
+            "pages-src/index.md:11: follows a long form and would read as part of the item set in there; give it a heading of its own",
+            "pages-src/index.md:19: follows a long form and would read as part of the item set in there; give it a heading of its own",
+        ]
     );
 }

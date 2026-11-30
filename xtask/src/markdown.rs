@@ -56,9 +56,29 @@ pub struct Scan {
     pub headings: Vec<(usize, u8)>,
     /// The destination of every link that is not a reference.
     pub links: Vec<String>,
+    /// The start and the kind of every block at the top level, in order.
+    pub blocks: Vec<(usize, Block)>,
     /// Whether the text starts with a top-level heading followed by a
     /// paragraph.
     pub starts_with_title_and_summary: bool,
+}
+
+/// What kind of block stands at the top level of a text, as far as the
+/// generator cares.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Block {
+    /// A heading of the top level.
+    Title,
+    /// A heading of a lower level.
+    Heading,
+    /// A paragraph.
+    Paragraph,
+    /// An HTML comment meant as a long form.
+    LongForm,
+    /// Any other HTML block, which shows nothing on the page.
+    Html,
+    /// Anything else: a list, a quote, a code block, a table or a rule.
+    Other,
 }
 
 /// Reads `text`.
@@ -70,12 +90,12 @@ pub fn scan(text: &str) -> Scan {
     let parser = Parser::new_with_broken_link_callback(text, Options::empty(), Some(callback));
     let mut scan = Scan::default();
     let mut depth = 0_usize;
-    let mut blocks = Vec::new();
     for (event, range) in parser.into_offset_iter() {
         match event {
             Event::Start(tag) => {
                 if depth == 0 {
-                    blocks.push(block(&tag));
+                    let kind = block(&tag, &text[range.clone()]);
+                    scan.blocks.push((range.start, kind));
                 }
                 depth += 1;
                 match tag {
@@ -98,15 +118,17 @@ pub fn scan(text: &str) -> Scan {
                 }
             }
             Event::End(_) => depth -= 1,
-            Event::Rule if depth == 0 => blocks.push(Block::Other),
+            Event::Rule if depth == 0 => scan.blocks.push((range.start, Block::Other)),
             Event::InlineHtml(html) if names_item_anywhere(&html) => {
                 scan.misplaced_long_forms.push(range.start);
             }
             _ => {}
         }
     }
-    scan.starts_with_title_and_summary =
-        matches!(blocks.as_slice(), [Block::Title, Block::Paragraph, ..]);
+    scan.starts_with_title_and_summary = matches!(
+        scan.blocks.as_slice(),
+        [(_, Block::Title), (_, Block::Paragraph), ..]
+    );
     scan
 }
 
@@ -116,21 +138,17 @@ pub fn line(text: &str, offset: usize) -> usize {
     text[..offset].matches('\n').count() + 1
 }
 
-/// What kind of block starts at the top level, as far as the start of a page
-/// source matters.
-enum Block {
-    Title,
-    Paragraph,
-    Other,
-}
-
-fn block(tag: &Tag<'_>) -> Block {
+/// The kind of the top-level block that `tag` starts; `written` is its text.
+fn block(tag: &Tag<'_>, written: &str) -> Block {
     match tag {
         Tag::Heading {
             level: HeadingLevel::H1,
             ..
         } => Block::Title,
+        Tag::Heading { .. } => Block::Heading,
         Tag::Paragraph => Block::Paragraph,
+        Tag::HtmlBlock if comment_names_item(written) => Block::LongForm,
+        Tag::HtmlBlock => Block::Html,
         _ => Block::Other,
     }
 }

@@ -236,7 +236,9 @@ everywhere (the field is absent)   own and foreign together
   short form and, at each place where an item stands in full, the long form.
 - The long form is an HTML comment on a line of its own, `<!-- item: R0042 -->`,
   at the top level of the page source, outside any list, quote or other HTML
-  block. It sets the whole item in.
+  block. It sets the whole item in. What follows a long form is another long
+  form or a heading: text right after it would read as part of the item's last
+  section, so it fails the check.
 - The finished page (`pages/<name>.md`) is written by a generator only: a first
   line that names its source, then the text of the source, title and summary
   included, with each short form resolved to a link and each long form
