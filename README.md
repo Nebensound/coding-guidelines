@@ -5,14 +5,12 @@ public repositories can follow and cite them.
 
 <!-- TODO(#7): drop "still being filled" from the notice; #7 moves the last content. -->
 <!-- TODO(#12): drop the permanent address from the notice; #12 publishes the site that answers it. -->
-<!-- TODO(#11): drop the generator and its checks from the notice; #11 adds them. -->
 <!-- TODO(#8): drop the tagged versions from the notice; #8 calls the pipeline that gives them out. -->
 <!-- TODO(#8): drop the sentence on 0.1.0; #8 declares the repository's own types to the pipeline. -->
 
 > **Notice:** This repository is still being filled. The permanent address of a
-> rule, the generator of the reading pages and its checks, and the tagged
-> versions do not exist yet. Once versions are given out, the guidelines stay
-> below `0.1.0` until the version numbers read the types of
+> rule and the tagged versions do not exist yet. Once versions are given out,
+> the guidelines stay below `0.1.0` until the version numbers read the types of
 > [The title of a pull request](#the-title-of-a-pull-request).
 
 The guidelines are a catalogue of rules, modelled on the rule catalogue of a
@@ -244,7 +242,8 @@ everywhere (the field is absent)   own and foreign together
   which is the `statement` of a rule or a principle, the `term` of a definition
   in bold with a colon followed by its `meaning`, or the `purpose` of a group;
   then every other field it sets, as a list in the order the fields sections of
-  this README name them, a value as code and a text as text; then its
+  this README name them, a value as code, a text as text and an identifier as
+  its short form; then its
   `explanation`, `rationale` and `examples` under the headings `Explanation`,
   `Rationale` and `Examples`, one level lower.
 - The long form of a group, `<!-- item: G0002 -->`, sets the whole group in at
@@ -259,8 +258,9 @@ everywhere (the field is absent)   own and foreign together
   the generator: a first line that names the file of the item, then the item
   with its identifier and name as the top-level heading. The page of a rule, a
   definition or a principle shows the item as its long form sets it in. The
-  page of a group shows its `purpose`, the groups it includes as references
-  and, below them, its resolved set of rules, each rule in the short form. The
+  page of a group shows its `purpose` and its fields, the groups it includes as
+  references under the heading `Groups` and, below them, its resolved set of
+  rules under the heading `Rules`, each rule in the short form. The
   short form links to this page. Once the site exists, the permanent address of
   a rule shows the rule's own page.
 - The start page is `pages-src/index.md`, generated as `pages/index.md`. Every
@@ -272,7 +272,9 @@ everywhere (the field is absent)   own and foreign together
   found there, and the finding names the page. markdownlint also reads the page
   sources, with one rule switched off for `pages-src/` only: the one on
   undefined reference labels (MD052), because there a short form is a link
-  label without a definition until the generator resolves it.
+  label without a definition until the generator resolves it. Its rule on
+  duplicate headings (MD024) holds among siblings only, since every rule set in
+  brings its own `Rationale`.
 - Every active rule stands in full, by the long form of the rule or of a group
   that holds it, on at least one reading page, so a person who reads the pages
   has read every rule in the wording the files hold.
@@ -549,14 +551,12 @@ The resulting page, `pages/testing.md`, written by the generator:
 
 How a change is tested and what the tests must cover.
 
-Tests show that a change does what it claims.
-[R0042 (coverage-gate)](items/R0042.md) says how much of the code they must
-reach.
+Tests show that a change does what it claims. [R0042 (coverage-gate)](items/R0042.md) says how much of the
+code they must reach.
 
 ## R0042 (coverage-gate)
 
-A change covers every line of code it adds or changes with a
-[test](items/D0007.md).
+A change covers every line of code it adds or changes with a [test](items/D0007.md).
 
 - `level`: `required`
 - `status`: `active`
