@@ -86,8 +86,8 @@ pub fn load(root: &Path) -> Result<Repository, Error> {
 }
 
 /// The generated pages as they lie in the repository, by their path relative
-/// to the root: every Markdown file in `pages/` but its README, and every one
-/// in `pages/items/`.
+/// to the root: every Markdown file in `pages/` and `pages/items/` but the
+/// README of each folder.
 ///
 /// # Errors
 ///
@@ -97,7 +97,7 @@ pub fn pages(root: &Path) -> Result<BTreeMap<String, String>, Error> {
     for folder in [PAGES, ITEM_PAGES] {
         for entry in entries(&root.join(folder))? {
             let path = format!("{folder}/{}", entry.name);
-            if entry.file && is_markdown(&entry.name) && path != format!("{PAGES}/{README}") {
+            if entry.file && is_markdown(&entry.name) && entry.name != README {
                 let text = read(&root.join(&path))?;
                 pages.insert(path, text);
             }
@@ -156,8 +156,9 @@ struct Entry {
     file: bool,
 }
 
-/// The entries of `folder`, sorted by name; none when the folder does not
-/// exist.
+/// The entries of `folder`, sorted by name, without hidden ones such as the
+/// `.DS_Store` of macOS or the swap file of an editor; none when the folder
+/// does not exist.
 fn entries(folder: &Path) -> Result<Vec<Entry>, Error> {
     if !folder.exists() {
         return Ok(Vec::new());
@@ -167,6 +168,7 @@ fn entries(folder: &Path) -> Result<Vec<Entry>, Error> {
         .map_err(fail("list", folder))?;
     let mut entries: Vec<_> = found
         .into_iter()
+        .filter(|entry| !entry.file_name().to_string_lossy().starts_with('.'))
         .map(|entry| Entry {
             name: entry.file_name().to_string_lossy().into_owned(),
             file: entry.path().is_file(),

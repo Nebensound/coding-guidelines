@@ -49,9 +49,9 @@ pub struct Scan {
     pub references: Vec<Reference>,
     /// Every long form, in order.
     pub long_forms: Vec<LongForm>,
-    /// Where a long form stands inside other text instead of on a line of its
-    /// own.
-    pub inline_long_forms: Vec<usize>,
+    /// Where a long form stands anywhere but on a line of its own at the top
+    /// level: inside a paragraph, a list, a quote or another HTML block.
+    pub misplaced_long_forms: Vec<usize>,
     /// The start and the level of every heading, in order.
     pub headings: Vec<(usize, u8)>,
     /// The destination of every link that is not a reference.
@@ -87,9 +87,11 @@ pub fn scan(text: &str) -> Scan {
                     } => link(&mut scan, text, range, link_type, dest_url.into_string()),
                     Tag::HtmlBlock => {
                         let written = &text[range.clone()];
-                        if comment_names_item(written) {
+                        if depth == 1 && comment_names_item(written) {
                             let label = exact_label(written);
                             scan.long_forms.push(LongForm { range, label });
+                        } else if names_item_anywhere(written) {
+                            scan.misplaced_long_forms.push(range.start);
                         }
                     }
                     _ => {}
@@ -97,8 +99,8 @@ pub fn scan(text: &str) -> Scan {
             }
             Event::End(_) => depth -= 1,
             Event::Rule if depth == 0 => blocks.push(Block::Other),
-            Event::InlineHtml(html) if comment_names_item(&html) => {
-                scan.inline_long_forms.push(range.start);
+            Event::InlineHtml(html) if names_item_anywhere(&html) => {
+                scan.misplaced_long_forms.push(range.start);
             }
             _ => {}
         }
@@ -185,6 +187,12 @@ fn comment_names_item(html: &str) -> bool {
     html.trim_start()
         .strip_prefix("<!--")
         .is_some_and(|rest| rest.trim_start().starts_with("item:"))
+}
+
+/// Whether any HTML comment in `html` is meant as a long form.
+fn names_item_anywhere(html: &str) -> bool {
+    html.match_indices("<!--")
+        .any(|(start, _)| comment_names_item(&html[start..]))
 }
 
 /// The identifier of a long form written exactly as `<!-- item: R0042 -->`.

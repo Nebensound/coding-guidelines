@@ -192,16 +192,49 @@ fn fails_with_two_when_it_cannot_read_or_write() {
 }
 
 #[test]
-fn runs_as_a_program_from_the_repository_root() {
+fn runs_as_a_program_on_the_repository_that_holds_it() {
+    let elsewhere = tempfile::tempdir().unwrap_or_else(|error| panic!("{error}"));
     let output = Command::new(env!("CARGO_BIN_EXE_xtask"))
-        .arg("--help")
+        .args(["check", "model"])
+        .current_dir(elsewhere.path())
         .env("NO_COLOR", "1")
         .output()
         .unwrap_or_else(|error| panic!("the program starts: {error}"));
-    assert_eq!(output.status.code(), Some(0));
-    let help = String::from_utf8_lossy(&output.stdout);
-    assert!(
-        help.starts_with("The tasks of the coding guidelines."),
-        "{help}"
+    let summary = String::from_utf8_lossy(&output.stderr);
+    assert_eq!(
+        (output.status.code(), summary.as_ref()),
+        (Some(0), "check model: the model holds\n"),
+        "it checks this repository wherever it is started"
+    );
+}
+
+#[test]
+fn passes_a_changed_wording_and_fails_a_removed_rule_file() {
+    let fixture = sound();
+    run(fixture.root(), &["gen", "pages"]);
+    fixture.file(
+        "rules/R0001.yaml",
+        &rule("one", "").replace("Why one holds.", "Why one holds, reworded."),
+    );
+    assert_eq!(
+        run(fixture.root(), &["check", "pages"]).0,
+        1,
+        "the pages are stale"
+    );
+    assert_eq!(run(fixture.root(), &["gen", "pages"]).0, 0);
+    assert_eq!(
+        run(fixture.root(), &["check", "--all"]).0,
+        0,
+        "the changed wording passes"
+    );
+    fixture.remove("rules/R0001.yaml");
+    assert_eq!(
+        run(fixture.root(), &["check", "model"]),
+        (
+            1,
+            "pages-src/index.md:5: refers to R0001, which does not exist\n".to_owned(),
+            "check model: 1 finding\n".to_owned()
+        ),
+        "a removed rule file fails where the page sets it in"
     );
 }

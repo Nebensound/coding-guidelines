@@ -174,6 +174,9 @@ code block the same characters are text, not a reference.
 
 - The short form may stand in every field of an item that holds text, except
   `name` and `term`, and in page sources.
+- An item stands on pages in different folders, its own page and the reading
+  pages, so any other link in the text of an item is an absolute URL. A relative
+  link there fails the check.
 - A `statement`, of a rule or of a principle, stays one plain sentence. The
   short form is the only Markdown it may carry besides code spans, so that a
   rule can link the terms it uses to the definitions that fix them. The schema
@@ -231,8 +234,9 @@ everywhere (the field is absent)   own and foreign together
   fails the check. Nothing else describes a page: it has no scope and no level.
   After the summary come headings, connecting sentences, references in the
   short form and, at each place where an item stands in full, the long form.
-- The long form is an HTML comment on a line of its own, `<!-- item: R0042 -->`.
-  It sets the whole item in.
+- The long form is an HTML comment on a line of its own, `<!-- item: R0042 -->`,
+  at the top level of the page source, outside any list, quote or other HTML
+  block. It sets the whole item in.
 - The finished page (`pages/<name>.md`) is written by a generator only: a first
   line that names its source, then the text of the source, title and summary
   included, with each short form resolved to a link and each long form
@@ -253,7 +257,12 @@ everywhere (the field is absent)   own and foreign together
   the included groups in the order of `groups`, each under a heading of its own
   with its rules, then the group's own `rules`. A rule that already stands on
   the same page, by itself or through another group, is not set in a second
-  time: its place shows the short form, a link to where it stands.
+  time: its place shows a heading of its identifier and name followed by
+  `, set in above`, and a link to where it stands.
+- Markdown has six levels of headings, and a long form set in below the sixth
+  fails the check. A group that includes a group puts the sections of their
+  rules three levels below its own heading, so a group with included groups is
+  set in close to the title of a page.
 - Every item has a page of its own, `pages/items/<identifier>.md`, written by
   the generator: a first line that names the file of the item, then the item
   with its identifier and name as the top-level heading. The page of a rule, a

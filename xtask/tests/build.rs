@@ -164,17 +164,27 @@ examples: |
 The full rule holds.
 
 - `level`: `required`
+
 - `status`: `active`
+
 - `addressee`: `change`
+
 - `languages`: `rust`, `python`
+
 - `repositories`: `own`
+
 - `applies-when`: A change adds code.
 
   Or changes it.
+
 - `except`: Generated code, see [R0002 (other)](R0002.md).
+
 - `existing`: `on-touch`
+
 - `enforced-by`: `review`
+
 - `principles`: [P0001 (once)](P0001.md)
+
 - `next`: from `2.0.0`, `level`: `required`, `existing`: `required`
 
 ## Rationale
@@ -308,7 +318,9 @@ Before a merge.
 
 - `status`: `active`
 
-[R0002 (second)](#r0002-second)
+##### R0002 (second), set in above
+
+It stands in full at [R0002 (second)](#r0002-second).
 
 ##### R0001 (first)
 
@@ -324,7 +336,9 @@ The first rule holds.
 
 Why first holds.
 
-[R0001 (first)](#r0001-first)
+#### R0001 (first), set in above
+
+It stands in full at [R0001 (first)](#r0001-first).
 "
     );
 }
@@ -422,7 +436,7 @@ fn names_every_reference_that_does_not_resolve() {
             "pages-src/index.md:3: `[R0001][]` is no reference of the model; write `[R0001]` or `[some words][R0001]`",
             "pages-src/index.md:3: refers to D0001, which does not exist",
             "pages-src/index.md:3: refers to R0009, which does not exist",
-            "pages-src/index.md:7: a long form stands on a line of its own",
+            "pages-src/index.md:7: a long form stands on a line of its own, outside any paragraph, list, quote or other HTML block",
             "pages-src/index.md:9: is no long form as the model writes it: `<!-- item: R0042 -->`",
             "pages-src/index.md:11: `X1` is not written as an identifier, such as `R0042`",
             "pages-src/index.md:13: refers to P0009, which does not exist",
@@ -458,7 +472,9 @@ fn links_a_rule_set_in_twice_on_a_page_to_where_it_stands() {
     );
     let page = fixture.page("pages/index.md");
     assert!(
-        page.ends_with("Why once holds.\n\n[R0001 (once)](#r0001-once)\n\nAfter.\n"),
+        page.ends_with(
+            "Why once holds.\n\n## R0001 (once), set in above\n\nIt stands in full at [R0001 (once)](#r0001-once).\n\nAfter.\n"
+        ),
         "{page}"
     );
 }
@@ -585,4 +601,37 @@ fn keeps_the_findings_of_reading() {
     let fixture = Fixture::new();
     fixture.file("rules/R0001.yaml", "name: broken\n");
     assert_eq!(fixture.findings().len(), 1);
+}
+
+#[test]
+fn names_a_relative_link_in_the_text_of_an_item() {
+    let fixture = Fixture::new();
+    fixture.file(
+        "definitions/D0001.yaml",
+        "name: d\nterm: d\nstatus: active\nmeaning: |\n  See [the schema](../schemas/rule.json), [the web](https://example.org) and [mail](mailto:a@example.org).\n",
+    );
+    assert_eq!(
+        fixture.findings(),
+        [
+            "definitions/D0001.yaml: `meaning`: links to `../schemas/rule.json`; a link in the text of an item is a reference or an absolute URL, since the item stands on pages in different folders"
+        ]
+    );
+}
+
+#[test]
+fn keeps_the_list_of_fields_tight_while_no_value_spans_paragraphs() {
+    let fixture = Fixture::new();
+    fixture.file(
+        "rules/R0001.yaml",
+        &rule(
+            "tight",
+            "applies-when: |\n  A change adds code\n  over two lines.\n",
+        ),
+    );
+    assert!(
+        fixture.page("pages/items/R0001.md").contains(
+            "- `addressee`: `change`\n- `applies-when`: A change adds code\n  over two lines.\n- `existing`: `on-touch`\n"
+        ),
+        "a value over two lines in one paragraph keeps the list tight"
+    );
 }

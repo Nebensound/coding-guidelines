@@ -161,3 +161,19 @@ fn fails_on_a_page_it_cannot_write() {
         "{failed}"
     );
 }
+
+#[test]
+fn passes_over_hidden_files_and_spares_the_readme_of_every_page_folder() {
+    let fixture = Fixture::new();
+    fixture
+        .file("rules/.DS_Store", "")
+        .file("pages-src/.index.md.swp", "")
+        .file("pages/items/README.md", "# Item pages\n")
+        .file("pages/items/.DS_Store", "");
+    let repository = load(fixture.root()).unwrap_or_else(|error| panic!("{error}"));
+    assert!(repository.findings.is_empty(), "{:?}", repository.findings);
+    let wanted = BTreeMap::from([("pages/index.md".to_owned(), "start".to_owned())]);
+    let written = write(fixture.root(), &wanted).unwrap_or_else(|error| panic!("{error}"));
+    assert_eq!(written.removed, Vec::<String>::new());
+    assert_eq!(fixture.text("pages/items/README.md"), "# Item pages\n");
+}

@@ -86,7 +86,7 @@ fn finds_long_forms_on_a_line_of_their_own() {
 fn names_a_long_form_inside_other_text() {
     let text = "Text <!-- item: R0042 --> more <!-- other --> and <b>bold</b>.\n";
     let scan = scan(text);
-    assert_eq!(scan.inline_long_forms, [5]);
+    assert_eq!(scan.misplaced_long_forms, [5]);
     assert!(scan.long_forms.is_empty());
 }
 
@@ -115,4 +115,12 @@ fn tells_whether_a_text_starts_with_title_and_summary() {
 fn counts_lines_from_one() {
     let text = "one\ntwo\nthree\n";
     assert_eq!([line(text, 0), line(text, 4), line(text, 9)], [1, 2, 3]);
+}
+
+#[test]
+fn names_a_long_form_inside_a_list_a_quote_or_another_html_block() {
+    let text = "# Title\n\nSummary.\n\n- An item:\n\n  <!-- item: R0001 -->\n\n> <!-- item: R0002 -->\n\n<details>\n<!-- item: R0003 -->\n</details>\n\n<!-- other -->\n";
+    let scan = scan(text);
+    assert!(scan.long_forms.is_empty(), "{:?}", scan.long_forms);
+    assert_eq!(scan.misplaced_long_forms, [33, 57, 79]);
 }

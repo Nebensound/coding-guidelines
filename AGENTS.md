@@ -32,6 +32,9 @@ This applies to every change, whoever makes it.
   A rationale that only says "best practice" is not one.
 - Refer to an item in the short form described in
   [References](README.md#references).
+- Write the Markdown in the text of an item as Prettier writes it (`_emphasis_`,
+  `-` before a list item): the format check reads that text only on the
+  generated pages, where a finding names the page and not the item file.
 - Give a new item the next free number of its letter. When an identifier is
   taken and what then holds for it is described in
   [Identifiers](README.md#identifiers).

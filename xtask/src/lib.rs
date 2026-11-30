@@ -27,8 +27,9 @@ use std::io::Write;
 use std::iter;
 use std::path::Path;
 
-/// The tasks of the coding guidelines. Run them from anywhere in the
-/// repository; they work on the repository that holds this xtask.
+/// The tasks of the coding guidelines. Run them from the repository root,
+/// where the alias `cargo xtask` finds the manifest of the xtask; they work on
+/// the repository that holds this xtask.
 #[derive(Parser)]
 #[command(
     name = "cargo xtask",
@@ -91,10 +92,14 @@ enum CheckTask {
     /// `pages-src/`; writes nothing and uses no network. Fails on a file in
     /// the wrong place, an item file that does not read as its kind, a
     /// reference or long form to an item that does not exist or that is not
-    /// written as the model writes it, a group that includes itself, a
-    /// heading in the text of an item, a page source that does not start
-    /// with its title and summary, a page the start page does not reach, and
-    /// an active rule that stands in full on no reading page.
+    /// written as the model writes it, a long form that does not stand on a
+    /// line of its own at the top level of a page source, a long form or a
+    /// relative link in the text of an item, a group whose `rules` or
+    /// `groups` name an item that does not exist or that includes itself, an
+    /// item set in with headings below level 6, a heading in the text of an
+    /// item, a page source that does not start with its title and summary, a
+    /// page the start page does not reach, and an active rule that stands in
+    /// full on no reading page.
     Model,
     /// Hold the committed pages to what `gen pages` writes.
     ///
@@ -111,7 +116,8 @@ enum GenTask {
     ///
     /// Reads what `check model` reads; writes `pages/<name>.md` for every
     /// page source and `pages/items/<identifier>.md` for every item, and
-    /// removes every other Markdown file there but `pages/README.md`. Uses
+    /// removes every other Markdown file there but the README of each folder.
+    /// Uses
     /// no network. Writes nothing and fails while `check model` finds
     /// something.
     Pages,

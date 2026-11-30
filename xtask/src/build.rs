@@ -217,11 +217,13 @@ impl<'a> Page<'a> {
     fn source(&mut self, path: &str, text: &str, scan: &Scan) -> String {
         let origin = Origin::Source { path, text };
         let mut edits = self.references(scan, origin);
-        for &offset in &scan.inline_long_forms {
+        for &offset in &scan.misplaced_long_forms {
             self.report(
                 origin,
                 offset,
-                "a long form stands on a line of its own".to_owned(),
+                "a long form stands on a line of its own, outside any paragraph, list, quote or \
+                 other HTML block"
+                    .to_owned(),
             );
         }
         for long in &scan.long_forms {
@@ -321,11 +323,21 @@ impl<'a> Page<'a> {
             field,
         };
         let scan = markdown::scan(text);
-        if !scan.long_forms.is_empty() || !scan.inline_long_forms.is_empty() {
+        if !scan.long_forms.is_empty() || !scan.misplaced_long_forms.is_empty() {
             self.report(
                 origin,
                 0,
                 "holds a long form; a long form stands only in a page source".to_owned(),
+            );
+        }
+        for link in scan.links.iter().filter(|link| !absolute(link)) {
+            self.report(
+                origin,
+                0,
+                format!(
+                    "links to `{link}`; a link in the text of an item is a reference or an \
+                     absolute URL, since the item stands on pages in different folders"
+                ),
             );
         }
         let edits = self.references(&scan, origin);
@@ -356,7 +368,12 @@ impl<'a> Page<'a> {
             && !self.placed.insert(item.id)
         {
             let anchor = format!("{}-{}", item.id.to_string().to_lowercase(), item.name);
-            return format!("[{} ({})](#{anchor})", item.id, item.name);
+            let heading =
+                self.heading(level, &format!("{} ({}), set in above", item.id, item.name));
+            return format!(
+                "{heading}\n\nIt stands in full at [{} ({})](#{anchor}).",
+                item.id, item.name
+            );
         }
         let mut blocks = vec![self.heading(level, &format!("{} ({})", item.id, item.name))];
         blocks.extend(self.first_text(item));
@@ -508,7 +525,14 @@ impl<'a> Page<'a> {
         if let Body::Rule(rule) = &item.body {
             self.rule_fields(item, rule, &mut lines);
         }
-        lines.join("\n")
+        // One value over several paragraphs makes the list loose, and a loose
+        // list keeps an empty line between all of its items.
+        let separator = if lines.iter().any(|line| line.contains("\n\n")) {
+            "\n\n"
+        } else {
+            "\n"
+        };
+        lines.join(separator)
     }
 
     fn rule_fields(&mut self, item: &Item, rule: &Rule, lines: &mut Vec<String>) {
@@ -573,6 +597,12 @@ fn sections(item: &Item) -> Vec<(&'static str, &'static str, &str)> {
     sections.extend(rationale.map(|text| ("Rationale", "rationale", text)));
     sections.extend(examples.map(|text| ("Examples", "examples", text)));
     sections
+}
+
+/// Whether a link leads outside the repository, so that it holds on every
+/// page alike.
+fn absolute(link: &str) -> bool {
+    link.contains("://") || link.starts_with("mailto:")
 }
 
 /// A field whose value is written as code.

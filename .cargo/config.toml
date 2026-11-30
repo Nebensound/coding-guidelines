@@ -1,5 +1,6 @@
 # `cargo xtask` from the repository root, the way the central workflow calls it.
 # The xtask is a workspace of its own in `xtask/`, so the alias names its
-# manifest.
+# manifest; Cargo reads that path from the current folder, which is why the
+# alias works from the root only.
 [alias]
 xtask = "run --locked --manifest-path xtask/Cargo.toml --"
