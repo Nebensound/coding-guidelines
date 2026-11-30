@@ -9,3 +9,11 @@
 [repo]
 audience = "public"
 pipeline = "none"
+
+# The repository's own tasks: the generator of the reading pages and the
+# checks of the model, a Cargo workspace of its own. "rust-workspace" checks
+# it as Rust and has Dependabot watch its dependencies; it carries no version
+# and is never built or published.
+[component.xtask]
+path = "xtask"
+pipeline = "rust-workspace"

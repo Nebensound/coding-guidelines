@@ -6,6 +6,10 @@
     // comments are not elements and stay allowed; they carry the long form of
     // a reference in page sources and the markers in the README.
     "MD033": true,
+    // A reading page sets several items in, and each rule brings its own
+    // `Rationale` and `Explanation` headings. The same heading is allowed
+    // under different parents, never twice under the same one.
+    "MD024": { "siblings_only": true },
   },
   // A page source refers to an item by its identifier, `[R0042]` or
   // `[some words][D0003]`. The generator resolves such a reference; in the

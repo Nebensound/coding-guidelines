@@ -1,0 +1,47 @@
+# The tasks of this repository, reached from the root as `cargo xtask` through
+# the alias in .cargo/config.toml. `gen pages` writes the reading pages and the
+# page of every item from the item files and the page sources; `check model`
+# holds the items and the page sources to the model the README describes, and
+# `check pages` holds the committed pages to what `gen pages` writes.
+#
+# A workspace of its own: the repository holds no other Rust code. Nothing in
+# it is built for a release or published, and it carries no version of its
+# own.
+[package]
+name = "xtask"
+description = "Writes the reading pages of the guidelines and checks the model they are built from."
+edition = "2024"
+rust-version = "1.98"
+license = "EUPL-1.2"
+repository = "https://github.com/Nebensound/coding-guidelines"
+publish = false
+
+# clap and clap-cargo give the command line and its help in Cargo's look;
+# anstream and anstyle colour the output and drop the colour where no terminal
+# reads it or NO_COLOR is set. yaml-rust2 reads the item files, serde and
+# serde_json give them their types. pulldown-cmark reads the Markdown of the
+# page sources and the item texts, so that a reference inside a code span or a
+# code block stays text; its HTML writer and its program are not needed.
+[dependencies]
+anstream = "1.0.0"
+anstyle = "1.0.14"
+clap = { version = "4.6.10", features = ["derive"] }
+clap-cargo = "0.19.1"
+pulldown-cmark = { version = "0.13.6", default-features = false }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+yaml-rust2 = "0.13.2"
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "forbid"
+unexpected_cfgs = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"

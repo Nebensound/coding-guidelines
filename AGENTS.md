@@ -32,6 +32,9 @@ This applies to every change, whoever makes it.
   A rationale that only says "best practice" is not one.
 - Refer to an item in the short form described in
   [References](README.md#references).
+- Write the Markdown in the text of an item as Prettier writes it (`_emphasis_`,
+  `-` before a list item): the format check reads that text only on the
+  generated pages, where a finding names the page and not the item file.
 - Give a new item the next free number of its letter. When an identifier is
   taken and what then holds for it is described in
   [Identifiers](README.md#identifiers).
@@ -39,7 +42,7 @@ This applies to every change, whoever makes it.
   and link a new page from a page the start page reaches, as described in
   [Reading pages](README.md#reading-pages).
 - Never edit `pages/` by hand: change the page source or the item and run the
-  generator.
+  generator, `cargo xtask gen pages`.
 - Check item files in an editor with the recommended YAML extension, which uses
   the mapping described in [Kinds of content](README.md#kinds-of-content).
 - Give the pull request the title type that fits what it does to each item, as
@@ -58,4 +61,6 @@ This applies to every change, whoever makes it.
 - Everything is English. Commit messages and pull request titles are
   Conventional Commits. Files follow the repository's Prettier configuration and
   Markdown its markdownlint configuration; run both over the changed files
-  before pushing.
+  before pushing, and `cargo xtask check --all`, which holds the items, the
+  page sources and the generated pages to the model. `cargo xtask --help`
+  describes every task.
