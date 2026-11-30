@@ -1,6 +1,18 @@
 version: 2
 
 updates:
+  - package-ecosystem: cargo
+    directory: /xtask
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: deps
   - package-ecosystem: github-actions
     directory: /
     schedule:
