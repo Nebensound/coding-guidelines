@@ -653,3 +653,18 @@ fn names_text_that_follows_a_long_form_without_a_heading() {
         ]
     );
 }
+
+#[test]
+fn names_a_reference_inside_the_text_of_another_link() {
+    let fixture = Fixture::new();
+    fixture
+        .file("definitions/D0001.yaml", "name: d\nterm: d\nstatus: active\nmeaning: |\n  See [the [D0001] page](https://example.org).\n")
+        .file("pages-src/index.md", "# Start\n\nSummary.\n\nRead [about [D0001]](https://example.org).\n");
+    assert_eq!(
+        fixture.findings(),
+        [
+            "definitions/D0001.yaml: `meaning`: a reference stands inside the text of another link or of an image, where it cannot be a link of its own; take it out of that text",
+            "pages-src/index.md:5: a reference stands inside the text of another link or of an image, where it cannot be a link of its own; take it out of that text",
+        ]
+    );
+}

@@ -54,8 +54,13 @@ pub struct Scan {
     pub misplaced_long_forms: Vec<usize>,
     /// The start and the level of every heading, in order.
     pub headings: Vec<(usize, u8)>,
-    /// The destination of every link that is not a reference.
+    /// The destination of every link and image a reader sees, references
+    /// left unresolved.
     pub links: Vec<String>,
+    /// Where a reference stands inside the text of another link or of an
+    /// image, which Markdown cannot show as a link of its own. Such a
+    /// reference is not among `references`.
+    pub nested_references: Vec<usize>,
     /// The start and the kind of every block at the top level, in order.
     pub blocks: Vec<(usize, Block)>,
     /// Whether the text starts with a top-level heading followed by a
@@ -100,11 +105,7 @@ pub fn scan(text: &str) -> Scan {
                 depth += 1;
                 match tag {
                     Tag::Heading { level, .. } => scan.headings.push((range.start, number(level))),
-                    Tag::Link {
-                        link_type,
-                        dest_url,
-                        ..
-                    } => link(&mut scan, text, range, link_type, dest_url.into_string()),
+                    Tag::Link { link_type, .. } => link(&mut scan, text, range, link_type),
                     Tag::HtmlBlock => {
                         let written = &text[range.clone()];
                         if depth == 1 && comment_names_item(written) {
@@ -125,6 +126,26 @@ pub fn scan(text: &str) -> Scan {
             _ => {}
         }
     }
+    // Read without resolving references, the text shows the links and images
+    // a reader sees: their destinations, and their ranges, inside which a
+    // reference cannot be a link of its own.
+    let mut around = Vec::new();
+    for (event, range) in Parser::new(text).into_offset_iter() {
+        if let Event::Start(Tag::Link { dest_url, .. } | Tag::Image { dest_url, .. }) = event {
+            scan.links.push(dest_url.into_string());
+            around.push(range);
+        }
+    }
+    let (nested, references) = scan.references.into_iter().partition(|reference| {
+        around
+            .iter()
+            .any(|outer| outer.start <= reference.range.start && reference.range.end <= outer.end)
+    });
+    scan.references = references;
+    scan.nested_references = nested
+        .into_iter()
+        .map(|reference: Reference| reference.range.start)
+        .collect();
     scan.starts_with_title_and_summary = matches!(
         scan.blocks.as_slice(),
         [(_, Block::Title), (_, Block::Paragraph), ..]
@@ -164,9 +185,9 @@ fn number(level: HeadingLevel) -> u8 {
     }
 }
 
-/// Records a link: a reference when it is a broken reference link whose label
-/// looks like an identifier, else its destination.
-fn link(scan: &mut Scan, text: &str, range: Range<usize>, link_type: LinkType, url: String) {
+/// Records a link that is a reference: a broken reference link whose label
+/// looks like an identifier.
+fn link(scan: &mut Scan, text: &str, range: Range<usize>, link_type: LinkType) {
     let written = &text[range.clone()];
     let shape_and_label = match link_type {
         LinkType::ShortcutUnknown => Some((Shape::Alone, &written[1..written.len() - 1])),
@@ -177,16 +198,14 @@ fn link(scan: &mut Scan, text: &str, range: Range<usize>, link_type: LinkType, u
             .map(|(words, label)| (Shape::Words(words[1..].to_owned()), label)),
         _ => None,
     };
-    match shape_and_label {
-        Some((shape, label)) if looks_like_identifier(label) => {
-            scan.references.push(Reference {
-                range,
-                label: label.to_owned(),
-                shape,
-            });
-        }
-        Some(_) => {}
-        None => scan.links.push(url),
+    if let Some((shape, label)) = shape_and_label
+        && looks_like_identifier(label)
+    {
+        scan.references.push(Reference {
+            range,
+            label: label.to_owned(),
+            shape,
+        });
     }
 }
 

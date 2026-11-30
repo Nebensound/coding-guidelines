@@ -287,6 +287,15 @@ impl<'a> Page<'a> {
     /// The edits that resolve every reference of `text`.
     fn references(&mut self, scan: &Scan, origin: Origin<'_>) -> Vec<(Range<usize>, Edit)> {
         let mut edits = Vec::new();
+        for &offset in &scan.nested_references {
+            self.report(
+                origin,
+                offset,
+                "a reference stands inside the text of another link or of an image, where it \
+                 cannot be a link of its own; take it out of that text"
+                    .to_owned(),
+            );
+        }
         for reference in &scan.references {
             let start = reference.range.start;
             if reference.shape == Shape::Collapsed {

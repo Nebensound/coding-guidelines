@@ -177,6 +177,8 @@ code block the same characters are text, not a reference.
 - An item stands on pages in different folders, its own page and the reading
   pages, so any other link in the text of an item is an absolute URL. A relative
   link there fails the check.
+- A reference stands outside the text of other links and images: Markdown
+  cannot show a link inside a link, so such a reference fails the check.
 - A `statement`, of a rule or of a principle, stays one plain sentence. The
   short form is the only Markdown it may carry besides code spans, so that a
   rule can link the terms it uses to the definitions that fix them. The schema

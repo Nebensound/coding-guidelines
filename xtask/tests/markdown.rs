@@ -146,3 +146,18 @@ fn names_every_block_at_the_top_level() {
         ]
     );
 }
+
+#[test]
+fn names_a_reference_inside_the_text_of_another_link_or_an_image() {
+    let text = "[see [R0001] here](https://example.org) ![alt [R0002]](a.png) [see [x] here](b.md) [a](c.md) [R0003]\n";
+    let scan = scan(text);
+    assert_eq!(scan.nested_references, [5, 46]);
+    assert_eq!(
+        scan.references
+            .into_iter()
+            .map(|reference| reference.label)
+            .collect::<Vec<_>>(),
+        ["R0003"]
+    );
+    assert_eq!(scan.links, ["https://example.org", "a.png", "b.md", "c.md"]);
+}
