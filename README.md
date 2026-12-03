@@ -5,12 +5,11 @@ public repositories can follow and cite them.
 
 <!-- TODO(#7): drop "still being filled" from the notice; #7 moves the last content. -->
 <!-- TODO(#12): drop the permanent address from the notice; #12 publishes the site that answers it. -->
-<!-- TODO(#8): drop the tagged versions from the notice; #8 calls the pipeline that gives them out. -->
 <!-- TODO(#8): drop the sentence on 0.1.0; #8 declares the repository's own types to the pipeline. -->
 
 > **Notice:** This repository is still being filled. The permanent address of a
-> rule and the tagged versions do not exist yet. Once versions are given out,
-> the guidelines stay below `0.1.0` until the version numbers read the types of
+> rule does not exist yet. The guidelines stay below `0.1.0` until the version
+> numbers read the types of
 > [The title of a pull request](#the-title-of-a-pull-request).
 
 The guidelines are a catalogue of rules, modelled on the rule catalogue of a
@@ -59,12 +58,17 @@ decides what binds; no wording does.
 - Each schema names itself by an `$id` under
   `https://nebensound.github.io/coding-guidelines/schemas/`. A reference from
   one schema to another is resolved to the file beside it in `schemas/`.
-- The repository maps each item folder to its schema for the YAML language
-  server (the one behind the usual YAML extension of VS Code) in
+- The declaration for the central pipeline,
+  [`.nebensound/repo.toml`](.nebensound/repo.toml), assigns each item folder its
+  schema, and the pipeline's checks hold every item file against it on every
+  pull request. No item file carries a line that names its schema.
+- Beside that, the repository maps each item folder to its schema for the YAML
+  language server (the one behind the usual YAML extension of VS Code) in
   [`.vscode/settings.json`](.vscode/settings.json), and recommends that
   extension in [`.vscode/extensions.json`](.vscode/extensions.json). An editor
-  with it marks a wrong, missing or unknown field while writing. No item file
-  carries a line that names its schema.
+  with it marks a wrong, missing or unknown field while writing. Nothing holds
+  the two mappings to each other: a change of a folder or a schema changes
+  both.
 - No item has a field that names its kind; the folder and the identifier say it.
 
 ## Identifiers

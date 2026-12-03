@@ -1,8 +1,9 @@
 #:schema https://raw.githubusercontent.com/Nebensound/pipeline/main/schemas/nebensound-declaration.json
 
 # The declaration of this repository for the central pipeline: what it consists
-# of, for whom it is meant and what the pipeline does with it. The repository
-# does not call the pipeline yet, so no run reads this file so far.
+# of, for whom it is meant and what the pipeline does with it. The caller,
+# .github/workflows/nebensound.yml, runs the pipeline on every pull request and
+# every merge into main.
 # "public": the guidelines are open source. "none" applies no preset: nothing
 # here is built or published.
 
@@ -17,3 +18,22 @@ pipeline = "none"
 [component.xtask]
 path = "xtask"
 pipeline = "rust-workspace"
+
+# The schema of each kind of item. The YAML check holds every file of the
+# folder against it. .vscode/settings.json maps the same folders for the
+# editor; a change of a folder or a schema changes both.
+[[schema]]
+path = "rules"
+schema = "schemas/rule.json"
+
+[[schema]]
+path = "definitions"
+schema = "schemas/definition.json"
+
+[[schema]]
+path = "principles"
+schema = "schemas/principle.json"
+
+[[schema]]
+path = "groups"
+schema = "schemas/group.json"
