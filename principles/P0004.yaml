@@ -1,0 +1,16 @@
+name: once
+statement: We write every fact and every piece of logic once, across projects too, and share it as soon as we need it a second time.
+status: active
+explanation: |
+  We neither copy nor abstract in advance. The second use is our signal. Before
+  that, we would be guessing what the other cases need. After that, two copies
+  start to drift apart.
+
+  We write a fact in one place: a name, a version, a rule, the help text of a
+  command. Every other place derives from it or points to it.
+
+  Before we write something generic, we check whether another project or a
+  library already has it. We make a shared part public whenever it contains
+  nothing internal ([P0012]), because a public project cannot depend on a
+  private one. The same goes for mechanisms that several repositories need: we
+  build them once.

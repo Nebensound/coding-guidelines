@@ -1,0 +1,8 @@
+name: public-api
+term: public API
+status: active
+meaning: |
+  The part of a library, a service or a program that code or people outside it
+  use: the items a library exports, the endpoints of a service, the commands and
+  options of a command line. Public means usable from outside that piece of
+  software. It does not mean visible on the internet.

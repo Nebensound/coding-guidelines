@@ -1,3 +1,9 @@
 # Every text file is checked out with LF, so that the generator writes the
 # same pages on every platform as the committed ones.
 * text=auto eol=lf
+
+# The reading pages are written by `cargo xtask gen pages`, so GitHub shows
+# them collapsed in the diff of a pull request and the reviewer reads the item
+# files and page sources first. The README of each folder is written by hand.
+pages/**/*.md linguist-generated
+pages/**/README.md -linguist-generated

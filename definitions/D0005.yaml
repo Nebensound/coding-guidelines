@@ -1,0 +1,8 @@
+name: breaking-change
+term: breaking change
+status: active
+meaning: |
+  A change that stops something outside it from working until that thing is
+  changed too. Examples are code that uses a [public API][D0003], data that has
+  been stored, and a configuration that used to be accepted. Code that the same
+  change adapts is not broken by it.

@@ -283,7 +283,9 @@ everywhere (the field is absent)   own and foreign together
 - The start page is `pages-src/index.md`, generated as `pages/index.md`. Every
   reading page can be reached from it by links; a page that cannot fails the
   check. The page of an item is reached through the references to it.
-- The pages are committed, so that they read as continuous text on GitHub.
+- The pages are committed, so that they read as continuous text on GitHub, and
+  marked as generated in `.gitattributes`, so that a pull request shows them
+  collapsed.
 - The checks for Markdown (format, lint rules, links) run on the generated
   pages, where every reference is resolved, so a broken link in a rationale is
   found there, and the finding names the page. markdownlint also reads the page

@@ -1,0 +1,8 @@
+name: published
+term: published
+status: active
+meaning: |
+  Made available for others to use under a name that says exactly which thing it
+  is: a release or a package under its version, a container image under its
+  version or its digest. A branch, an open pull request or a moving tag such as
+  `latest` does not publish anything.

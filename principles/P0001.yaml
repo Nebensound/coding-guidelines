@@ -1,0 +1,17 @@
+name: intent-over-existing
+statement: The intent decides what is right, not what already exists, and we leave whatever we touch better than we found it.
+status: active
+explanation: |
+  When what the code does differs from what it should do, the intent wins. We
+  state the intent in the documentation ([P0015]). Existing code and its tests
+  show how something behaves today. They are evidence of that behaviour, not a
+  source of rules. When the intent is unclear, we ask instead of guessing from
+  the code.
+
+  Habit is not a reason either. We do not keep something because we have always
+  done it that way, and we do not bend a solution to save what is already there.
+  We are willing to break something others rely on when that makes things much
+  simpler, as long as the break is visible ([P0009]).
+
+  This does not mean we keep rewriting. A change improves what it touches and
+  leaves the rest alone.

@@ -1,0 +1,15 @@
+name: one-responsibility
+statement: We build code from parts that each have one responsibility and a small interface, and we keep the logic of the [problem domain][D0001] apart from the technology around it.
+status: active
+explanation: |
+  We want neither one block that does everything nor a pile of fragments too
+  small to mean anything. A part exists because it has a responsibility of its
+  own. We can understand, test and replace each part on its own, and it shows
+  others only what they need.
+
+  The logic of the [problem domain][D0001] knows nothing about the technology
+  that carries it: transport, user interfaces, storage, hardware. The technology
+  side knows the domain and serves it. A request handler, a command line or a
+  hardware adapter only connects the two.
+
+  This holds at every scale, from a function to a repository.

@@ -1,0 +1,15 @@
+name: adopt-before-inventing
+statement: We prefer an established standard or a maintained tool to building our own, and we adopt each one deliberately.
+status: active
+explanation: |
+  Between building something ourselves and taking what exists, we take what
+  exists, but we do it deliberately.
+
+  What others have agreed on and keep maintaining is understood by more people
+  and tested by more use, and it costs us no maintenance work. We build our own
+  only where nothing established fits.
+
+  Adopting something is still a decision. Every library, base image, component,
+  tool and action we adopt runs with the same access as our own code. So we
+  choose each one for a reason, keep an eye on it for as long as we use it, and
+  keep their number small.

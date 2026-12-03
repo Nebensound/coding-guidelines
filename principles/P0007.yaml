@@ -1,0 +1,23 @@
+name: proven
+statement: "We count nothing as working until we have proven it: we test all code, in the form in which it ships, with the same result everywhere, and we let a program check whatever a program can check."
+status: active
+explanation: |
+  We make three choices here: proof over trust, all of the code over a sample,
+  and a program over a person wherever a program can do the job.
+
+  Code that no test has run is code nobody has seen work. So we test all code,
+  with tests that state the behaviour the intent calls for ([P0001]). A measure
+  such as coverage shows us what we have not exercised. It does not prove that
+  the rest is right.
+
+  Evidence only counts for the thing we took it from. So we test the
+  [release artifact][D0006] installed outside the source tree, and firmware on
+  the hardware it runs on. The same state gives the same result on every
+  machine, because we pin everything a result depends on in the repository.
+
+  We put logic where we can test it. That rules out the templates of a user
+  interface, the lambdas of a device configuration, SQL kept in strings, the
+  function nodes of a flow editor, workflows and glue scripts.
+
+  Whatever a program can check or enforce, we leave to a program. We keep review
+  for what no program can judge.

@@ -1,0 +1,17 @@
+name: explicit-and-defaults
+statement: We state explicitly what we rely on, and we give what we offer sensible defaults and keep them like any other promise.
+status: active
+explanation: |
+  Whether to be implicit or explicit depends on which side of an interface we
+  are on.
+
+  When we use a tool, a library, a platform or a configuration format, we state
+  every setting that matters, in the place where it applies. We do this even
+  when the setting equals today's default, because someone else's default can
+  change. A missing value, an empty value and an unknown value are three
+  different things.
+
+  When we offer a command line, an API or a configuration format, we ask users
+  only for what they have to decide. Everything else gets a default that is
+  safe, unsurprising and documented. Changing that default is a
+  [breaking change][D0005] ([P0009]).

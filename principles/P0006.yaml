@@ -1,0 +1,17 @@
+name: strict-and-early
+statement: We let types guarantee what a value means, we make faults show up as early and as loudly as possible, and when in doubt we take the stricter reading.
+status: active
+explanation: |
+  Between tolerant and strict, we choose strict.
+
+  We validate a value once, where it enters the program or is created. From then
+  on, its type guarantees what it means. An invalid state cannot be represented,
+  and values that mean different things have different types.
+
+  The earlier a fault shows up, the cheaper it is to find its cause. We want it
+  at compile time rather than in a test, and when a service or a device starts
+  rather than on a rare path months later. Nothing fails silently.
+
+  When two rules of equal standing conflict, or one rule can be read in two
+  ways, the stricter one applies. An outside obligation such as the law always
+  comes first.

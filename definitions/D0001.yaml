@@ -1,0 +1,7 @@
+name: problem-domain
+term: problem domain
+status: active
+meaning: |
+  What a product is about: its things, its rules and the words we use for them.
+  It is separate from the technology that carries it, such as transport, user
+  interfaces, storage and hardware.

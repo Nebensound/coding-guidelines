@@ -1,0 +1,6 @@
+name: credential
+term: credential
+status: active
+meaning: |
+  A value that grants access or proves an identity, such as a password, a token
+  or a private key, wherever it is stored.
