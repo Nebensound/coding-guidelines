@@ -1,13 +1,13 @@
 name: efficient
-statement: Efficiency is part of the design, and tuning beyond that follows measurement.
+statement: We make efficiency part of the design, and beyond that we tune only what we have measured.
 status: active
 explanation: |
-  The two failures are waste and tuning too early.
+  We avoid two mistakes: waste, and tuning too early.
 
-  Efficiency is part of quality and belongs in the design: the algorithm, the
-  data structures, how often something runs, and what it costs in time, memory,
-  network traffic and energy. Beyond that, tuning happens where a measurement
-  shows the need.
+  Efficiency is part of quality, and we think about it in the design: the
+  algorithm, the data structures, how often something runs, and what it costs in
+  time, memory, network traffic and energy. Beyond that, we tune where a
+  measurement shows the need.
 
   This holds in every language, including those that do not make efficiency the
   default.

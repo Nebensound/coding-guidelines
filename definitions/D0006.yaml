@@ -2,5 +2,5 @@ name: release-artifact
 term: release artifact
 status: active
 meaning: |
-  What a build produces from the source in order to be shipped, such as a
+  What a build produces from the source so that it can be shipped, such as a
   package, a binary, a container image, a firmware image or a rendered document.

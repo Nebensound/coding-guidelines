@@ -1,16 +1,16 @@
 name: once
-statement: Every fact and every piece of logic exists once, across projects too, and is moved into a shared part when it is needed a second time.
+statement: We write every fact and every piece of logic once, across projects too, and share it as soon as we need it a second time.
 status: active
 explanation: |
-  The two failures are copying and abstracting in advance. The signal to act is
-  the second use. Not earlier, because an abstraction built on a single case
-  has to guess at the others. Not later, because two copies drift apart.
+  We neither copy nor abstract in advance. The second use is our signal. Before
+  that, we would be guessing what the other cases need. After that, two copies
+  start to drift apart.
 
-  A fact, such as a name, a version, a rule or the help text of a command, is
-  written in one place. Every other place derives from it or refers to it.
+  We write a fact in one place: a name, a version, a rule, the help text of a
+  command. Every other place derives from it or points to it.
 
-  Before something generic is written, it is worth checking whether another
-  project or a library already has it. A shared part is public wherever it
-  contains nothing internal ([P0012]), because a public project cannot depend
-  on a private one. Mechanisms that several repositories need follow the same
-  principle: they exist once.
+  Before we write something generic, we check whether another project or a
+  library already has it. We make a shared part public whenever it contains
+  nothing internal ([P0012]), because a public project cannot depend on a
+  private one. The same goes for mechanisms that several repositories need: we
+  build them once.

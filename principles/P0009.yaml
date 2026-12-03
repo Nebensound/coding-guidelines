@@ -1,23 +1,23 @@
 name: whole-and-visible-change
-statement: A change delivers everything its purpose requires and can be traced to its reason; what others rely on changes compatibly or as a visible break, and what is [published][D0002] is never changed.
+statement: We make each change complete and traceable to its reason, we change what others rely on compatibly or as a visible break, and we never change what is [published][D0002].
 status: active
 explanation: |
-  Two choices are made here: complete over small, and stable over free to move,
-  with every move made visible.
+  We make two choices here: complete over small, and stable over free to move.
+  When we do move, we make it visible.
 
-  A change states its purpose and brings everything that purpose affects:
-  tests, documentation, schemas, configuration. The purpose may grow during the
-  work, for example when the design underneath a bug turns out to be wrong. The
-  wider purpose then gets its own issue, and the change names everything it
-  contains. Whether the parts land together, one after another or as a stack
-  depends on urgency and on what can still be reviewed. The smallest possible
+  A change states its purpose and brings everything that purpose affects: tests,
+  documentation, schemas, configuration. The purpose may grow while we work, for
+  example when the design underneath a bug turns out to be wrong. The wider
+  purpose then gets its own issue, and the change names everything it contains.
+  Whether the parts land together, one after another or as a stack depends on
+  how urgent they are and on what we can still review. The smallest possible
   change is not the goal.
 
-  Every change can be traced: from a line, a version or a setting to the
-  change, and from the change to the issue or decision behind it.
+  We can trace every change. A line, a version or a setting leads to the change,
+  and the change leads to the issue or decision behind it.
 
   What others rely on keeps working: a [public API][D0003], an
   [interface contract][D0004], a stored format, an identifier, an address, a
-  default. Otherwise the change is a [breaking change][D0005] that says so and
-  says how to move on. What is [published][D0002] is not changed at all; a
-  correction is a new version.
+  default. If it cannot keep working, the change is a [breaking change][D0005]
+  that says so and says how to move on. We never change what is
+  [published][D0002]. A correction is a new version.

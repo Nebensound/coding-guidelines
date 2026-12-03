@@ -1,12 +1,12 @@
 name: made-for-people
-statement: Code is written for the next person who reads it, and what a person uses is understandable, accessible and in their language.
+statement: We write code for the next person who reads it, and we make what people use understandable, accessible and in their language.
 status: active
 explanation: |
-  Code is read by people far more often than it is written, and it is written
-  for them, not for the machine. Names carry meaning and units, one name stands
-  for one thing in the [problem domain][D0001], clarity beats cleverness, and a
-  comment says why.
+  People read code far more often than they write it. So we write it for them,
+  not for the machine. Names carry meaning and units, one name stands for one
+  thing in the [problem domain][D0001], clarity beats cleverness, and a comment
+  says why.
 
-  The same goes for anything a person uses, a command line as much as a screen.
-  It speaks that person's language, explains what went wrong in words they can
-  act on, behaves the way they would expect, and is accessible.
+  The same goes for everything a person uses, a command line as much as a
+  screen. It speaks that person's language, explains what went wrong in words
+  they can act on, behaves the way they expect, and is accessible.

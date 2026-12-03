@@ -1,9 +1,9 @@
 # Definitions
 
-The terms the principles use that could be read in more than one way, with the
-meaning they have in these guidelines. Wherever a text of the guidelines uses
-one of these terms, it links to the definition here. A term used only by rules
-is defined in the change that adds the first of those rules.
+These are the terms our principles use that could be read in more than one
+way, with the meaning they have in these guidelines. Wherever a text of the
+guidelines uses one of these terms, it links to the definition here. A term
+used only by rules is defined in the change that adds the first of those rules.
 
 ## The problem and its interfaces
 
@@ -28,7 +28,7 @@ shipping.
 
 ## Exceptions
 
-The two things that can be set aside on purpose: a tool's finding and a rule.
+The two things we can set aside on purpose: a tool's finding and a rule.
 
 <!-- item: D0007 -->
 
@@ -36,7 +36,7 @@ The two things that can be set aside on purpose: a tool's finding and a rule.
 
 ## Sensitive data
 
-Data that the principles keep closely held.
+Data that needs special care.
 
 <!-- item: D0009 -->
 

@@ -1,15 +1,15 @@
 name: solve-the-kind
-statement: A kind of problem gets one general solution rather than a special case for each instance, and an exception stays as narrow as its case and states its reason.
+statement: We solve the kind of problem, not each case on its own, and we keep every exception narrow and give its reason.
 status: active
 explanation: |
-  The two failures are a special case for every problem and a solution more
-  general than the problem. What gets solved is the kind of problem at hand, no
-  more and no less.
+  We avoid two mistakes: a special case for every problem, and a solution more
+  general than the problem. We solve the kind of problem in front of us, no more
+  and no less.
 
-  In code this means one mechanism instead of a branch per case. Special cases
-  accumulate, and every later change has to know about each of them.
+  In code this means one mechanism instead of a branch for each case. Special
+  cases pile up, and every later change has to know about each one.
 
-  An exception, whether a [suppression][D0007] or a
-  [deviation from a rule][D0008], covers only the place that needs it and gives
-  its reason right there. A second exception of the same kind is a sign that
-  the solution itself needs to change.
+  An exception covers only the place that needs it and gives its reason right
+  there. This applies to a [suppression][D0007] as much as to a
+  [deviation from a rule][D0008]. When we need a second exception of the same
+  kind, the solution itself has to change.

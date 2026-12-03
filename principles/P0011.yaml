@@ -1,15 +1,15 @@
 name: rust-first
-statement: What the organization writes itself is written in Rust, unless the target demands another language.
+statement: We write our own code in Rust unless the target demands another language.
 status: active
 explanation: |
-  Rust provides, without extra machinery, much of what the other principles ask
-  for: types that carry meaning and errors that cannot be silently ignored
+  Rust gives us much of what the other principles ask for without extra
+  machinery: types that carry meaning and errors that cannot be silently ignored
   ([P0006]), and efficiency ([P0016]).
 
-  A reason for another language lies in the target: the platform, an ecosystem
-  that exists only in that language, or a system the code has to fit into.
-  Habit and preference are not reasons.
+  A reason for another language has to come from the target: the platform, an
+  ecosystem that exists only in that language, or a system our code has to fit
+  into. Habit and preference are not reasons.
 
-  The principle covers what the organization writes itself. A maintained tool
-  written in another language is simply used ([P0010]). The rules, not this
+  The principle is about the code we write ourselves. A maintained tool written
+  in another language is still the right choice ([P0010]). The rules, not this
   principle, name the languages that keep their established areas.

@@ -2,6 +2,6 @@ name: problem-domain
 term: problem domain
 status: active
 meaning: |
-  The subject matter a product deals with: its things, its rules and the words
-  used for them. It is distinct from the technology that carries it, such as
-  transport, user interfaces, storage and hardware.
+  What a product is about: its things, its rules and the words we use for them.
+  It is separate from the technology that carries it, such as transport, user
+  interfaces, storage and hardware.
