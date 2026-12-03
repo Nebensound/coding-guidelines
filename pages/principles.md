@@ -25,18 +25,37 @@ how a product should behave. Existing code and its tests show how it behaves
 now; they are evidence of that, not a source of rules. Where the intent is
 unclear, it is asked for, not read back from the code or from its tests.
 
-### P0015 (simple)
+### P0026 (thought-through-first)
 
-The simplest solution that meets the need is chosen, and nothing is built for a need that does not exist yet.
+A design is thought through as a whole and written down before any of it is built.
 
 - `status`: `active`
 
 #### Explanation
 
-Simple means few parts, few special paths and few ideas that a reader has to
-hold, not the least effort today. A need is met when it arises: an
+The larger and the more critical a thing is, the more is decided before its
+first line is written: what it is for, which parts it has and where one ends
+and the next begins, what it must never do, and how it fails. The design is
+tested against every case one can think of and recorded, as a specification
+or as documented decisions. Critical infrastructure is not put up quickly to
+see whether it holds. Thinking far and building little belong together: the
+design covers the whole, and what is built of it follows [P0015 (simple)](items/P0015.md).
+
+### P0015 (simple)
+
+What is built is the simplest thing that fulfils its design, and of it only the part that is needed now.
+
+- `status`: `active`
+
+#### Explanation
+
+This is about what is built, not about how far one thinks. The whole is
+thought through first ([P0026 (thought-through-first)](items/P0026.md)); then the simplest thing that fulfils that
+design is built, and only the parts needed now. What is foreseen but not
+needed yet stands in the specification or in an issue, not in code: an
 abstraction, an option or a piece of infrastructure built in advance has to
-be carried by every later change, and is often wrong once the need does come.
+be carried by every later change. Simple means few parts, few special paths
+and few ideas that a reader has to hold, not the least effort today.
 
 ### P0016 (explicit)
 

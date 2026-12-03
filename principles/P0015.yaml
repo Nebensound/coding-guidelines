@@ -1,8 +1,11 @@
 name: simple
-statement: The simplest solution that meets the need is chosen, and nothing is built for a need that does not exist yet.
+statement: What is built is the simplest thing that fulfils its design, and of it only the part that is needed now.
 status: active
 explanation: |
-  Simple means few parts, few special paths and few ideas that a reader has to
-  hold, not the least effort today. A need is met when it arises: an
+  This is about what is built, not about how far one thinks. The whole is
+  thought through first ([P0026]); then the simplest thing that fulfils that
+  design is built, and only the parts needed now. What is foreseen but not
+  needed yet stands in the specification or in an issue, not in code: an
   abstraction, an option or a piece of infrastructure built in advance has to
-  be carried by every later change, and is often wrong once the need does come.
+  be carried by every later change. Simple means few parts, few special paths
+  and few ideas that a reader has to hold, not the least effort today.
