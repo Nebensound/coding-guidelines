@@ -353,7 +353,9 @@ Not everything is public, but for everything that is written the question is
 asked whether a reason speaks against it: internal knowledge, business rules,
 [credentials](items/D0016.md), or data and contracts of others. Without such a reason
 it is made public under a licence, and a part that is of use to others
-becomes available to every project that way.
+becomes available to every project that way. Making the source public opens
+no access: who may change it, and what it may reach, stays closed as [P0011 (least-access)](items/P0011.md)
+says.
 
 ### P0011 (least-access)
 
@@ -363,11 +365,13 @@ Access is closed by default and opened only as far as a task needs.
 
 #### Explanation
 
-This holds for the visibility of code, for the permissions of people, jobs and
-bots, and for where [credentials](items/D0016.md) and [personal data](items/D0017.md) may
-appear, such as logs, examples and public pages. Code that nobody has
-reviewed yet has no task that needs a [credential](items/D0016.md) or the right to
-write; those reach only what has been reviewed and merged.
+This is about who and what may act and what they may reach: what a part of
+the code exposes to other parts, the permissions of people, jobs and bots,
+and where [credentials](items/D0016.md) and [personal data](items/D0017.md) may appear, such as
+logs and examples. Code that nobody has reviewed yet has no task that needs a
+[credential](items/D0016.md) or the right to write; those reach only what has been
+reviewed and merged. Whether work is made public is a different question,
+which [P0025 (open-by-default)](items/P0025.md) answers.
 
 ### P0012 (trusted-dependencies)
 

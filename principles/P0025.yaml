@@ -6,4 +6,6 @@ explanation: |
   asked whether a reason speaks against it: internal knowledge, business rules,
   [credentials][D0016], or data and contracts of others. Without such a reason
   it is made public under a licence, and a part that is of use to others
-  becomes available to every project that way.
+  becomes available to every project that way. Making the source public opens
+  no access: who may change it, and what it may reach, stays closed as [P0011]
+  says.
