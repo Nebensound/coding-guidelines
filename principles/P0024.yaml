@@ -1,0 +1,10 @@
+name: shared-once
+statement: Logic that more than one project needs exists once, as a part that every project can use.
+status: active
+explanation: |
+  This is modularity ([P0003]) beyond one project. Before something generic is
+  written, one looks whether another project or a library already has it, and
+  a second copy is the signal to draw the part out. The shared part is public
+  where it carries nothing internal ([P0025]), because a public project cannot
+  depend on a private one. Mechanisms that several repositories need, such as a
+  pipeline, exist once in the same way.

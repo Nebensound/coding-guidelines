@@ -30,6 +30,8 @@ What the code itself is made of, and in which language.
 
 <!-- item: P0003 -->
 
+<!-- item: P0024 -->
+
 <!-- item: P0002 -->
 
 <!-- item: P0007 -->
@@ -65,10 +67,13 @@ How a change is cut and traced, and what it may do to what others already use.
 
 <!-- item: P0019 -->
 
-## Access and trust
+## Openness, access and trust
 
-What can reach code, data and credentials is kept as small as the work allows,
-and so is the code that is trusted without being written here.
+What is written is open where nothing speaks against it; what can reach code,
+data and credentials is kept as small as the work allows, and so is the code
+that is trusted without being written here.
+
+<!-- item: P0025 -->
 
 <!-- item: P0011 -->
 

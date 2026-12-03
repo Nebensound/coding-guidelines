@@ -127,6 +127,21 @@ storage and hardware around it, and dependencies point from that technology
 toward the domain, never the other way. The same holds at every scale, from a
 function to a repository.
 
+### P0024 (shared-once)
+
+Logic that more than one project needs exists once, as a part that every project can use.
+
+- `status`: `active`
+
+#### Explanation
+
+This is modularity ([P0003 (modular)](items/P0003.md)) beyond one project. Before something generic is
+written, one looks whether another project or a library already has it, and
+a second copy is the signal to draw the part out. The shared part is public
+where it carries nothing internal ([P0025 (open-by-default)](items/P0025.md)), because a public project cannot
+depend on a private one. Mechanisms that several repositories need, such as a
+pipeline, exist once in the same way.
+
 ### P0002 (validated-once)
 
 A value is validated once, where it enters or is created, and from then on its type guarantees what it means.
@@ -165,8 +180,7 @@ Every fact has one authoritative source, and every other place derives from it o
 Two copies of a fact drift apart, and then nobody knows which one holds. A
 name for a thing of the [domain](items/D0006.md), a version, a rule, the help of a
 command: each is written in one place, and the other places generate it from
-there or link to it. Code and mechanisms that several repositories need exist
-once as well, in one central place, instead of as copies in each of them.
+there or link to it.
 
 ### P0017 (rust-first)
 
@@ -322,10 +336,25 @@ already in place is left alone. So an operation can be retried, by a person
 or by automation, without first finding out what the last attempt left
 behind.
 
-## Access and trust
+## Openness, access and trust
 
-What can reach code, data and credentials is kept as small as the work allows,
-and so is the code that is trusted without being written here.
+What is written is open where nothing speaks against it; what can reach code,
+data and credentials is kept as small as the work allows, and so is the code
+that is trusted without being written here.
+
+### P0025 (open-by-default)
+
+What is written is public unless there is a reason to keep it private.
+
+- `status`: `active`
+
+#### Explanation
+
+Not everything is public, but for everything that is written the question is
+asked whether a reason speaks against it: internal knowledge, business rules,
+credentials, or data and contracts of others. Without such a reason it is
+made public under a licence, and a part that is of use to others becomes
+available to every project that way.
 
 ### P0011 (least-access)
 
