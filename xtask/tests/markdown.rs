@@ -87,7 +87,7 @@ fn names_a_long_form_inside_other_text() {
     let text = "Text <!-- item: R0042 --> more <!-- other --> and <b>bold</b>.\n";
     let scan = scan(text);
     assert_eq!(scan.misplaced_long_forms, [5]);
-    assert!(scan.long_forms.is_empty());
+    assert_eq!(scan.long_forms, []);
 }
 
 #[test]
