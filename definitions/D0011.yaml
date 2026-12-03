@@ -1,7 +1,8 @@
-name: breaking-change
-term: breaking change
+name: personal-data
+term: personal data
 status: active
 meaning: |
-  A change after which something that worked before it no longer works without
-  being changed itself: code that uses a [public API][D0010], data that was
-  stored, or a configuration that was accepted.
+  Any information relating to an identified or identifiable natural person, as
+  Article 4(1) of the General Data Protection Regulation (Regulation (EU)
+  2016/679) defines it. A person can be identifiable through data that points
+  to them only together with other data, such as the address of a device.

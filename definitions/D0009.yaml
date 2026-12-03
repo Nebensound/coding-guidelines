@@ -1,7 +1,6 @@
-name: interface-contract
-term: interface contract
+name: deviation-from-a-rule
+term: deviation from a rule
 status: active
 meaning: |
-  What the two sides of an interface agree to rely on: the requests and
-  responses, the fields, the values and the errors that each side may send and
-  expect.
+  A deliberate decision that a repository, or a part of it, does not meet a rule
+  of these guidelines that applies to it.

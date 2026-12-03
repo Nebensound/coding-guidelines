@@ -4,7 +4,7 @@ status: active
 explanation: |
   Each part can be understood, tested and replaced on its own, and offers
   others no more than they need. The most important case is the
-  [domain][D0005]: its logic stays apart from the transport, interfaces,
+  [problem domain][D0002]: its logic stays apart from the transport, interfaces,
   storage and hardware around it, and dependencies point from that technology
-  toward the [domain][D0005], never the other way. The same holds at every
+  toward the [problem domain][D0002], never the other way. The same holds at every
   scale, from a function to a repository.

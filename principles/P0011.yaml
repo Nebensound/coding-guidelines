@@ -4,8 +4,8 @@ status: active
 explanation: |
   This is about who and what may act and what they may reach: what a part of
   the code exposes to other parts, the permissions of people, jobs and bots,
-  and where [credentials][D0016] and [personal data][D0017] may appear, such as
+  and where [credentials][D0010] and [personal data][D0011] may appear, such as
   logs and examples. Code that nobody has reviewed yet has no task that needs a
-  [credential][D0016] or the right to write; those reach only what has been
+  [credential][D0010] or the right to write; those reach only what has been
   reviewed and merged. Whether work is made public is a different question,
   which [P0025] answers.

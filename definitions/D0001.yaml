@@ -1,7 +1,8 @@
-name: own-code
-term: own code
+name: published
+term: published
 status: active
 meaning: |
-  Code written and maintained by hand by those who work on a repository, as
-  opposed to code that a program generates and to third-party code taken over
-  unchanged, even when those are committed.
+  Made available for others to use under a name that fixes what it is: a
+  release or a package under its version, a container image under its version
+  or its digest. A branch, an open pull request and a tag that moves, such as
+  `latest`, name nothing published.

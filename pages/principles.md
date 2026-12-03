@@ -20,7 +20,7 @@ The stated intent decides what is correct, not what the code happens to do today
 
 #### Explanation
 
-Requirements, specifications and the agreed model of the [domain](items/D0005.md) say
+Requirements, specifications and the agreed model of the [problem domain](items/D0002.md) say
 how a product should behave. Existing code and its tests show how it behaves
 now; they are evidence of that, not a source of rules. Where the intent is
 unclear, it is asked for, not read back from the code or from its tests.
@@ -77,7 +77,7 @@ Whatever is touched is left better than it was found, and what exists is not kep
 A change that works in an area brings that area closer to the rules, without
 rewriting what it has no reason to touch. What exists has no weight of its
 own: habit and existing code are no reason to keep a
-[deviation from a rule](items/D0015.md), and a solution is not bent to keep what
+[deviation from a rule](items/D0009.md), and a solution is not bent to keep what
 exists. A break of what others rely on is right when it makes things much
 simpler, and it is made visibly ([P0014 (compatible-or-marked-break)](items/P0014.md)). The principle does not mean to
 overturn things constantly.
@@ -105,7 +105,7 @@ A kind of problem is solved by one rule instead of special cases, and an excepti
 
 Special cases pile up, and each has to be known to every later change; a rule
 that removes the kind of problem has to be known once. An exception, a
-[suppression](items/D0014.md) or a [deviation from a rule](items/D0015.md), covers only the
+[suppression](items/D0008.md) or a [deviation from a rule](items/D0009.md), covers only the
 place or the case that needs it and says why where it stands. A second
 exception of the same kind is a sign that the rule needs changing.
 
@@ -123,9 +123,9 @@ Code is built from parts that each have one responsibility and a small, explicit
 
 Each part can be understood, tested and replaced on its own, and offers
 others no more than they need. The most important case is the
-[domain](items/D0005.md): its logic stays apart from the transport, interfaces,
+[problem domain](items/D0002.md): its logic stays apart from the transport, interfaces,
 storage and hardware around it, and dependencies point from that technology
-toward the [domain](items/D0005.md), never the other way. The same holds at every
+toward the [problem domain](items/D0002.md), never the other way. The same holds at every
 scale, from a function to a repository.
 
 ### P0024 (shared-once)
@@ -151,8 +151,8 @@ A value is validated once, where it enters or is created, and from then on its t
 
 #### Explanation
 
-A value from outside becomes a type of the [domain](items/D0005.md) at the
-[system boundary](items/D0006.md); a value made inside is checked where it is made.
+A value from outside becomes a type of the [problem domain](items/D0002.md) at the
+[system boundary](items/D0003.md); a value made inside is checked where it is made.
 After that an invalid value or state cannot be represented, and no later code
 checks again what the type already guarantees. Values that mean different
 things have different types, even where they are stored alike.
@@ -179,7 +179,7 @@ Every fact has one authoritative source, and every other place derives from it o
 #### Explanation
 
 Two copies of a fact drift apart, and then nobody knows which one holds. A
-name for a thing of the [domain](items/D0005.md), a version, a rule, the help of a
+name for a thing of the [problem domain](items/D0002.md), a version, a rule, the help of a
 command: each is written in one place, and the other places generate it from
 there or link to it.
 
@@ -231,7 +231,7 @@ Code that no test has run is code that nobody has seen work, whatever else is
 known about it. A measure such as coverage shows what has not been seen; it
 does not prove what has. Evidence holds only for what it was taken from: a
 test of the source tree or of another build says little about the
-[release artifact](items/D0012.md), started the way it is started in production.
+[release artifact](items/D0007.md), started the way it is started in production.
 
 ### P0006 (same-result-everywhere)
 
@@ -244,7 +244,7 @@ The result of a check or a build follows from the state of the repository alone.
 What a result depends on, such as the versions of the tools and of the
 dependencies and their configuration, is fixed in the repository, so that a
 developer's machine and the automation get the same result for the same
-state. What depends on the network, the clock or a [credential](items/D0016.md) is not
+state. What depends on the network, the clock or a [credential](items/D0010.md) is not
 part of such a result; it is run and reported apart from it.
 
 ### P0008 (programs-enforce)
@@ -294,25 +294,25 @@ Every change and every decision can be traced to its reason.
 From a line, a version or a setting one finds the change that brought it,
 and from the change the issue or the decision that asked for it and the
 reason given there. A decision that shapes later work, such as a choice of
-architecture or a [deviation from a rule](items/D0015.md), is recorded with its reason
+architecture or a [deviation from a rule](items/D0009.md), is recorded with its reason
 where the next reader will look for it.
 
 ### P0014 (compatible-or-marked-break)
 
-What others rely on changes only compatibly, or visibly as a [breaking change](items/D0011.md).
+What others rely on changes only compatibly, or visibly as a [breaking change](items/D0006.md).
 
 - `status`: `active`
 
 #### Explanation
 
-Others rely on a [public API](items/D0010.md), an [interface contract](items/D0009.md), a stored
+Others rely on a [public API](items/D0005.md), an [interface contract](items/D0004.md), a stored
 format, an identifier or an address. A change to such a thing keeps what
-worked working, or it is a [breaking change](items/D0011.md) that says so and how to
-move on. What is [published](items/D0003.md) is not changed at all ([P0018 (published-is-immutable)](items/P0018.md)).
+worked working, or it is a [breaking change](items/D0006.md) that says so and how to
+move on. What is [published](items/D0001.md) is not changed at all ([P0018 (published-is-immutable)](items/P0018.md)).
 
 ### P0018 (published-is-immutable)
 
-What is [published](items/D0003.md) is never changed; a correction is a new version.
+What is [published](items/D0001.md) is never changed; a correction is a new version.
 
 - `status`: `active`
 
@@ -338,7 +338,7 @@ behind.
 ## Openness, access and trust
 
 What is written is open where nothing speaks against it; what can reach code,
-data and [credentials](items/D0016.md) is kept as small as the work allows, and so is the code
+data and [credentials](items/D0010.md) is kept as small as the work allows, and so is the code
 that is trusted without being written here.
 
 ### P0025 (open-by-default)
@@ -351,7 +351,7 @@ What is written is public unless there is a reason to keep it private.
 
 Not everything is public, but for everything that is written the question is
 asked whether a reason speaks against it: internal knowledge, business rules,
-[credentials](items/D0016.md), or data and contracts of others. Without such a reason
+[credentials](items/D0010.md), or data and contracts of others. Without such a reason
 it is made public under a licence, and a part that is of use to others
 becomes available to every project that way. Making the source public opens
 no access: who may change it, and what it may reach, stays closed as [P0011 (least-access)](items/P0011.md)
@@ -367,9 +367,9 @@ Access is closed by default and opened only as far as a task needs.
 
 This is about who and what may act and what they may reach: what a part of
 the code exposes to other parts, the permissions of people, jobs and bots,
-and where [credentials](items/D0016.md) and [personal data](items/D0017.md) may appear, such as
+and where [credentials](items/D0010.md) and [personal data](items/D0011.md) may appear, such as
 logs and examples. Code that nobody has reviewed yet has no task that needs a
-[credential](items/D0016.md) or the right to write; those reach only what has been
+[credential](items/D0010.md) or the right to write; those reach only what has been
 reviewed and merged. Whether work is made public is a different question,
 which [P0025 (open-by-default)](items/P0025.md) answers.
 

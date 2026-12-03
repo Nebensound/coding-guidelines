@@ -1,8 +1,8 @@
 name: compatible-or-marked-break
-statement: What others rely on changes only compatibly, or visibly as a [breaking change][D0011].
+statement: What others rely on changes only compatibly, or visibly as a [breaking change][D0006].
 status: active
 explanation: |
-  Others rely on a [public API][D0010], an [interface contract][D0009], a stored
+  Others rely on a [public API][D0005], an [interface contract][D0004], a stored
   format, an identifier or an address. A change to such a thing keeps what
-  worked working, or it is a [breaking change][D0011] that says so and how to
-  move on. What is [published][D0003] is not changed at all ([P0018]).
+  worked working, or it is a [breaking change][D0006] that says so and how to
+  move on. What is [published][D0001] is not changed at all ([P0018]).

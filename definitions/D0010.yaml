@@ -1,8 +1,6 @@
-name: public-api
-term: public API
+name: credential
+term: credential
 status: active
 meaning: |
-  The part of a library, a service or a program that code or people outside it
-  use: the items a library exports, the endpoints of a service, the commands and
-  options of a command line. Public means usable from outside that piece of
-  software, not visible on the internet.
+  A value that grants access or proves an identity, such as a password, a token
+  or a private key, wherever it is kept.

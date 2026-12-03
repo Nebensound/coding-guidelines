@@ -1,7 +1,6 @@
-name: open-boundary
-term: open boundary
+name: release-artifact
+term: release artifact
 status: active
 meaning: |
-  A [system boundary][D0006] whose [interface contract][D0009] deliberately
-  admits values that the program cannot know in advance, such as fields or
-  values of an enumeration that another party may add later.
+  What a build makes from the source to be shipped, such as a package, a
+  binary, a container image, a firmware image or a rendered document.

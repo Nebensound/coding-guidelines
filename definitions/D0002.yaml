@@ -1,8 +1,7 @@
-name: production-code
-term: production code
+name: problem-domain
+term: problem domain
 status: active
 meaning: |
-  [Own code][D0001] that is part of what a repository ships or runs in
-  operation, other than tests and the data they use. A repository's
-  [repository tasks][D0004] and the scripts of its automation are own code, but
-  not production code.
+  The subject a product deals with: its things, its rules and the words for
+  them, as opposed to the technology that carries it, such as transport, user
+  interfaces, storage and hardware.

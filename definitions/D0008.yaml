@@ -1,7 +1,7 @@
-name: escape-hatch
-term: escape hatch
+name: suppression
+term: suppression
 status: active
 meaning: |
-  A type or an operation that lets a value through without the type checker
-  knowing what it is: a dynamic type such as `any` or `Any`, a general
-  `object`, an unstructured map or JSON value, or an unchecked cast.
+  A marker in code or in the configuration of a tool that keeps a formatter, a
+  linter, a type checker or a coverage measurement from reporting what it would
+  report otherwise.
