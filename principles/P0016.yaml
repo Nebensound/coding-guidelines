@@ -1,11 +1,10 @@
-name: explicit
-statement: What one relies on is stated where it is used, and nothing is left to absence or to a default of something else.
+name: efficient
+statement: Efficiency is part of the design, and what is tuned beyond that is what has been measured.
 status: active
 explanation: |
-  This is the side of whoever uses something: a tool, a library, a platform, a
-  configuration. A setting that matters is stated where it applies, also where
-  it equals today's default, since a default of something else can change and a
-  reader should not have to know it. The same holds for data: a missing value,
-  an empty one and an unknown one are different things and do not stand in for
-  each other, and a step that had nothing to do says so. This does not speak
-  against defaults in what one offers to others ([P0027]).
+  Between waste and tuning too early, efficiency is designed in and tuning
+  follows measurement. Efficiency is part of quality and is thought of in the
+  design: the algorithm, the structure of the data, how often something runs,
+  and what it costs in time, memory, network and energy. What goes beyond that
+  is tuned where a measurement shows the need. It holds in every language, also
+  where the language does not give it for free.

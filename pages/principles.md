@@ -3,432 +3,318 @@
 # Principles
 
 What the rules are built on: the directions the organization has decided on,
-which answer why the rules are as they are. A principle binds nothing by itself
-and cannot be decided for a single change; a rule names the principles it rests
-on, and its rationale says how.
+which answer why the rules are as they are. They are an abstraction of the
+guidelines for code of high quality, not rules: a principle binds nothing by
+itself and cannot be decided for a single change. Most of them answer a
+question that has two ends and say where between those ends the organization
+stands. A rule names the principles it rests on, and its rationale says how.
 
-## How to decide
+## Deciding what to build
 
-The most general directions, which every other principle and every rule
-follow.
+What is right, how far the design looks ahead, and where it is written down.
 
-### P0001 (intent-decides)
+### P0001 (intent-over-existing)
 
-The stated intent decides what is correct, not what the code happens to do today.
-
-- `status`: `active`
-
-#### Explanation
-
-Requirements, specifications and the agreed model of the [problem domain](items/D0002.md) say
-how a product should behave. Existing code and its tests show how it behaves
-now; they are evidence of that, not a source of rules. Where the intent is
-unclear, it is asked for, not read back from the code or from its tests.
-
-### P0026 (thought-through-first)
-
-A design is thought through as a whole and written down before any of it is built.
+The stated intent decides what is right; what exists is no reason in itself, and it is made better when it is touched, not rewritten for its own sake.
 
 - `status`: `active`
 
 #### Explanation
 
-The larger and the more critical a thing is, the more is decided before its
-first line is written: what it is for, which parts it has and where one ends
-and the next begins, what it must never do, and how it fails. The design is
-tested against every case one can think of and recorded, as a specification
-or as documented decisions. Critical infrastructure is not put up quickly to
-see whether it holds. Thinking far and building little belong together: the
-design covers the whole, and what is built of it follows [P0015 (simple)](items/P0015.md).
+Between what is and what should be, the intent decides. It is stated in the
+documentation ([P0015 (documentation-is-the-specification)](items/P0015.md)); existing code and its tests show how a thing behaves
+now and are evidence of that, not a source of rules, and where the intent is
+unclear it is asked for. The usual way is no reason either: nothing is kept
+because it has always been done so, and a solution is not bent to keep what
+exists. A break of what others rely on is right when it makes things much
+simpler, and it is made visibly ([P0009 (whole-and-visible-change)](items/P0009.md)). What a change touches it brings
+closer to the rules, without rewriting what it has no reason to touch; the
+principle does not mean overturning things constantly.
 
-### P0015 (simple)
+### P0015 (documentation-is-the-specification)
 
-What is built is the simplest thing that fulfils its design, and of it only the part that is needed now.
-
-- `status`: `active`
-
-#### Explanation
-
-This is about what is built, not about how far one thinks. The whole is
-thought through first ([P0026 (thought-through-first)](items/P0026.md)); then the simplest thing that fulfils that
-design is built, and only the parts needed now. What is foreseen but not
-needed yet stands in the specification or in an issue, not in code: an
-abstraction, an option or a piece of infrastructure built in advance has to
-be carried by every later change. Simple means few parts, few special paths
-and few ideas that a reader has to hold, not the least effort today.
-
-### P0016 (explicit)
-
-What one relies on is stated where it is used, and nothing is left to absence or to a default of something else.
+The documentation is the specification: one text, written first and kept with the code, for those who use the thing and those who build it, with a marker wherever it describes what is not built yet.
 
 - `status`: `active`
 
 #### Explanation
 
-This is the side of whoever uses something: a tool, a library, a platform, a
-configuration. A setting that matters is stated where it applies, also where
-it equals today's default, since a default of something else can change and a
-reader should not have to know it. The same holds for data: a missing value,
-an empty one and an unknown one are different things and do not stand in for
-each other, and a step that had nothing to do says so. This does not speak
-against defaults in what one offers to others ([P0027 (sensible-defaults)](items/P0027.md)).
+Between describing afterwards and specifying apart, there is one text, not a
+specification and a documentation that drift apart. It is written first, with
+the thing and not after it, and says what the thing does: behaviour,
+interfaces, formats, errors, guarantees, and the reasons of the decisions
+behind them. The code is held to it and the tests are taken from it
+([P0007 (proven)](items/P0007.md)); where code and text differ, the code is wrong, or the text is
+changed on purpose in the same change ([P0009 (whole-and-visible-change)](items/P0009.md)). Wherever the text describes
+what is not built yet, a marker stands at that place and points to its issue;
+where no marker stands, the text is documented behaviour. It lives as near to
+the code as the language allows, in the code itself where the language offers
+it, never in a repository of its own, and serves those who use the thing and
+those who build it. An issue specifies a change and is done with it; the
+documentation specifies the state.
 
-### P0027 (sensible-defaults)
+### P0002 (think-far-build-little)
 
-What is offered to others works with sensible defaults, and a default is a promise that changes only as a [breaking change](items/D0006.md).
-
-- `status`: `active`
-
-#### Explanation
-
-This is the side of whoever offers something: a command line, an API, a
-configuration. It asks its user only for what the user has to decide;
-everything else has a default that is safe, that a user would expect, and
-that is documented. A default is part of what others rely on, so changing it
-is a [breaking change](items/D0006.md) ([P0014 (compatible-or-marked-break)](items/P0014.md)). The two sides belong together
-([P0016 (explicit)](items/P0016.md)): the one that offers keeps its defaults, and the one that uses does
-not lean on them where it matters.
-
-### P0021 (standards-before-inventions)
-
-An established standard or a maintained tool comes before an invention of one's own.
+A design is thought through for the future and written down first, and of it the simplest thing that fulfils it is built, and only the part that is needed now.
 
 - `status`: `active`
 
 #### Explanation
 
-What others have agreed on and keep up is understood by more people, has been
-tried by more uses and is maintained without the organization's work. An
-invention of one's own is the answer only where nothing established fits the
-need. The guidelines follow the same direction: where an established standard
-says what a rule would say, the rule refers to it. Each library or tool taken
-this way is a dependency, added on purpose and kept in sight ([P0012 (trusted-dependencies)](items/P0012.md)).
+Between building without a design and building in advance, the design goes
+far and the building stays small. The design comes first: what the thing is
+for, its parts and where one ends and the next begins, what it must never do
+and how it fails, tested against every case one can think of and written down
+in the documentation ([P0015 (documentation-is-the-specification)](items/P0015.md)). Critical infrastructure is not put up quickly
+to see whether it holds. Then the simplest thing that fulfils the design is
+built, and only the parts needed now; the rest stays described, with its
+marker, and is not in the code, and the design makes sure it will fit later.
+Simple means few parts, few special paths and few ideas a reader has to hold,
+not the least effort today.
 
-### P0023 (better-than-found)
+## Building it
 
-Whatever is touched is left better than it was found, and what exists is not kept for its own sake.
+How code is cut into parts, held strict and kept lean, and what it is made
+from.
 
-- `status`: `active`
+### P0003 (one-responsibility)
 
-#### Explanation
-
-A change that works in an area brings that area closer to the rules, without
-rewriting what it has no reason to touch, and names what it improves like
-everything else it brings ([P0013 (stated-and-complete)](items/P0013.md)). What exists has no weight of its own:
-habit and existing code are no reason to keep a [deviation from a rule](items/D0009.md),
-and a solution is not bent to keep what exists. A break of what others rely
-on is right when it makes things much simpler, and it is made visibly
-([P0014 (compatible-or-marked-break)](items/P0014.md)). The principle does not mean to overturn things constantly.
-
-### P0022 (stricter-in-doubt)
-
-Where two rules or two readings conflict, the stricter one holds.
+Code is built from parts that each have one responsibility and a small interface, with the logic of the [problem domain](items/D0001.md) kept apart from the technology around it.
 
 - `status`: `active`
 
 #### Explanation
 
-The stricter one is the one that demands more: stronger types, narrower
-access, more validation, more tests, fewer exceptions. It decides between
-rules of the same standing and between two readings of one rule; an
-obligation that binds from outside, such as the law, comes first in any case.
+Between one block and splinters, a part exists where a responsibility of its
+own exists, not for its own sake. Each part can be understood, tested and
+replaced on its own and offers others no more than they need. Dependencies
+point from the technology (transport, user interfaces, storage, hardware)
+toward the [problem domain](items/D0001.md), never the other way. The same holds at
+every scale, from a function to a repository.
 
-### P0010 (one-rule-per-kind)
+### P0004 (once)
 
-A kind of problem is solved by one rule instead of special cases, and an exception stays as narrow as its case and names its reason.
-
-- `status`: `active`
-
-#### Explanation
-
-Special cases pile up, and each has to be known to every later change; a rule
-that removes the kind of problem has to be known once. An exception, a
-[suppression](items/D0008.md) or a [deviation from a rule](items/D0009.md), covers only the
-place or the case that needs it and says why where it stands. A second
-exception of the same kind is a sign that the rule needs changing.
-
-## How code is built
-
-What the code itself is made of, and in which language.
-
-### P0003 (modular)
-
-Code is built from parts that each have one responsibility and a small, explicit interface.
+Every fact and every piece of logic exists once, across projects too, and is drawn out into a shared part when it is needed a second time.
 
 - `status`: `active`
 
 #### Explanation
 
-Each part can be understood, tested and replaced on its own, and offers
-others no more than they need. The most important case is the
-[problem domain](items/D0002.md): its logic stays apart from the transport, interfaces,
-storage and hardware around it, and dependencies point from that technology
-toward the [problem domain](items/D0002.md), never the other way. The same holds at every
-scale, from a function to a repository. A part exists where a responsibility
-of its own exists, not for its own sake; few parts is what [P0015 (simple)](items/P0015.md) asks.
+Between copying and abstracting in advance, the second need is the signal.
+Two copies drift apart: a fact, such as a name, a version, a rule or the help
+of a command, is written in one place, and every other place derives from it
+or refers to it. Before something generic is written, one looks whether
+another project or a library already has it; logic is drawn out into a shared
+part when it is needed a second time, not earlier. The shared part is public
+where it carries nothing internal ([P0012 (open-source-closed-access)](items/P0012.md)), since a public project cannot
+depend on a private one, and mechanisms that several repositories need exist
+once in the same way.
 
-### P0024 (shared-once)
+### P0005 (solve-the-kind)
 
-Logic that more than one project needs exists once, as a part that every project can use.
-
-- `status`: `active`
-
-#### Explanation
-
-This is modularity ([P0003 (modular)](items/P0003.md)) beyond one project, and the counterpart for code
-of what [P0009 (single-source)](items/P0009.md) says of facts. Before something generic is written, one looks
-whether another project or a library already has it, and a second copy is the
-signal to draw the part out. The shared part is public where it carries
-nothing internal ([P0025 (open-by-default)](items/P0025.md)), because a public project cannot depend on a
-private one. Mechanisms that several repositories need, such as a pipeline,
-exist once in the same way.
-
-### P0002 (validated-once)
-
-A value is validated once, where it enters or is created, and from then on its type guarantees what it means.
+A kind of problem gets one general solution instead of a special case each, and an exception stays as narrow as its case and names its reason.
 
 - `status`: `active`
 
 #### Explanation
 
-A value from outside becomes a type of the [problem domain](items/D0002.md) at the
-[system boundary](items/D0003.md); a value made inside is checked where it is made.
-After that an invalid value or state cannot be represented, and no later code
-checks again what the type already guarantees. Values that mean different
-things have different types, even where they are stored alike.
+Between a special case for every problem and a solution more general than the
+problem, the kind of problem at hand is solved. In code first: one mechanism
+instead of a branch for every case, because special cases pile up and each
+has to be known to every later change. An exception, a [suppression](items/D0007.md)
+or a [deviation from a rule](items/D0008.md), covers only the place that needs it and
+says why where it stands; a second exception of the same kind is a sign that
+the solution needs changing.
 
-### P0007 (logic-in-testable-code)
+### P0006 (strict-and-early)
 
-Logic lives in code that can be tested.
-
-- `status`: `active`
-
-#### Explanation
-
-The templates of a user interface, lambdas in a device configuration, SQL kept
-in strings, the function nodes of a flow editor, workflows and glue scripts
-carry no logic of their own; they call code that is tested. A decision written
-into such a place is proven only by running it, and everything that depends on
-it carries what nobody tested.
-
-### P0009 (single-source)
-
-Every fact has one authoritative source, and every other place derives from it or refers to it.
+Types guarantee what a value means, a fault shows itself as early and as loudly as it can, and in doubt the stricter reading holds.
 
 - `status`: `active`
 
 #### Explanation
 
-Two copies of a fact drift apart, and then nobody knows which one holds. A
-name for a thing of the [problem domain](items/D0002.md), a version, a rule, the help of
-a command: each is written in one place, and the other places generate it from
-there or link to it. This is about facts; code and mechanisms that several
-projects need are the matter of [P0024 (shared-once)](items/P0024.md).
+Between tolerant and strict, the organization is strict. A value is validated
+once, where it enters or is created, and from then on its type guarantees
+what it means: an invalid state cannot be written down, and values that mean
+different things have different types. The earlier a fault shows, the cheaper
+its cause is found: when the code is compiled rather than in a test, when a
+service or a device starts rather than on a rare path months later; nothing
+fails in silence. Where two rules of the same standing or two readings of one
+rule conflict, the one that demands more holds; an obligation from outside,
+such as the law, comes first in any case.
 
-### P0017 (rust-first)
+### P0016 (efficient)
 
-Rust is the language of choice, and another language needs a reason that lies in its target.
-
-- `status`: `active`
-
-#### Explanation
-
-In Rust the organization's demands on types, on errors and on evidence from
-what ships can be met without extra constructs and without risk left for
-runtime. A reason that lies in the target is one of where the code runs and
-what it has to work with: the platform, an ecosystem that exists only in
-another language, or the system it has to fit into; habit and personal
-preference are not such reasons. The choice is about what the organization
-writes itself: a maintained tool or library in another language is used as
-what it is ([P0021 (standards-before-inventions)](items/P0021.md)). The languages that keep their established areas are
-named by the rules on the choice of a language, not here.
-
-## Evidence
-
-A fault is to be found early, and a result counts only where it was seen on
-what ships, can be reproduced and is checked by a program where one can.
-
-### P0004 (fail-early-and-loudly)
-
-A fault shows itself at the earliest point that can detect it, and nothing fails in silence.
+Efficiency is part of the design, and what is tuned beyond that is what has been measured.
 
 - `status`: `active`
 
 #### Explanation
 
-The earlier a fault shows, the cheaper it is to find its cause: a wrong type
-when the code is compiled, not in a test; a wrong configuration when a service
-or a device starts, not on a rare path months later. Silence is the worst way
-to fail, because nobody looks for a fault that reported nothing: a swallowed
-error, a stale reading passed on as current and a warning nobody has to act
-on all fail in silence.
+Between waste and tuning too early, efficiency is designed in and tuning
+follows measurement. Efficiency is part of quality and is thought of in the
+design: the algorithm, the structure of the data, how often something runs,
+and what it costs in time, memory, network and energy. What goes beyond that
+is tuned where a measurement shows the need. It holds in every language, also
+where the language does not give it for free.
 
-### P0005 (seen-working-as-shipped)
+### P0010 (adopt-before-inventing)
 
-Code counts as working only once it has been seen to work, in the form in which it ships and under the conditions in which it runs.
-
-- `status`: `active`
-
-#### Explanation
-
-Code that no test has run is code that nobody has seen work, whatever else is
-known about it. A measure such as coverage shows what has not been seen; it
-does not prove what has. Evidence holds only for what it was taken from: a
-test of the source tree says little about the [release artifact](items/D0007.md)
-installed outside it, and firmware is seen to work on the hardware it runs on.
-
-### P0006 (same-result-everywhere)
-
-The result of a check or a build follows from the state of the repository alone.
+An established standard or a maintained tool comes before an invention of one's own, and each one taken is taken on purpose.
 
 - `status`: `active`
 
 #### Explanation
 
-What a result depends on, such as the versions of the tools and of the
-dependencies and their configuration, is fixed in the repository, so that a
-developer's machine and the automation get the same result for the same
-state. What depends on the network, the clock or a [credential](items/D0010.md) is not
-part of such a result; it is run and reported apart from it.
+Between building it oneself and taking what exists, the organization takes
+what exists, on purpose. What others agreed on and keep up is understood by
+more people, tried by more uses and maintained without the organization's
+work; an invention of one's own is the answer only where nothing
+established fits. Each library, base image, component, tool and action taken
+runs with what the repository can reach, so it is taken on purpose and
+watched for as long as it stays, and their number stays small.
 
-### P0008 (programs-enforce)
+### P0011 (rust-first)
 
-What a program can check or enforce is left to a program, not to memory or to review.
-
-- `status`: `active`
-
-#### Explanation
-
-A program applies a rule the same way every time and in every repository;
-memory and attention do not. A formatter settles the layout, a type checker
-what a value may be, a schema what a configuration may hold, and a protection
-that every repository needs comes with it instead of with someone remembering
-it. Review is kept for what no program can judge.
-
-## Changes and what others rely on
-
-How a change is cut and traced, and what it may do to what others already use.
-
-### P0013 (stated-and-complete)
-
-A change brings what it says, all of it, and nothing it does not say.
+What the organization writes itself is written in Rust, unless the target demands another language.
 
 - `status`: `active`
 
 #### Explanation
 
-A change states its purpose and brings everything that purpose affects, such
-as tests, documentation, schemas and configuration. The purpose may widen
-while the change is worked on, for instance when the construct beneath a
-fault proves wrong. Then the wider purpose gets its own issue and the change
-names everything it brings; whether the parts land together, one after the
-other or stacked on each other is decided by urgency and by what can be
-reviewed. What a change improves beside its purpose ([P0023 (better-than-found)](items/P0023.md)) it names like
-everything else it brings. The principle does not ask for the smallest
-possible change.
+In Rust the demands on types, on errors, on evidence from what ships and on
+efficiency ([P0016 (efficient)](items/P0016.md)) are met without extra constructs. A reason that lies in
+the target is the platform, an ecosystem that exists only in another
+language, or the system the code has to fit into; habit and preference are
+not. The principle is about what the organization writes itself: a
+maintained tool in another language is used as what it is ([P0010 (adopt-before-inventing)](items/P0010.md)). The
+languages that keep their established areas are named by the rules, not
+here.
 
-### P0020 (traceable)
+## Proving and running it
 
-Every change and every decision can be traced to its reason.
+When something counts as working, and how it behaves once it runs.
 
-- `status`: `active`
+### P0007 (proven)
 
-#### Explanation
-
-From a line, a version or a setting one finds the change that brought it,
-and from the change the issue or the decision that asked for it and the
-reason given there. A decision that shapes later work, such as a choice of
-architecture or a [deviation from a rule](items/D0009.md), is recorded with its reason
-where the next reader will look for it.
-
-### P0014 (compatible-or-marked-break)
-
-What others rely on changes only compatibly, or visibly as a [breaking change](items/D0006.md).
+Nothing counts as working until it is proven: all code is tested, in the form in which it ships, with the same result everywhere, and what a program can check is checked by a program.
 
 - `status`: `active`
 
 #### Explanation
 
-Others rely on a [public API](items/D0005.md), an [interface contract](items/D0004.md), a stored
-format, an identifier or an address. A change to such a thing keeps what
-worked working, or it is a [breaking change](items/D0006.md) that says so and how to
-move on. What is [published](items/D0001.md) is not changed at all ([P0018 (published-is-immutable)](items/P0018.md)).
+Between trusting and proving, a sample and all of it, a person and a program,
+the organization proves all of it, by a program where it can. Code that no
+test has run is code nobody has seen work, so all code is tested, completely,
+by tests that state behaviour taken from the intent ([P0001 (intent-over-existing)](items/P0001.md)); a measure such
+as coverage shows what has not been seen and does not prove what has.
+Evidence holds for what it was taken from: the [release artifact](items/D0006.md)
+installed outside the source tree, firmware on the hardware it runs on. The
+same state gives the same result on every machine, because what a result
+depends on is fixed in the repository. Logic lives in code that can be
+tested, not in the templates of a user interface, lambdas of a device
+configuration, SQL kept in strings, function nodes of a flow editor,
+workflows or glue scripts. What a program can check or enforce is left to a
+program; review is kept for what no program can judge.
 
-### P0018 (published-is-immutable)
+### P0013 (built-to-run)
 
-What is [published](items/D0001.md) is never changed; a correction is a new version.
-
-- `status`: `active`
-
-#### Explanation
-
-Others may already depend on it, and changing it in place would let one name
-mean two things. Where the correction breaks what others rely on, its new
-version says so ([P0014 (compatible-or-marked-break)](items/P0014.md)).
-
-### P0019 (repeatable)
-
-An operation can be repeated without harm.
+What runs shows its state, fails into a safe one, can be repeated without harm, takes a step that cannot be undone last, and records data on purpose.
 
 - `status`: `active`
 
 #### Explanation
 
-A write job, a synchronization or a migration that is interrupted, retried or
-started twice leaves the same state as a single run; a message delivered twice
-takes effect once, and a command sent to a device again does no more than the
-first. So an operation can be retried, by a person or by automation, without
-first finding out what the last attempt left behind.
+Between hoping it runs and expecting it to fail, the organization expects the
+fault. A service, a job or a device shows whether it works, by a check that
+means something and by reporting what failed. On a fault it goes into a state
+that harms nothing, and there is a tried way back. An operation that is
+interrupted, retried or started twice leaves the same state as one run. A
+step that cannot be undone comes after everything that can be checked, with a
+way back where one exists. For every kind of data it is decided what it is
+for, how detailed it is, how long it is kept and who may see it: enough is
+recorded to decide later and to find out what went wrong, nothing is hoarded
+without a purpose, and [personal data](items/D0010.md) is the narrowest case.
 
-## Openness, access and trust
+## Changing it
 
-What is written is open where nothing speaks against it; what can reach code,
-data and [credentials](items/D0010.md) is kept as small as the work allows, and so is the code
-that is trusted without being written here.
+What a change brings, and what it may do to what others use.
 
-### P0025 (open-by-default)
+### P0009 (whole-and-visible-change)
 
-What is written is public unless there is a reason to keep it private.
-
-- `status`: `active`
-
-#### Explanation
-
-Not everything is public, but for everything that is written the question is
-asked whether a reason speaks against it: internal knowledge, business rules,
-[credentials](items/D0010.md), or data and contracts of others. Without such a reason
-it is made public under a licence, and a part that is of use to others
-becomes available to every project that way. Making the source public opens
-no access: who may change it, and what it may reach, stays closed as [P0011 (least-access)](items/P0011.md)
-says.
-
-### P0011 (least-access)
-
-Access is closed by default and opened only as far as a task needs.
+A change brings all of what it says and can be traced to its reason; what others rely on changes compatibly or as a visible break, and what is [published](items/D0002.md) is never changed.
 
 - `status`: `active`
 
 #### Explanation
 
-This is about who and what may act and what they may reach: an endpoint asks
-for authentication unless it is meant to be open, a database user or a device
-holds only the rights it needs, a part of the code exposes no more than others
-use, and [credentials](items/D0010.md) and [personal data](items/D0011.md) appear only where they
-are needed. Automation is one more case: code that nobody has reviewed yet gets
-no [credential](items/D0010.md) and no right to write. Whether work is made public is a
-different question, which [P0025 (open-by-default)](items/P0025.md) answers.
+Between small and complete, and between stable and free to move, a change is
+complete and moves only visibly. It states its purpose and brings everything
+that purpose affects: tests, documentation, schemas, configuration. The
+purpose may widen while it is worked on, for instance when the construct
+beneath a fault proves wrong; then the wider purpose gets its issue, the
+change names everything it brings, and whether the parts land together, one
+after the other or stacked is decided by urgency and by what can be reviewed.
+The smallest possible change is not the aim. From a line, a version or a
+setting one finds the change, and from it the issue or decision and its
+reason. What others rely on, such as a [public API](items/D0003.md), an
+[interface contract](items/D0004.md), a stored format, an identifier, an address or a
+default, keeps working, or the change is a [breaking change](items/D0005.md) that says
+so and how to move on. What is [published](items/D0002.md) is not changed at all; a
+correction is a new version.
 
-### P0012 (trusted-dependencies)
+### P0008 (explicit-and-defaults)
 
-A dependency is code that is trusted, so it is added on purpose and kept in sight.
+What one uses is used explicitly, and what one offers comes with sensible defaults that are kept like any other promise.
 
 - `status`: `active`
 
 #### Explanation
 
-Every library, base image, library of a firmware, external component of a
-device configuration, tool and action that a repository uses runs with what the
-repository can reach. It is added for what it brings and watched for new
-versions and advisories for as long as it stays. This does not argue for
-writing by hand what a maintained library or tool already does ([P0021 (standards-before-inventions)](items/P0021.md)); it
-asks that each one is taken on purpose, so that their number stays small.
+Between implicit and explicit, the answer depends on the side one is on.
+Whoever uses a tool, a library, a platform or a configuration states a
+setting that matters where it applies, also where it equals today's
+default, since another's default can change; and a missing value, an empty
+one and an unknown one are different things. Whoever offers a command line,
+an API or a configuration asks a user only for what the user has to decide;
+everything else has a default that is safe, expected and documented, and
+changing it is a [breaking change](items/D0005.md) ([P0009 (whole-and-visible-change)](items/P0009.md)).
+
+## For people and in the open
+
+Who the work is written for, what is made public, and what stays closed.
+
+### P0014 (made-for-people)
+
+Code is written for the one who reads it next, and what a person uses is understandable, in their language and accessible.
+
+- `status`: `active`
+
+#### Explanation
+
+Between writing for the machine and writing for people, the organization
+writes for people. In code, names carry meaning and unit, one name stands for
+one thing of the [problem domain](items/D0001.md), clarity comes before cleverness,
+and a comment says why. What a person uses, a command line as much as a
+screen, speaks that person's language, says what went wrong in words they
+can act on, behaves as they would expect, and is accessible.
+
+### P0012 (open-source-closed-access)
+
+What is written is public unless a reason speaks against it, and access is closed unless a task needs it.
+
+- `status`: `active`
+
+#### Explanation
+
+Between open and closed there are two questions, with opposite answers. For
+everything that is written one asks whether a reason speaks against making it
+public: internal knowledge, business rules, [credentials](items/D0009.md), data and
+contracts of others. Without one it is made public under a licence, and so a
+part of use to others is available to every project. Access is the other
+question: an endpoint asks for authentication unless it is meant to be open,
+a database user or a device holds only the rights it needs, a part of the
+code exposes no more than others use, and code nobody has reviewed gets no
+[credential](items/D0009.md) and no right to write. Making the source public opens no
+access.

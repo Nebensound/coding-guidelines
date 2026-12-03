@@ -1,9 +1,17 @@
-name: logic-in-testable-code
-statement: Logic lives in code that can be tested.
+name: proven
+statement: "Nothing counts as working until it is proven: all code is tested, in the form in which it ships, with the same result everywhere, and what a program can check is checked by a program."
 status: active
 explanation: |
-  The templates of a user interface, lambdas in a device configuration, SQL kept
-  in strings, the function nodes of a flow editor, workflows and glue scripts
-  carry no logic of their own; they call code that is tested. A decision written
-  into such a place is proven only by running it, and everything that depends on
-  it carries what nobody tested.
+  Between trusting and proving, a sample and all of it, a person and a program,
+  the organization proves all of it, by a program where it can. Code that no
+  test has run is code nobody has seen work, so all code is tested, completely,
+  by tests that state behaviour taken from the intent ([P0001]); a measure such
+  as coverage shows what has not been seen and does not prove what has.
+  Evidence holds for what it was taken from: the [release artifact][D0006]
+  installed outside the source tree, firmware on the hardware it runs on. The
+  same state gives the same result on every machine, because what a result
+  depends on is fixed in the repository. Logic lives in code that can be
+  tested, not in the templates of a user interface, lambdas of a device
+  configuration, SQL kept in strings, function nodes of a flow editor,
+  workflows or glue scripts. What a program can check or enforce is left to a
+  program; review is kept for what no program can judge.

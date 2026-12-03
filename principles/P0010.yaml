@@ -1,9 +1,11 @@
-name: one-rule-per-kind
-statement: A kind of problem is solved by one rule instead of special cases, and an exception stays as narrow as its case and names its reason.
+name: adopt-before-inventing
+statement: An established standard or a maintained tool comes before an invention of one's own, and each one taken is taken on purpose.
 status: active
 explanation: |
-  Special cases pile up, and each has to be known to every later change; a rule
-  that removes the kind of problem has to be known once. An exception, a
-  [suppression][D0008] or a [deviation from a rule][D0009], covers only the
-  place or the case that needs it and says why where it stands. A second
-  exception of the same kind is a sign that the rule needs changing.
+  Between building it oneself and taking what exists, the organization takes
+  what exists, on purpose. What others agreed on and keep up is understood by
+  more people, tried by more uses and maintained without the organization's
+  work; an invention of one's own is the answer only where nothing
+  established fits. Each library, base image, component, tool and action taken
+  runs with what the repository can reach, so it is taken on purpose and
+  watched for as long as it stays, and their number stays small.

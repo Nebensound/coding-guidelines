@@ -1,7 +1,6 @@
-name: suppression
-term: suppression
+name: deviation-from-a-rule
+term: deviation from a rule
 status: active
 meaning: |
-  A marker in code or in the configuration of a tool that keeps a formatter, a
-  linter, a type checker or a coverage measurement from reporting what it would
-  report otherwise.
+  A deliberate decision that a repository, or a part of it, does not meet a rule
+  of these guidelines that applies to it.

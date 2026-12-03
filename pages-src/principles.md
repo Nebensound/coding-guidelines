@@ -1,53 +1,28 @@
 # Principles
 
 What the rules are built on: the directions the organization has decided on,
-which answer why the rules are as they are. A principle binds nothing by itself
-and cannot be decided for a single change; a rule names the principles it rests
-on, and its rationale says how.
+which answer why the rules are as they are. They are an abstraction of the
+guidelines for code of high quality, not rules: a principle binds nothing by
+itself and cannot be decided for a single change. Most of them answer a
+question that has two ends and say where between those ends the organization
+stands. A rule names the principles it rests on, and its rationale says how.
 
-## How to decide
+## Deciding what to build
 
-The most general directions, which every other principle and every rule
-follow.
+What is right, how far the design looks ahead, and where it is written down.
 
 <!-- item: P0001 -->
 
-<!-- item: P0026 -->
-
 <!-- item: P0015 -->
-
-<!-- item: P0016 -->
-
-<!-- item: P0027 -->
-
-<!-- item: P0021 -->
-
-<!-- item: P0023 -->
-
-<!-- item: P0022 -->
-
-<!-- item: P0010 -->
-
-## How code is built
-
-What the code itself is made of, and in which language.
-
-<!-- item: P0003 -->
-
-<!-- item: P0024 -->
 
 <!-- item: P0002 -->
 
-<!-- item: P0007 -->
+## Building it
 
-<!-- item: P0009 -->
+How code is cut into parts, held strict and kept lean, and what it is made
+from.
 
-<!-- item: P0017 -->
-
-## Evidence
-
-A fault is to be found early, and a result counts only where it was seen on
-what ships, can be reproduced and is checked by a program where one can.
+<!-- item: P0003 -->
 
 <!-- item: P0004 -->
 
@@ -55,30 +30,32 @@ what ships, can be reproduced and is checked by a program where one can.
 
 <!-- item: P0006 -->
 
-<!-- item: P0008 -->
+<!-- item: P0016 -->
 
-## Changes and what others rely on
+<!-- item: P0010 -->
 
-How a change is cut and traced, and what it may do to what others already use.
+<!-- item: P0011 -->
+
+## Proving and running it
+
+When something counts as working, and how it behaves once it runs.
+
+<!-- item: P0007 -->
 
 <!-- item: P0013 -->
 
-<!-- item: P0020 -->
+## Changing it
+
+What a change brings, and what it may do to what others use.
+
+<!-- item: P0009 -->
+
+<!-- item: P0008 -->
+
+## For people and in the open
+
+Who the work is written for, what is made public, and what stays closed.
 
 <!-- item: P0014 -->
-
-<!-- item: P0018 -->
-
-<!-- item: P0019 -->
-
-## Openness, access and trust
-
-What is written is open where nothing speaks against it; what can reach code,
-data and [credentials][D0010] is kept as small as the work allows, and so is the code
-that is trusted without being written here.
-
-<!-- item: P0025 -->
-
-<!-- item: P0011 -->
 
 <!-- item: P0012 -->

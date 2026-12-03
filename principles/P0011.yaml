@@ -1,11 +1,12 @@
-name: least-access
-statement: Access is closed by default and opened only as far as a task needs.
+name: rust-first
+statement: What the organization writes itself is written in Rust, unless the target demands another language.
 status: active
 explanation: |
-  This is about who and what may act and what they may reach: an endpoint asks
-  for authentication unless it is meant to be open, a database user or a device
-  holds only the rights it needs, a part of the code exposes no more than others
-  use, and [credentials][D0010] and [personal data][D0011] appear only where they
-  are needed. Automation is one more case: code that nobody has reviewed yet gets
-  no [credential][D0010] and no right to write. Whether work is made public is a
-  different question, which [P0025] answers.
+  In Rust the demands on types, on errors, on evidence from what ships and on
+  efficiency ([P0016]) are met without extra constructs. A reason that lies in
+  the target is the platform, an ecosystem that exists only in another
+  language, or the system the code has to fit into; habit and preference are
+  not. The principle is about what the organization writes itself: a
+  maintained tool in another language is used as what it is ([P0010]). The
+  languages that keep their established areas are named by the rules, not
+  here.

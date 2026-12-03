@@ -1,10 +1,13 @@
-name: fail-early-and-loudly
-statement: A fault shows itself at the earliest point that can detect it, and nothing fails in silence.
+name: once
+statement: Every fact and every piece of logic exists once, across projects too, and is drawn out into a shared part when it is needed a second time.
 status: active
 explanation: |
-  The earlier a fault shows, the cheaper it is to find its cause: a wrong type
-  when the code is compiled, not in a test; a wrong configuration when a service
-  or a device starts, not on a rare path months later. Silence is the worst way
-  to fail, because nobody looks for a fault that reported nothing: a swallowed
-  error, a stale reading passed on as current and a warning nobody has to act
-  on all fail in silence.
+  Between copying and abstracting in advance, the second need is the signal.
+  Two copies drift apart: a fact, such as a name, a version, a rule or the help
+  of a command, is written in one place, and every other place derives from it
+  or refers to it. Before something generic is written, one looks whether
+  another project or a library already has it; logic is drawn out into a shared
+  part when it is needed a second time, not earlier. The shared part is public
+  where it carries nothing internal ([P0012]), since a public project cannot
+  depend on a private one, and mechanisms that several repositories need exist
+  once in the same way.

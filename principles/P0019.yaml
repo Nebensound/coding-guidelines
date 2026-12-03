@@ -1,9 +1,0 @@
-name: repeatable
-statement: An operation can be repeated without harm.
-status: active
-explanation: |
-  A write job, a synchronization or a migration that is interrupted, retried or
-  started twice leaves the same state as a single run; a message delivered twice
-  takes effect once, and a command sent to a device again does no more than the
-  first. So an operation can be retried, by a person or by automation, without
-  first finding out what the last attempt left behind.

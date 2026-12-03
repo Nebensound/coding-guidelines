@@ -1,8 +1,10 @@
-name: compatible-or-marked-break
-statement: What others rely on changes only compatibly, or visibly as a [breaking change][D0006].
+name: made-for-people
+statement: Code is written for the one who reads it next, and what a person uses is understandable, in their language and accessible.
 status: active
 explanation: |
-  Others rely on a [public API][D0005], an [interface contract][D0004], a stored
-  format, an identifier or an address. A change to such a thing keeps what
-  worked working, or it is a [breaking change][D0006] that says so and how to
-  move on. What is [published][D0001] is not changed at all ([P0018]).
+  Between writing for the machine and writing for people, the organization
+  writes for people. In code, names carry meaning and unit, one name stands for
+  one thing of the [problem domain][D0001], clarity comes before cleverness,
+  and a comment says why. What a person uses, a command line as much as a
+  screen, speaks that person's language, says what went wrong in words they
+  can act on, behaves as they would expect, and is accessible.

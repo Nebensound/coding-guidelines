@@ -1,6 +1,7 @@
-name: release-artifact
-term: release artifact
+name: suppression
+term: suppression
 status: active
 meaning: |
-  What a build makes from the source to be shipped, such as a package, a
-  binary, a container image, a firmware image or a rendered document.
+  A marker in code or in the configuration of a tool that keeps a formatter, a
+  linter, a type checker or a coverage measurement from reporting what it would
+  report otherwise.

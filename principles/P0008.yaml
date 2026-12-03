@@ -1,9 +1,12 @@
-name: programs-enforce
-statement: What a program can check or enforce is left to a program, not to memory or to review.
+name: explicit-and-defaults
+statement: What one uses is used explicitly, and what one offers comes with sensible defaults that are kept like any other promise.
 status: active
 explanation: |
-  A program applies a rule the same way every time and in every repository;
-  memory and attention do not. A formatter settles the layout, a type checker
-  what a value may be, a schema what a configuration may hold, and a protection
-  that every repository needs comes with it instead of with someone remembering
-  it. Review is kept for what no program can judge.
+  Between implicit and explicit, the answer depends on the side one is on.
+  Whoever uses a tool, a library, a platform or a configuration states a
+  setting that matters where it applies, also where it equals today's
+  default, since another's default can change; and a missing value, an empty
+  one and an unknown one are different things. Whoever offers a command line,
+  an API or a configuration asks a user only for what the user has to decide;
+  everything else has a default that is safe, expected and documented, and
+  changing it is a [breaking change][D0005] ([P0009]).

@@ -1,8 +1,13 @@
-name: intent-decides
-statement: The stated intent decides what is correct, not what the code happens to do today.
+name: intent-over-existing
+statement: The stated intent decides what is right; what exists is no reason in itself, and it is made better when it is touched, not rewritten for its own sake.
 status: active
 explanation: |
-  Requirements, specifications and the agreed model of the [problem domain][D0002] say
-  how a product should behave. Existing code and its tests show how it behaves
-  now; they are evidence of that, not a source of rules. Where the intent is
-  unclear, it is asked for, not read back from the code or from its tests.
+  Between what is and what should be, the intent decides. It is stated in the
+  documentation ([P0015]); existing code and its tests show how a thing behaves
+  now and are evidence of that, not a source of rules, and where the intent is
+  unclear it is asked for. The usual way is no reason either: nothing is kept
+  because it has always been done so, and a solution is not bent to keep what
+  exists. A break of what others rely on is right when it makes things much
+  simpler, and it is made visibly ([P0009]). What a change touches it brings
+  closer to the rules, without rewriting what it has no reason to touch; the
+  principle does not mean overturning things constantly.

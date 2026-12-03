@@ -1,8 +1,0 @@
-name: stricter-in-doubt
-statement: Where two rules or two readings conflict, the stricter one holds.
-status: active
-explanation: |
-  The stricter one is the one that demands more: stronger types, narrower
-  access, more validation, more tests, fewer exceptions. It decides between
-  rules of the same standing and between two readings of one rule; an
-  obligation that binds from outside, such as the law, comes first in any case.
