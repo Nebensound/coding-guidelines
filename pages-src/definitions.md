@@ -6,15 +6,16 @@ topic uses is defined with that topic.
 
 ## Changes and code
 
-What a change is, and which code the rules about code mean.
+What a change is, when something counts as published, and which code the rules
+about code mean.
 
 <!-- item: D0001 -->
+
+<!-- item: D0004 -->
 
 <!-- item: D0002 -->
 
 <!-- item: D0003 -->
-
-<!-- item: D0004 -->
 
 <!-- item: D0005 -->
 

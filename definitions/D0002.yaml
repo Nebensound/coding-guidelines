@@ -3,5 +3,5 @@ term: own code
 status: active
 meaning: |
   Code written and maintained by hand by those who work on a repository, as
-  opposed to [generated files][D0004] and to third-party code taken over
+  opposed to code that a program generates and to third-party code taken over
   unchanged, even when those are committed.

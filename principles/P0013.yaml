@@ -1,9 +1,13 @@
-name: self-contained-change
-statement: A [change][D0001] does one thing, completely, and adds nothing that thing does not need.
+name: stated-and-complete
+statement: A change brings what it says, all of it, and nothing it does not say.
 status: active
 explanation: |
-  Completely: a change brings along what its purpose affects, such as tests,
-  documentation, schemas, configuration and [generated files][D0004]. Nothing
-  more: unrelated refactoring, mechanical reformatting, and abstractions,
-  dependencies or infrastructure for a need that has not arisen stay out. Such a
-  change can be reviewed, merged and reverted as a whole.
+  A [change][D0001] states its purpose and brings everything that purpose
+  affects, such as tests, documentation, schemas and configuration. The purpose
+  may widen while the change is worked on, for instance when the construct
+  beneath a fault proves wrong. Then the wider purpose gets its own issue and
+  the change names everything it brings; whether the parts land together, one
+  after the other or stacked on each other is decided by urgency and by what
+  can be reviewed. What does not belong in a change is what it does not name
+  and what has nothing to do with its purpose. The principle does not ask for
+  the smallest possible change.

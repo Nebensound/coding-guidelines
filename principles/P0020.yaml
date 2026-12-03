@@ -1,0 +1,9 @@
+name: traceable
+statement: Every change and every decision can be traced to its reason.
+status: active
+explanation: |
+  From a line, a version or a setting one finds the [change][D0001] that
+  brought it, and from the change the issue or the decision that asked for it
+  and the reason given there. A decision that shapes later work, such as a
+  choice of architecture or a [deviation][D0016], is recorded with its reason
+  where the next reader will look for it.

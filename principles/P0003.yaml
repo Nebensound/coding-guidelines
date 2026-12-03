@@ -1,8 +1,10 @@
-name: domain-logic-apart
-statement: "[Domain][D0006] logic stays apart from the transport, interfaces, storage and hardware around it."
+name: modular
+statement: Code is built from parts that each have one responsibility and a small, explicit interface.
 status: active
 explanation: |
-  Handlers, command lines, user interfaces, drivers and other adapters carry
-  data between the outside and the domain logic and decide nothing themselves.
-  So the logic can be tested on its own, without a network, a browser or a
-  device, and what surrounds it can change without touching it.
+  Each part can be understood, tested and replaced on its own, and offers
+  others no more than they need. The most important case is the
+  [domain][D0006]: its logic stays apart from the transport, interfaces,
+  storage and hardware around it, and dependencies point from that technology
+  toward the domain, never the other way. The same holds at every scale, from a
+  function to a repository.

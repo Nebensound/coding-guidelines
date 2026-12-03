@@ -1,0 +1,8 @@
+name: simple
+statement: The simplest solution that meets the need is chosen, and nothing is built for a need that does not exist yet.
+status: active
+explanation: |
+  Simple means few parts, few special paths and few ideas that a reader has to
+  hold, not the least effort today. A need is met when it arises: an
+  abstraction, an option or a piece of infrastructure built in advance has to
+  be carried by every later change, and is often wrong once the need does come.

@@ -3,7 +3,6 @@ statement: A dependency is code that is trusted, so it is added on purpose and k
 status: active
 explanation: |
   Every library, tool and action that a repository uses runs with what the
-  repository can reach. It is added for what it brings, chosen among maintained
-  and widely used options, and watched for new versions and advisories for as
-  long as it stays, so that it is always clear what is used and what needs an
-  update or a replacement.
+  repository can reach. It is added for what it brings, and watched for new
+  versions and advisories for as long as it stays, so that it is always clear
+  what is used and what needs an update or a replacement.

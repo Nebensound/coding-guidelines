@@ -1,0 +1,9 @@
+name: explicit
+statement: What is meant is written down, and nothing is inferred from absence or from a default.
+status: active
+explanation: |
+  Neither a reader nor a program should have to guess. A choice that matters is
+  stated where it applies, also where it happens to equal a default, which can
+  change. A missing value, an empty one and an unknown one are different
+  things and do not stand in for each other, and a step that had nothing to do
+  says so instead of saying nothing.

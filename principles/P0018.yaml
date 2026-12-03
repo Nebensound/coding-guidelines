@@ -1,0 +1,8 @@
+name: published-is-immutable
+statement: What is published is never changed; a correction is a new version.
+status: active
+explanation: |
+  Once something is [published][D0004], others may already depend on it, and
+  changing it in place would let one name mean two things. A fault in it is
+  corrected by publishing again under a new version; what was published stays
+  as it was.

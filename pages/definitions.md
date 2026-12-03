@@ -8,7 +8,8 @@ topic uses is defined with that topic.
 
 ## Changes and code
 
-What a change is, and which code the rules about code mean.
+What a change is, when something counts as published, and which code the rules
+about code mean.
 
 ### D0001 (change)
 
@@ -18,10 +19,18 @@ that one push brings.
 
 - `status`: `active`
 
+### D0004 (published)
+
+**published**: Made available for others to use under a version that names it, such as a
+release, a package in a registry or a container image under a tag. A branch
+or an open pull request is not published.
+
+- `status`: `active`
+
 ### D0002 (own-code)
 
 **own code**: Code written and maintained by hand by those who work on a repository, as
-opposed to [generated files](items/D0004.md) and to third-party code taken over
+opposed to code that a program generates and to third-party code taken over
 unchanged, even when those are committed.
 
 - `status`: `active`
@@ -31,14 +40,6 @@ unchanged, even when those are committed.
 **production code**: [Own code](items/D0002.md) other than tests and the data they use: the code of what a
 repository ships, and the code that does the repository's own work, such as
 its [repository tasks](items/D0005.md) and the scripts of its automation.
-
-- `status`: `active`
-
-### D0004 (generated-file)
-
-**generated file**: A file that a program writes from other sources, as opposed to one written by
-hand. A file that a tool writes once and people edit afterwards is not
-generated.
 
 - `status`: `active`
 

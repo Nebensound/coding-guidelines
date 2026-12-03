@@ -2,14 +2,15 @@
 
 # Principles
 
-What the rules are built on. A principle binds nothing by itself and cannot be
-decided for a single change; a rule names the principles it rests on, and its
-rationale says how.
+What the rules are built on: the directions the organization has decided on,
+which answer why the rules are as they are. A principle binds nothing by itself
+and cannot be decided for a single change; a rule names the principles it rests
+on, and its rationale says how.
 
-## Correct by construction
+## How to decide
 
-What a product should do is decided by its intent, and the code is built so
-that a wrong value or state cannot arise in the first place.
+The most general directions, which every other principle and every rule
+follow.
 
 ### P0001 (intent-decides)
 
@@ -24,6 +25,108 @@ how a product should behave. Existing code and its tests show how it behaves
 now; they are evidence of that, not a source of rules. Where the intent is
 unclear, it is asked for, not read back from the code or from its tests.
 
+### P0015 (simple)
+
+The simplest solution that meets the need is chosen, and nothing is built for a need that does not exist yet.
+
+- `status`: `active`
+
+#### Explanation
+
+Simple means few parts, few special paths and few ideas that a reader has to
+hold, not the least effort today. A need is met when it arises: an
+abstraction, an option or a piece of infrastructure built in advance has to
+be carried by every later change, and is often wrong once the need does come.
+
+### P0016 (explicit)
+
+What is meant is written down, and nothing is inferred from absence or from a default.
+
+- `status`: `active`
+
+#### Explanation
+
+Neither a reader nor a program should have to guess. A choice that matters is
+stated where it applies, also where it happens to equal a default, which can
+change. A missing value, an empty one and an unknown one are different
+things and do not stand in for each other, and a step that had nothing to do
+says so instead of saying nothing.
+
+### P0021 (standards-before-inventions)
+
+An established standard or a maintained tool comes before an invention of one's own.
+
+- `status`: `active`
+
+#### Explanation
+
+What others have agreed on and keep up is understood by more people, has been
+tried by more uses and is maintained without the organization's work. An
+invention of one's own is the answer only where nothing established fits the
+need. The guidelines follow the same direction: where an established standard
+says what a rule would say, the rule refers to it.
+
+### P0023 (better-than-found)
+
+Whatever is touched is left better than it was found, and what exists is not kept for its own sake.
+
+- `status`: `active`
+
+#### Explanation
+
+A change that works in an area brings that area closer to the rules, without
+rewriting what it has no reason to touch. What exists has no weight of its
+own: habit and existing code are no reason to keep a [deviation](items/D0016.md), and
+a solution is not bent to keep what exists. A break of what others rely on is
+right when it makes things much simpler, and it is made visibly ([P0014 (compatible-or-marked-break)](items/P0014.md)).
+The principle does not mean to overturn things constantly.
+
+### P0022 (stricter-in-doubt)
+
+Where two rules or two readings conflict, the stricter one holds.
+
+- `status`: `active`
+
+#### Explanation
+
+The stricter one is the one that demands more: stronger types, narrower
+access, more validation, more tests, fewer exceptions. It decides between
+rules of the same standing and between two readings of one rule; an
+obligation that binds from outside, such as the law, comes first in any case.
+
+### P0010 (one-rule-per-kind)
+
+A kind of problem is solved by one rule instead of special cases, and an exception stays as narrow as its case and names its reason.
+
+- `status`: `active`
+
+#### Explanation
+
+Special cases pile up, and each has to be known to every later change; a rule
+that removes the kind of problem has to be known once. Where an exception is
+needed, a [suppression](items/D0015.md) or a [deviation](items/D0016.md), it covers only the
+place or the case that needs it and says why where it stands. A second
+exception of the same kind is a sign that the rule needs changing.
+
+## How code is built
+
+What the code itself is made of, and in which language.
+
+### P0003 (modular)
+
+Code is built from parts that each have one responsibility and a small, explicit interface.
+
+- `status`: `active`
+
+#### Explanation
+
+Each part can be understood, tested and replaced on its own, and offers
+others no more than they need. The most important case is the
+[domain](items/D0006.md): its logic stays apart from the transport, interfaces,
+storage and hardware around it, and dependencies point from that technology
+toward the domain, never the other way. The same holds at every scale, from a
+function to a repository.
+
 ### P0002 (validated-once)
 
 A value is validated once, where it enters or is created, and from then on its type guarantees what it means.
@@ -33,28 +136,59 @@ A value is validated once, where it enters or is created, and from then on its t
 #### Explanation
 
 A value from outside becomes a type of the [domain](items/D0006.md) at the
-[system boundary](items/D0007.md); a value made inside is checked by the constructor of
-its type. After that an invalid value or state cannot be represented, and no
-later code checks again what the type already guarantees. Values that mean
-different things have different types, even where they are stored alike.
+[system boundary](items/D0007.md); a value made inside is checked where it is made.
+After that an invalid value or state cannot be represented, and no later code
+checks again what the type already guarantees. Values that mean different
+things have different types, even where they are stored alike.
 
-### P0003 (domain-logic-apart)
+### P0007 (logic-in-testable-code)
 
-[Domain](items/D0006.md) logic stays apart from the transport, interfaces, storage and hardware around it.
+Logic lives in code that can be tested.
 
 - `status`: `active`
 
 #### Explanation
 
-Handlers, command lines, user interfaces, drivers and other adapters carry
-data between the outside and the domain logic and decide nothing themselves.
-So the logic can be tested on its own, without a network, a browser or a
-device, and what surrounds it can change without touching it.
+Workflows, configuration, templates and glue scripts carry no logic of their
+own; they call code that is tested. This holds for automation as much as for
+the product: a decision written into a workflow or a script is proven only by
+running it, and every run that depends on it carries what nobody tested.
+
+### P0009 (single-source)
+
+Every fact has one authoritative source, and every other place derives from it or refers to it.
+
+- `status`: `active`
+
+#### Explanation
+
+Two copies of a fact drift apart, and then nobody knows which one holds. A
+name for a thing of the [domain](items/D0006.md), a version, a rule, the help of a
+command: each is written in one place, and the other places generate it from
+there or link to it. Code and mechanisms that several repositories need exist
+once as well, in one central place, instead of as copies in each of them.
+
+### P0017 (rust-first)
+
+Rust is the language of choice, and another language needs a reason that lies in its target.
+
+- `status`: `active`
+
+#### Explanation
+
+In Rust the organization's demands on types, on errors and on evidence from
+what ships can be met without extra constructs and without risk left for
+runtime. A reason that lies in the target is one of where the code runs and
+what it has to work with: the platform, an ecosystem that exists only in
+another language, or the system it has to fit into. Habit, existing code
+elsewhere and personal preference are not such reasons. The languages that
+keep their established areas are named by the rules on the choice of a
+language, not here.
 
 ## Evidence
 
 A fault is to be found early, and a result counts only where it was seen on
-what ships and can be reproduced.
+what ships, can be reproduced and is checked by a program where one can.
 
 ### P0004 (fail-early-and-loudly)
 
@@ -98,25 +232,6 @@ developer's machine and the automation get the same result for the same
 state. What depends on the network, the clock or a credential is not part of
 such a result; it is run and reported apart from it.
 
-## Where logic and facts live
-
-Logic is tested code, facts have one home, programs enforce what they can, and
-exceptions stay small.
-
-### P0007 (logic-in-tested-code)
-
-Logic lives in code that is tested, also where it runs in automation.
-
-- `status`: `active`
-
-#### Explanation
-
-A workflow, a build file or a hook calls; the decisions it would otherwise
-hold are in a [repository task](items/D0005.md) or a tool, where tests prove them and
-where they run the same way on a developer's machine. Logic written into
-shell steps, configuration or the expressions of a workflow is proven only by
-runs, and every run that uses it depends on it.
-
 ### P0008 (programs-enforce)
 
 What a program can check or enforce is left to a program, not to memory or to review.
@@ -126,37 +241,86 @@ What a program can check or enforce is left to a program, not to memory or to re
 #### Explanation
 
 A program applies a rule the same way every time and in every repository;
-memory and attention do not. Formatting is a formatter's matter, a protection
-that every repository needs comes with the repository instead of with someone
-remembering it, and what can be derived from the history is derived. Review
-is kept for what no program can judge.
+memory and attention do not. Formatting is a matter for a program, a
+protection that every repository needs comes with the repository instead of
+with someone remembering it, and what can be derived from the history is
+derived. Review is kept for what no program can judge.
 
-### P0009 (single-source)
+## Changes and what others rely on
 
-Every fact has one authoritative source, and every other place derives from it or refers to it.
+How a change is cut and traced, and what it may do to what others already use.
 
-- `status`: `active`
+### P0013 (stated-and-complete)
 
-#### Explanation
-
-Two copies of a fact drift apart, and then nobody knows which one holds. A
-name for a thing of the [domain](items/D0006.md), a version, a rule, the help of a
-command: each is written in one place, and the other places generate it from
-there or link to it.
-
-### P0010 (one-rule-per-kind)
-
-A kind of problem is solved by one rule instead of special cases, and an exception stays as narrow as its case and names its reason.
+A change brings what it says, all of it, and nothing it does not say.
 
 - `status`: `active`
 
 #### Explanation
 
-Special cases pile up, and each has to be known to every later change; a rule
-that removes the kind of problem has to be known once. Where an exception is
-needed, a [suppression](items/D0015.md) or a [deviation](items/D0016.md), it covers only the
-place or the case that needs it and says why where it stands. A second
-exception of the same kind is a sign that the rule needs changing.
+A [change](items/D0001.md) states its purpose and brings everything that purpose
+affects, such as tests, documentation, schemas and configuration. The purpose
+may widen while the change is worked on, for instance when the construct
+beneath a fault proves wrong. Then the wider purpose gets its own issue and
+the change names everything it brings; whether the parts land together, one
+after the other or stacked on each other is decided by urgency and by what
+can be reviewed. What does not belong in a change is what it does not name
+and what has nothing to do with its purpose. The principle does not ask for
+the smallest possible change.
+
+### P0020 (traceable)
+
+Every change and every decision can be traced to its reason.
+
+- `status`: `active`
+
+#### Explanation
+
+From a line, a version or a setting one finds the [change](items/D0001.md) that
+brought it, and from the change the issue or the decision that asked for it
+and the reason given there. A decision that shapes later work, such as a
+choice of architecture or a [deviation](items/D0016.md), is recorded with its reason
+where the next reader will look for it.
+
+### P0014 (compatible-or-marked-break)
+
+What others rely on changes only compatibly, or visibly as a breaking change.
+
+- `status`: `active`
+
+#### Explanation
+
+Others rely on a [public API](items/D0011.md), a [contract](items/D0010.md), a stored format, an
+identifier or an address. A change to such a thing keeps what worked working,
+or it is a [breaking change](items/D0012.md) that says so and says how to move on.
+What has been published is not changed at all ([P0018 (published-is-immutable)](items/P0018.md)).
+
+### P0018 (published-is-immutable)
+
+What is published is never changed; a correction is a new version.
+
+- `status`: `active`
+
+#### Explanation
+
+Once something is [published](items/D0004.md), others may already depend on it, and
+changing it in place would let one name mean two things. A fault in it is
+corrected by publishing again under a new version; what was published stays
+as it was.
+
+### P0019 (repeatable)
+
+An operation can be repeated without harm.
+
+- `status`: `active`
+
+#### Explanation
+
+A run that is interrupted, retried or started twice leaves the same state as
+a single run: nothing is written twice, nothing is half done, and what is
+already in place is left alone. So an operation can be retried, by a person
+or by automation, without first finding out what the last attempt left
+behind.
 
 ## Access and trust
 
@@ -174,9 +338,8 @@ Access is closed by default and opened only as far as a task needs.
 This holds for the visibility of code, for the permissions of people, jobs and
 bots, for credentials, and for the places where [secrets](items/D0017.md) and
 [personal data](items/D0018.md) may appear, such as logs, examples and public pages.
-Code that nobody has reviewed yet, such as a pull request, has no task that
-needs a secret or the right to write; those reach only what has been reviewed
-and merged.
+Code that nobody has reviewed yet has no task that needs a secret or the
+right to write; those reach only what has been reviewed and merged.
 
 ### P0012 (trusted-dependencies)
 
@@ -187,38 +350,6 @@ A dependency is code that is trusted, so it is added on purpose and kept in sigh
 #### Explanation
 
 Every library, tool and action that a repository uses runs with what the
-repository can reach. It is added for what it brings, chosen among maintained
-and widely used options, and watched for new versions and advisories for as
-long as it stays, so that it is always clear what is used and what needs an
-update or a replacement.
-
-## Changes
-
-How a change is cut, and what it may do to what others rely on.
-
-### P0013 (self-contained-change)
-
-A [change](items/D0001.md) does one thing, completely, and adds nothing that thing does not need.
-
-- `status`: `active`
-
-#### Explanation
-
-Completely: a change brings along what its purpose affects, such as tests,
-documentation, schemas, configuration and [generated files](items/D0004.md). Nothing
-more: unrelated refactoring, mechanical reformatting, and abstractions,
-dependencies or infrastructure for a need that has not arisen stay out. Such a
-change can be reviewed, merged and reverted as a whole.
-
-### P0014 (compatible-or-marked-break)
-
-What others rely on changes only compatibly, or visibly as a [breaking change](items/D0012.md).
-
-- `status`: `active`
-
-#### Explanation
-
-Others rely on a [public API](items/D0011.md), a [contract](items/D0010.md), a stored format, an
-identifier or an address, and on every version once it has been published. A
-change to such a thing keeps what worked working, or it says that it breaks
-and how to move on. What has been published is not changed in place.
+repository can reach. It is added for what it brings, and watched for new
+versions and advisories for as long as it stays, so that it is always clear
+what is used and what needs an update or a replacement.

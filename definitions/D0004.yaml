@@ -1,7 +1,7 @@
-name: generated-file
-term: generated file
+name: published
+term: published
 status: active
 meaning: |
-  A file that a program writes from other sources, as opposed to one written by
-  hand. A file that a tool writes once and people edit afterwards is not
-  generated.
+  Made available for others to use under a version that names it, such as a
+  release, a package in a registry or a container image under a tag. A branch
+  or an open pull request is not published.
