@@ -4,7 +4,8 @@ status: active
 explanation: |
   A change that works in an area brings that area closer to the rules, without
   rewriting what it has no reason to touch. What exists has no weight of its
-  own: habit and existing code are no reason to keep a [deviation][D0016], and
-  a solution is not bent to keep what exists. A break of what others rely on is
-  right when it makes things much simpler, and it is made visibly ([P0014]).
-  The principle does not mean to overturn things constantly.
+  own: habit and existing code are no reason to keep a
+  [deviation from a rule][D0015], and a solution is not bent to keep what
+  exists. A break of what others rely on is right when it makes things much
+  simpler, and it is made visibly ([P0014]). The principle does not mean to
+  overturn things constantly.

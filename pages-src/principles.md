@@ -70,7 +70,7 @@ How a change is cut and traced, and what it may do to what others already use.
 ## Openness, access and trust
 
 What is written is open where nothing speaks against it; what can reach code,
-data and credentials is kept as small as the work allows, and so is the code
+data and [credentials][D0016] is kept as small as the work allows, and so is the code
 that is trusted without being written here.
 
 <!-- item: P0025 -->

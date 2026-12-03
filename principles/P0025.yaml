@@ -4,6 +4,6 @@ status: active
 explanation: |
   Not everything is public, but for everything that is written the question is
   asked whether a reason speaks against it: internal knowledge, business rules,
-  credentials, or data and contracts of others. Without such a reason it is
-  made public under a licence, and a part that is of use to others becomes
-  available to every project that way.
+  [credentials][D0016], or data and contracts of others. Without such a reason
+  it is made public under a licence, and a part that is of use to others
+  becomes available to every project that way.

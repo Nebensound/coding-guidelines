@@ -1,7 +1,6 @@
-name: deviation
-term: deviation
+name: credential
+term: credential
 status: active
 meaning: |
-  A deliberate decision that a repository, or a part of it, does not meet a rule
-  of these guidelines that applies to it. A deviation concerns a rule; a
-  [suppression][D0015] concerns a finding of a tool.
+  A value that grants access or proves an identity, such as a password, a token
+  or a private key, wherever it is kept.

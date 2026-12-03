@@ -2,8 +2,8 @@ name: validated-once
 statement: A value is validated once, where it enters or is created, and from then on its type guarantees what it means.
 status: active
 explanation: |
-  A value from outside becomes a type of the [domain][D0006] at the
-  [system boundary][D0007]; a value made inside is checked where it is made.
+  A value from outside becomes a type of the [domain][D0005] at the
+  [system boundary][D0006]; a value made inside is checked where it is made.
   After that an invalid value or state cannot be represented, and no later code
   checks again what the type already guarantees. Values that mean different
   things have different types, even where they are stored alike.

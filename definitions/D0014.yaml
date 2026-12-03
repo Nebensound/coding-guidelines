@@ -1,7 +1,7 @@
-name: smoke-test
-term: smoke test
+name: suppression
+term: suppression
 status: active
 meaning: |
-  A short test of a finished [artifact][D0013], started the way it runs in
-  production, that shows that it starts and does at least one thing that
-  matters, not only that a process is running.
+  A marker in code or in the configuration of a tool that keeps a formatter, a
+  linter, a type checker or a coverage measurement from reporting what it would
+  report otherwise.

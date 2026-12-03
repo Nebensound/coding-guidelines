@@ -1,7 +1,7 @@
-name: production-code
-term: production code
+name: published
+term: published
 status: active
 meaning: |
-  [Own code][D0002] other than tests and the data they use: the code of what a
-  repository ships, and the code that does the repository's own work, such as
-  its [repository tasks][D0005] and the scripts of its automation.
+  Made available for others to use under a version that names it, such as a
+  release, a package in a registry or a container image under a tag. A branch
+  or an open pull request is not published.

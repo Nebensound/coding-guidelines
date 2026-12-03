@@ -1,7 +1,7 @@
-name: change
-term: change
+name: own-code
+term: own code
 status: active
 meaning: |
-  One proposed step of a repository: the edits that one pull request brings into
-  its base branch, taken as a whole. Where no pull request is used, the commits
-  that one push brings.
+  Code written and maintained by hand by those who work on a repository, as
+  opposed to code that a program generates and to third-party code taken over
+  unchanged, even when those are committed.

@@ -3,7 +3,7 @@ statement: A kind of problem is solved by one rule instead of special cases, and
 status: active
 explanation: |
   Special cases pile up, and each has to be known to every later change; a rule
-  that removes the kind of problem has to be known once. Where an exception is
-  needed, a [suppression][D0015] or a [deviation][D0016], it covers only the
+  that removes the kind of problem has to be known once. An exception, a
+  [suppression][D0014] or a [deviation from a rule][D0015], covers only the
   place or the case that needs it and says why where it stands. A second
   exception of the same kind is a sign that the rule needs changing.

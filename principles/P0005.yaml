@@ -6,4 +6,4 @@ explanation: |
   known about it. A measure such as coverage shows what has not been seen; it
   does not prove what has. Evidence holds only for what it was taken from: a
   test of the source tree or of another build says little about the
-  [artifact][D0013] that ships, started the way it is started in production.
+  [release artifact][D0012], started the way it is started in production.

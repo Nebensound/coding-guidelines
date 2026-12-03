@@ -1,7 +1,6 @@
-name: breaking-change
-term: breaking change
+name: release-artifact
+term: release artifact
 status: active
 meaning: |
-  A [change][D0001] after which something that worked before it no longer works
-  without being changed itself: code that uses a [public API][D0011], data that
-  was stored, or a configuration that was accepted.
+  What a build makes from the source to be shipped, such as a package, a
+  binary, a container image, a firmware image or a rendered document.

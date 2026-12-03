@@ -1,7 +1,7 @@
-name: open-boundary
-term: open boundary
+name: escape-hatch
+term: escape hatch
 status: active
 meaning: |
-  A [system boundary][D0007] whose [contract][D0010] deliberately admits values
-  that the program cannot know in advance, such as fields or values of an
-  enumeration that another party may add later.
+  A type or an operation that lets a value through without the type checker
+  knowing what it is: a dynamic type such as `any` or `Any`, a general
+  `object`, an unstructured map or JSON value, or an unchecked cast.

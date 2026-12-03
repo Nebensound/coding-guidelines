@@ -1,8 +1,7 @@
-name: artifact
-term: artifact
+name: smoke-test
+term: smoke test
 status: active
 meaning: |
-  What a build makes from the source to be shipped, such as a package, a
-  binary, a container image, a firmware image or a rendered document. Files
-  that a run keeps only for itself, such as logs or coverage reports, are not
-  artifacts.
+  A short test of a finished [release artifact][D0012], started the way it runs
+  in production, that shows that it starts and does at least one thing that
+  matters, not only that a process is running.

@@ -1,7 +1,7 @@
-name: escape-hatch
-term: escape hatch
+name: interface-contract
+term: interface contract
 status: active
 meaning: |
-  A type or an operation that lets a value through without the type checker
-  knowing what it is: a dynamic type such as `any` or `Any`, a general
-  `object`, an unstructured map or JSON value, or an unchecked cast.
+  What the two sides of an interface agree to rely on: the requests and
+  responses, the fields, the values and the errors that each side may send and
+  expect.

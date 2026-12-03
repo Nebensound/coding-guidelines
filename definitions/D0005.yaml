@@ -1,7 +1,7 @@
-name: repository-task
-term: repository task
+name: domain
+term: domain
 status: active
 meaning: |
-  A program that does work for one repository itself, such as generating files,
-  checking that they are current or preparing a release, and that is not part
-  of what the repository ships.
+  The subject a product deals with: its things, its rules and the words for
+  them, as opposed to the technology that carries it, such as transport, user
+  interfaces, storage and hardware.

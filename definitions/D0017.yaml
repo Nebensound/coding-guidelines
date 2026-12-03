@@ -1,7 +1,8 @@
-name: secret
-term: secret
+name: personal-data
+term: personal data
 status: active
 meaning: |
-  A value that grants access or proves an identity, such as a password, a token
-  or a private key. The word means the value, wherever it is kept, not only an
-  entry in the store of secrets of a platform.
+  Any information relating to an identified or identifiable natural person, as
+  Article 4(1) of the General Data Protection Regulation (Regulation (EU)
+  2016/679) defines it. A person can be identifiable through data that points
+  to them only together with other data, such as the address of a device.
