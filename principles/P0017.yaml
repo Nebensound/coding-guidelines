@@ -6,7 +6,8 @@ explanation: |
   what ships can be met without extra constructs and without risk left for
   runtime. A reason that lies in the target is one of where the code runs and
   what it has to work with: the platform, an ecosystem that exists only in
-  another language, or the system it has to fit into. Habit, existing code
-  elsewhere and personal preference are not such reasons. The languages that
-  keep their established areas are named by the rules on the choice of a
-  language, not here.
+  another language, or the system it has to fit into; habit and personal
+  preference are not such reasons. The choice is about what the organization
+  writes itself: a maintained tool or library in another language is used as
+  what it is ([P0021]). The languages that keep their established areas are
+  named by the rules on the choice of a language, not here.

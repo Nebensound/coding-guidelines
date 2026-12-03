@@ -3,4 +3,5 @@ statement: What is [published][D0001] is never changed; a correction is a new ve
 status: active
 explanation: |
   Others may already depend on it, and changing it in place would let one name
-  mean two things.
+  mean two things. Where the correction breaks what others rely on, its new
+  version says so ([P0014]).

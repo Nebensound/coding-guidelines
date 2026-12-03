@@ -113,12 +113,12 @@ Whatever is touched is left better than it was found, and what exists is not kep
 #### Explanation
 
 A change that works in an area brings that area closer to the rules, without
-rewriting what it has no reason to touch. What exists has no weight of its
-own: habit and existing code are no reason to keep a
-[deviation from a rule](items/D0009.md), and a solution is not bent to keep what
-exists. A break of what others rely on is right when it makes things much
-simpler, and it is made visibly ([P0014 (compatible-or-marked-break)](items/P0014.md)). The principle does not mean to
-overturn things constantly.
+rewriting what it has no reason to touch, and names what it improves like
+everything else it brings ([P0013 (stated-and-complete)](items/P0013.md)). What exists has no weight of its own:
+habit and existing code are no reason to keep a [deviation from a rule](items/D0009.md),
+and a solution is not bent to keep what exists. A break of what others rely
+on is right when it makes things much simpler, and it is made visibly
+([P0014 (compatible-or-marked-break)](items/P0014.md)). The principle does not mean to overturn things constantly.
 
 ### P0022 (stricter-in-doubt)
 
@@ -175,12 +175,13 @@ Logic that more than one project needs exists once, as a part that every project
 
 #### Explanation
 
-This is modularity ([P0003 (modular)](items/P0003.md)) beyond one project. Before something generic is
-written, one looks whether another project or a library already has it, and
-a second copy is the signal to draw the part out. The shared part is public
-where it carries nothing internal ([P0025 (open-by-default)](items/P0025.md)), because a public project cannot
-depend on a private one. Mechanisms that several repositories need, such as a
-pipeline, exist once in the same way.
+This is modularity ([P0003 (modular)](items/P0003.md)) beyond one project, and the counterpart for code
+of what [P0009 (single-source)](items/P0009.md) says of facts. Before something generic is written, one looks
+whether another project or a library already has it, and a second copy is the
+signal to draw the part out. The shared part is public where it carries
+nothing internal ([P0025 (open-by-default)](items/P0025.md)), because a public project cannot depend on a
+private one. Mechanisms that several repositories need, such as a pipeline,
+exist once in the same way.
 
 ### P0002 (validated-once)
 
@@ -204,10 +205,11 @@ Logic lives in code that can be tested.
 
 #### Explanation
 
-Workflows, configuration, templates and glue scripts carry no logic of their
-own; they call code that is tested. This holds for automation as much as for
-the product: a decision written into a workflow or a script is proven only by
-running it, and every run that depends on it carries what nobody tested.
+The templates of a user interface, lambdas in a device configuration, SQL kept
+in strings, the function nodes of a flow editor, workflows and glue scripts
+carry no logic of their own; they call code that is tested. A decision written
+into such a place is proven only by running it, and everything that depends on
+it carries what nobody tested.
 
 ### P0009 (single-source)
 
@@ -218,9 +220,10 @@ Every fact has one authoritative source, and every other place derives from it o
 #### Explanation
 
 Two copies of a fact drift apart, and then nobody knows which one holds. A
-name for a thing of the [problem domain](items/D0002.md), a version, a rule, the help of a
-command: each is written in one place, and the other places generate it from
-there or link to it.
+name for a thing of the [problem domain](items/D0002.md), a version, a rule, the help of
+a command: each is written in one place, and the other places generate it from
+there or link to it. This is about facts; code and mechanisms that several
+projects need are the matter of [P0024 (shared-once)](items/P0024.md).
 
 ### P0017 (rust-first)
 
@@ -234,10 +237,11 @@ In Rust the organization's demands on types, on errors and on evidence from
 what ships can be met without extra constructs and without risk left for
 runtime. A reason that lies in the target is one of where the code runs and
 what it has to work with: the platform, an ecosystem that exists only in
-another language, or the system it has to fit into. Habit, existing code
-elsewhere and personal preference are not such reasons. The languages that
-keep their established areas are named by the rules on the choice of a
-language, not here.
+another language, or the system it has to fit into; habit and personal
+preference are not such reasons. The choice is about what the organization
+writes itself: a maintained tool or library in another language is used as
+what it is ([P0021 (standards-before-inventions)](items/P0021.md)). The languages that keep their established areas are
+named by the rules on the choice of a language, not here.
 
 ## Evidence
 
@@ -252,11 +256,12 @@ A fault shows itself at the earliest point that can detect it, and nothing fails
 
 #### Explanation
 
-The earlier a fault shows, the cheaper it is to find its cause: the compiler
-before a test, a test before the merge, the start of a program before a rare
-path at runtime. Silence is the worst way to fail, because nobody looks for a
-fault that reported nothing: a swallowed error, a check that was skipped and a
-warning that nobody has to act on all fail in silence.
+The earlier a fault shows, the cheaper it is to find its cause: a wrong type
+when the code is compiled, not in a test; a wrong configuration when a service
+or a device starts, not on a rare path months later. Silence is the worst way
+to fail, because nobody looks for a fault that reported nothing: a swallowed
+error, a stale reading passed on as current and a warning nobody has to act
+on all fail in silence.
 
 ### P0005 (seen-working-as-shipped)
 
@@ -269,8 +274,8 @@ Code counts as working only once it has been seen to work, in the form in which 
 Code that no test has run is code that nobody has seen work, whatever else is
 known about it. A measure such as coverage shows what has not been seen; it
 does not prove what has. Evidence holds only for what it was taken from: a
-test of the source tree or of another build says little about the
-[release artifact](items/D0007.md), started the way it is started in production.
+test of the source tree says little about the [release artifact](items/D0007.md)
+installed outside it, and firmware is seen to work on the hardware it runs on.
 
 ### P0006 (same-result-everywhere)
 
@@ -295,10 +300,10 @@ What a program can check or enforce is left to a program, not to memory or to re
 #### Explanation
 
 A program applies a rule the same way every time and in every repository;
-memory and attention do not. Formatting is a matter for a program, a
-protection that every repository needs comes with the repository instead of
-with someone remembering it, and what can be derived from the history is
-derived. Review is kept for what no program can judge.
+memory and attention do not. A formatter settles the layout, a type checker
+what a value may be, a schema what a configuration may hold, and a protection
+that every repository needs comes with it instead of with someone remembering
+it. Review is kept for what no program can judge.
 
 ## Changes and what others rely on
 
@@ -318,9 +323,9 @@ while the change is worked on, for instance when the construct beneath a
 fault proves wrong. Then the wider purpose gets its own issue and the change
 names everything it brings; whether the parts land together, one after the
 other or stacked on each other is decided by urgency and by what can be
-reviewed. What does not belong in a change is what it does not name and what
-has nothing to do with its purpose. The principle does not ask for the
-smallest possible change.
+reviewed. What a change improves beside its purpose ([P0023 (better-than-found)](items/P0023.md)) it names like
+everything else it brings. The principle does not ask for the smallest
+possible change.
 
 ### P0020 (traceable)
 
@@ -358,7 +363,8 @@ What is [published](items/D0001.md) is never changed; a correction is a new vers
 #### Explanation
 
 Others may already depend on it, and changing it in place would let one name
-mean two things.
+mean two things. Where the correction breaks what others rely on, its new
+version says so ([P0014 (compatible-or-marked-break)](items/P0014.md)).
 
 ### P0019 (repeatable)
 
@@ -368,11 +374,11 @@ An operation can be repeated without harm.
 
 #### Explanation
 
-A run that is interrupted, retried or started twice leaves the same state as
-a single run: nothing is written twice, nothing is half done, and what is
-already in place is left alone. So an operation can be retried, by a person
-or by automation, without first finding out what the last attempt left
-behind.
+A write job, a synchronization or a migration that is interrupted, retried or
+started twice leaves the same state as a single run; a message delivered twice
+takes effect once, and a command sent to a device again does no more than the
+first. So an operation can be retried, by a person or by automation, without
+first finding out what the last attempt left behind.
 
 ## Openness, access and trust
 
@@ -404,13 +410,13 @@ Access is closed by default and opened only as far as a task needs.
 
 #### Explanation
 
-This is about who and what may act and what they may reach: what a part of
-the code exposes to other parts, the permissions of people, jobs and bots,
-and where [credentials](items/D0010.md) and [personal data](items/D0011.md) may appear, such as
-logs and examples. Code that nobody has reviewed yet has no task that needs a
-[credential](items/D0010.md) or the right to write; those reach only what has been
-reviewed and merged. Whether work is made public is a different question,
-which [P0025 (open-by-default)](items/P0025.md) answers.
+This is about who and what may act and what they may reach: an endpoint asks
+for authentication unless it is meant to be open, a database user or a device
+holds only the rights it needs, a part of the code exposes no more than others
+use, and [credentials](items/D0010.md) and [personal data](items/D0011.md) appear only where they
+are needed. Automation is one more case: code that nobody has reviewed yet gets
+no [credential](items/D0010.md) and no right to write. Whether work is made public is a
+different question, which [P0025 (open-by-default)](items/P0025.md) answers.
 
 ### P0012 (trusted-dependencies)
 
@@ -420,10 +426,9 @@ A dependency is code that is trusted, so it is added on purpose and kept in sigh
 
 #### Explanation
 
-Every library, tool and action that a repository uses runs with what the
-repository can reach. It is added for what it brings, and watched for new
-versions and advisories for as long as it stays, so that it is always clear
-what is used and what needs an update or a replacement. This does not argue
-for writing by hand what a maintained library or tool already does ([P0021 (standards-before-inventions)](items/P0021.md));
-it asks that each one taken is taken on purpose, so that their number stays
-small.
+Every library, base image, library of a firmware, external component of a
+device configuration, tool and action that a repository uses runs with what the
+repository can reach. It is added for what it brings and watched for new
+versions and advisories for as long as it stays. This does not argue for
+writing by hand what a maintained library or tool already does ([P0021 (standards-before-inventions)](items/P0021.md)); it
+asks that each one is taken on purpose, so that their number stays small.
