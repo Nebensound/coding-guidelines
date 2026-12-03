@@ -59,17 +59,35 @@ and few ideas that a reader has to hold, not the least effort today.
 
 ### P0016 (explicit)
 
-What is meant is written down, and nothing is inferred from absence or from a default.
+What one relies on is stated where it is used, and nothing is left to absence or to a default of something else.
 
 - `status`: `active`
 
 #### Explanation
 
-Neither a reader nor a program should have to guess. A choice that matters is
-stated where it applies, also where it happens to equal a default, which can
-change. A missing value, an empty one and an unknown one are different
-things and do not stand in for each other, and a step that had nothing to do
-says so instead of saying nothing.
+This is the side of whoever uses something: a tool, a library, a platform, a
+configuration. A setting that matters is stated where it applies, also where
+it equals today's default, since a default of something else can change and a
+reader should not have to know it. The same holds for data: a missing value,
+an empty one and an unknown one are different things and do not stand in for
+each other, and a step that had nothing to do says so. This does not speak
+against defaults in what one offers to others ([P0027 (sensible-defaults)](items/P0027.md)).
+
+### P0027 (sensible-defaults)
+
+What is offered to others works with sensible defaults, and a default is a promise that changes only as a [breaking change](items/D0006.md).
+
+- `status`: `active`
+
+#### Explanation
+
+This is the side of whoever offers something: a command line, an API, a
+configuration. It asks its user only for what the user has to decide;
+everything else has a default that is safe, that a user would expect, and
+that is documented. A default is part of what others rely on, so changing it
+is a [breaking change](items/D0006.md) ([P0014 (compatible-or-marked-break)](items/P0014.md)). The two sides belong together
+([P0016 (explicit)](items/P0016.md)): the one that offers keeps its defaults, and the one that uses does
+not lean on them where it matters.
 
 ### P0021 (standards-before-inventions)
 
