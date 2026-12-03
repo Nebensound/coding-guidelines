@@ -101,7 +101,8 @@ What others have agreed on and keep up is understood by more people, has been
 tried by more uses and is maintained without the organization's work. An
 invention of one's own is the answer only where nothing established fits the
 need. The guidelines follow the same direction: where an established standard
-says what a rule would say, the rule refers to it.
+says what a rule would say, the rule refers to it. Each library or tool taken
+this way is a dependency, added on purpose and kept in sight ([P0012 (trusted-dependencies)](items/P0012.md)).
 
 ### P0023 (better-than-found)
 
@@ -163,7 +164,8 @@ others no more than they need. The most important case is the
 [problem domain](items/D0002.md): its logic stays apart from the transport, interfaces,
 storage and hardware around it, and dependencies point from that technology
 toward the [problem domain](items/D0002.md), never the other way. The same holds at every
-scale, from a function to a repository.
+scale, from a function to a repository. A part exists where a responsibility
+of its own exists, not for its own sake; few parts is what [P0015 (simple)](items/P0015.md) asks.
 
 ### P0024 (shared-once)
 
@@ -421,4 +423,7 @@ A dependency is code that is trusted, so it is added on purpose and kept in sigh
 Every library, tool and action that a repository uses runs with what the
 repository can reach. It is added for what it brings, and watched for new
 versions and advisories for as long as it stays, so that it is always clear
-what is used and what needs an update or a replacement.
+what is used and what needs an update or a replacement. This does not argue
+for writing by hand what a maintained library or tool already does ([P0021 (standards-before-inventions)](items/P0021.md));
+it asks that each one taken is taken on purpose, so that their number stays
+small.

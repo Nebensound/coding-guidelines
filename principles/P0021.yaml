@@ -6,4 +6,5 @@ explanation: |
   tried by more uses and is maintained without the organization's work. An
   invention of one's own is the answer only where nothing established fits the
   need. The guidelines follow the same direction: where an established standard
-  says what a rule would say, the rule refers to it.
+  says what a rule would say, the rule refers to it. Each library or tool taken
+  this way is a dependency, added on purpose and kept in sight ([P0012]).
