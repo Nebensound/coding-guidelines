@@ -3,5 +3,4 @@ term: interface contract
 status: active
 meaning: |
   What the two sides of an interface agree to rely on: the requests and
-  responses, the fields, the values and the errors that each side may send and
-  expect.
+  responses, fields, values and errors that each side may send and can expect.

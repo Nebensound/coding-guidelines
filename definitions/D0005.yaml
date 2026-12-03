@@ -2,7 +2,7 @@ name: breaking-change
 term: breaking change
 status: active
 meaning: |
-  A change after which something outside it that relies on what was changed no
-  longer works without being changed itself, such as code that uses a
-  [public API][D0003], data that was stored, or a configuration that was
-  accepted. Code that the same change adapts along with it is not broken by it.
+  A change after which something outside the change that relied on the old
+  behaviour no longer works unless it is changed too: for example code that uses
+  a [public API][D0003], data that has been stored, or a configuration that used
+  to be accepted. Code that the same change adapts is not broken by it.

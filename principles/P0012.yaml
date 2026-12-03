@@ -1,14 +1,18 @@
 name: open-source-closed-access
-statement: What is written is public unless a reason speaks against it, and access is closed unless a task needs it.
+statement: What is written is public unless there is a reason against it, and access is closed unless a task needs it.
 status: active
 explanation: |
-  Between open and closed there are two questions, with opposite answers. For
-  everything that is written one asks whether a reason speaks against making it
-  public: internal knowledge, business rules, [credentials][D0009], data and
-  contracts of others. Without one it is made public under a licence, and so a
-  part of use to others is available to every project. Access is the other
-  question: an endpoint asks for authentication unless it is meant to be open,
-  a database user or a device holds only the rights it needs, a part of the
-  code exposes no more than others use, and code nobody has reviewed gets no
-  [credential][D0009] and no right to write. Making the source public opens no
-  access.
+  Open or closed is two questions here, with opposite defaults.
+
+  The first is about what is written. For each piece, the question is whether
+  there is a reason not to publish it: internal knowledge, business rules,
+  [credentials][D0009], or other parties' data and contracts. If there is none,
+  it is published under a licence, so that a part useful to others is available
+  to every project.
+
+  The second is about access. An endpoint requires authentication unless it is
+  meant to be open. A database user or a device holds only the rights it needs.
+  A part of the code exposes no more than others use. Code that nobody has
+  reviewed gets no [credential][D0009] and no write access.
+
+  Publishing the source opens no access.

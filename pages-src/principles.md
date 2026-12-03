@@ -1,15 +1,16 @@
 # Principles
 
-What the rules are built on: the directions the organization has decided on,
-which answer why the rules are as they are. They are an abstraction of the
-guidelines for code of high quality, not rules: a principle binds nothing by
-itself and cannot be decided for a single change. Most of them answer a
-question that has two ends and say where between those ends the organization
-stands. A rule names the principles it rests on, and its rationale says how.
+The principles are what the rules are built on. They record the directions the
+organization has chosen and explain why the rules are the way they are. A
+principle is not a rule: on its own it binds nothing, and it cannot be decided
+for a single change. Most principles answer a question that has two extremes
+and say where between them the organization stands. Each rule names the
+principles it rests on, and its rationale says how.
 
 ## Deciding what to build
 
-What is right, how far the design looks ahead, and where it is written down.
+What counts as right, where it is written down, and how far ahead the design
+looks.
 
 <!-- item: P0001 -->
 
@@ -19,7 +20,7 @@ What is right, how far the design looks ahead, and where it is written down.
 
 ## Building it
 
-How code is cut into parts, held strict and kept lean, and what it is made
+How code is divided into parts, kept strict and efficient, and what it is built
 from.
 
 <!-- item: P0003 -->
@@ -38,7 +39,7 @@ from.
 
 ## Proving and running it
 
-When something counts as working, and how it behaves once it runs.
+When something counts as working, and how it behaves in operation.
 
 <!-- item: P0007 -->
 
@@ -46,7 +47,7 @@ When something counts as working, and how it behaves once it runs.
 
 ## Changing it
 
-What a change brings, and what it may do to what others use.
+What a change has to deliver, and what it may do to things others rely on.
 
 <!-- item: P0009 -->
 

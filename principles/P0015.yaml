@@ -2,16 +2,24 @@ name: documentation-is-the-specification
 statement: "The documentation is the specification: one text, written first and kept with the code."
 status: active
 explanation: |
-  Between describing afterwards and specifying apart, there is one text, not a
-  specification and a documentation that drift apart. It is written first, with
-  the thing and not after it, and says what the thing does: behaviour,
-  interfaces, formats, errors, guarantees, and the reasons of the decisions
-  behind them. The code is held to it and the tests are taken from it
-  ([P0007]); where code and text differ, the code is wrong, or the text is
-  changed on purpose in the same change ([P0009]). Wherever the text describes
-  what is not built yet, a marker stands at that place and points to its issue;
-  where no marker stands, the text is documented behaviour. It lives as near to
-  the code as the language allows, in the code itself where the language offers
-  it, never in a repository of its own, and serves those who use the thing and
-  those who build it. An issue specifies a change and is done with it; the
+  There is one text, not a specification and separate documentation that drift
+  apart. It avoids two failures: documentation written after the fact, and a
+  specification kept somewhere else.
+
+  The text is written first, together with the thing it describes and not after
+  it. It says what the thing does: behaviour, interfaces, formats, errors and
+  guarantees, and the reasons for the decisions behind them. The code is held
+  to it, and the tests are derived from it ([P0007]). Where code and text
+  disagree, the code is wrong, unless the text is deliberately changed in the
+  same change ([P0009]).
+
+  Wherever the text describes something that is not built yet, a marker at that
+  place points to the issue that will build it. Text without a marker is
+  documented behaviour.
+
+  The text lives as close to the code as the language allows, in the code
+  itself where the language supports that, and never in a repository of its
+  own. It serves both those who use the thing and those who build it.
+
+  An issue specifies a change and is finished when the change is. The
   documentation specifies the state.

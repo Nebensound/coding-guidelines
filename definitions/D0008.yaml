@@ -2,5 +2,5 @@ name: deviation-from-a-rule
 term: deviation from a rule
 status: active
 meaning: |
-  A deliberate decision that a repository, or a part of it, does not meet a rule
-  of these guidelines that applies to it.
+  A deliberate decision that a repository, or a part of it, does not follow a
+  rule of these guidelines that applies to it.

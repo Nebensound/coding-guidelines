@@ -1,13 +1,13 @@
 # Definitions
 
-The terms that the principles use and that could be read in two ways, in the
-meaning these guidelines give them. Every text of the guidelines that uses
-such a term links it here. A term that only rules use is defined by the change
-that brings the first of those rules.
+The terms the principles use that could be read in more than one way, with the
+meaning they have in these guidelines. Wherever a text of the guidelines uses
+one of these terms, it links to the definition here. A term used only by rules
+is defined in the change that adds the first of those rules.
 
 ## The problem and its interfaces
 
-The subject of a product, and what others rely on where they use it.
+What a product is about, and what others rely on when they use it.
 
 <!-- item: D0001 -->
 
@@ -19,8 +19,8 @@ The subject of a product, and what others rely on where they use it.
 
 ## What ships
 
-When something counts as [published][D0002], and what a build makes to be
-shipped.
+When something counts as [published][D0002], and what a build produces for
+shipping.
 
 <!-- item: D0002 -->
 
@@ -28,7 +28,7 @@ shipped.
 
 ## Exceptions
 
-The two ways something is left out on purpose: a finding of a tool, and a rule.
+The two things that can be set aside on purpose: a tool's finding and a rule.
 
 <!-- item: D0007 -->
 
@@ -36,7 +36,7 @@ The two ways something is left out on purpose: a finding of a tool, and a rule.
 
 ## Sensitive data
 
-Data whose reach the principles keep small.
+Data that the principles keep closely held.
 
 <!-- item: D0009 -->
 

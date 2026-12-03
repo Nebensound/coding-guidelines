@@ -1,11 +1,15 @@
 name: adopt-before-inventing
-statement: An established standard or a maintained tool comes before an invention of one's own, and each one taken is taken on purpose.
+statement: An established standard or a maintained tool is preferred over a home-grown solution, and whatever is adopted is adopted deliberately.
 status: active
 explanation: |
-  Between building it oneself and taking what exists, the organization takes
-  what exists, on purpose. What others agreed on and keep up is understood by
-  more people, tried by more uses and maintained without the organization's
-  work; an invention of one's own is the answer only where nothing
-  established fits. Each library, base image, component, tool and action taken
-  runs with what the repository can reach, so it is taken on purpose and
-  watched for as long as it stays, and their number stays small.
+  Between building in-house and taking what exists, the choice is to take what
+  exists, but deliberately.
+
+  What others have agreed on and keep maintaining is understood by more people,
+  tested by more use and maintained without effort from the organization. A
+  home-grown solution is the answer only where nothing established fits.
+
+  Adopting something is still a decision. Every library, base image, component,
+  tool and action that is adopted runs with the same access as the code that
+  uses it. So each one is chosen for a reason and watched for as long as it
+  stays, and their number is kept small.

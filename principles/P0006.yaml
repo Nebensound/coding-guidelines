@@ -1,13 +1,17 @@
 name: strict-and-early
-statement: Types guarantee what a value means, a fault shows itself as early and as loudly as it can, and in doubt the stricter reading holds.
+statement: Types guarantee what a value means, a fault shows itself as early and as loudly as possible, and when in doubt the stricter reading applies.
 status: active
 explanation: |
-  Between tolerant and strict, the organization is strict. A value is validated
-  once, where it enters or is created, and from then on its type guarantees
-  what it means: an invalid state cannot be written down, and values that mean
-  different things have different types. The earlier a fault shows, the cheaper
-  its cause is found: when the code is compiled rather than in a test, when a
-  service or a device starts rather than on a rare path months later; nothing
-  fails in silence. Where two rules of the same standing or two readings of one
-  rule conflict, the one that demands more holds; an obligation from outside,
-  such as the law, comes first in any case.
+  Between tolerant and strict, the choice is strict.
+
+  A value is validated once, where it enters the program or is created. From
+  then on its type guarantees what it means: an invalid state cannot be
+  represented, and values that mean different things have different types.
+
+  The earlier a fault shows, the cheaper it is to find its cause: at compile
+  time rather than in a test, when a service or a device starts rather than on
+  a rare path months later. Nothing fails silently.
+
+  Where two rules of equal standing, or two readings of one rule, conflict, the
+  more demanding one applies. An outside obligation such as the law takes
+  precedence in every case.
