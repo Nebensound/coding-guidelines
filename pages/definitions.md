@@ -29,9 +29,10 @@ unchanged, even when those are committed.
 
 ### D0002 (production-code)
 
-**production code**: [Own code](items/D0001.md) other than tests and the data they use: the code of what a
-repository ships, and the code that does the repository's own work, such as
-its [repository tasks](items/D0004.md) and the scripts of its automation.
+**production code**: [Own code](items/D0001.md) that is part of what a repository ships or runs in
+operation, other than tests and the data they use. A repository's
+[repository tasks](items/D0004.md) and the scripts of its automation are own code, but
+not production code.
 
 - `status`: `active`
 
