@@ -17,7 +17,7 @@ Which code the rules about code mean, and when something counts as
 
 <!-- item: D0004 -->
 
-## Domain and interfaces
+## Boundaries and interfaces
 
 The subject of a product, where its data crosses into and out of it, and what
 others rely on there.

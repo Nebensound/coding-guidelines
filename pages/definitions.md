@@ -43,7 +43,7 @@ of what the repository ships.
 
 - `status`: `active`
 
-## Domain and interfaces
+## Boundaries and interfaces
 
 The subject of a product, where its data crosses into and out of it, and what
 others rely on there.
