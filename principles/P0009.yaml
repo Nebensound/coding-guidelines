@@ -1,0 +1,8 @@
+name: single-source
+statement: Every fact has one authoritative source, and every other place derives from it or refers to it.
+status: active
+explanation: |
+  Two copies of a fact drift apart, and then nobody knows which one holds. A
+  name for a thing of the [domain][D0006], a version, a rule, the help of a
+  command: each is written in one place, and the other places generate it from
+  there or link to it.

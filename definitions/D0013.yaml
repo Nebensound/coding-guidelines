@@ -1,0 +1,8 @@
+name: artifact
+term: artifact
+status: active
+meaning: |
+  What a build makes from the source to be shipped, such as a package, a
+  binary, a container image, a firmware image or a rendered document. Files
+  that a run keeps only for itself, such as logs or coverage reports, are not
+  artifacts.

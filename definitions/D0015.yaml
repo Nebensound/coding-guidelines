@@ -1,0 +1,7 @@
+name: suppression
+term: suppression
+status: active
+meaning: |
+  A marker in code or in the configuration of a tool that keeps a formatter, a
+  linter, a type checker or a coverage measurement from reporting what it would
+  report otherwise.

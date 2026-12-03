@@ -1,0 +1,7 @@
+name: deviation
+term: deviation
+status: active
+meaning: |
+  A deliberate decision that a repository, or a part of it, does not meet a rule
+  of these guidelines that applies to it. A deviation concerns a rule; a
+  [suppression][D0015] concerns a finding of a tool.

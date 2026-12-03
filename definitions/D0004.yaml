@@ -1,0 +1,7 @@
+name: generated-file
+term: generated file
+status: active
+meaning: |
+  A file that a program writes from other sources, as opposed to one written by
+  hand. A file that a tool writes once and people edit afterwards is not
+  generated.

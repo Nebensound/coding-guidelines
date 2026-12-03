@@ -1,0 +1,7 @@
+name: change
+term: change
+status: active
+meaning: |
+  One proposed step of a repository: the edits that one pull request brings into
+  its base branch, taken as a whole. Where no pull request is used, the commits
+  that one push brings.

@@ -1,0 +1,7 @@
+name: open-boundary
+term: open boundary
+status: active
+meaning: |
+  A [system boundary][D0007] whose [contract][D0010] deliberately admits values
+  that the program cannot know in advance, such as fields or values of an
+  enumeration that another party may add later.

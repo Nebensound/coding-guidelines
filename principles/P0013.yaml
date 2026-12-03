@@ -1,0 +1,9 @@
+name: self-contained-change
+statement: A [change][D0001] does one thing, completely, and adds nothing that thing does not need.
+status: active
+explanation: |
+  Completely: a change brings along what its purpose affects, such as tests,
+  documentation, schemas, configuration and [generated files][D0004]. Nothing
+  more: unrelated refactoring, mechanical reformatting, and abstractions,
+  dependencies or infrastructure for a need that has not arisen stay out. Such a
+  change can be reviewed, merged and reverted as a whole.

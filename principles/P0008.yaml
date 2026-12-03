@@ -1,0 +1,9 @@
+name: programs-enforce
+statement: What a program can check or enforce is left to a program, not to memory or to review.
+status: active
+explanation: |
+  A program applies a rule the same way every time and in every repository;
+  memory and attention do not. Formatting is a formatter's matter, a protection
+  that every repository needs comes with the repository instead of with someone
+  remembering it, and what can be derived from the history is derived. Review
+  is kept for what no program can judge.

@@ -1,0 +1,7 @@
+name: secret
+term: secret
+status: active
+meaning: |
+  A value that grants access or proves an identity, such as a password, a token
+  or a private key. The word means the value, wherever it is kept, not only an
+  entry in the store of secrets of a platform.

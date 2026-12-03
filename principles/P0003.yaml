@@ -1,0 +1,8 @@
+name: domain-logic-apart
+statement: "[Domain][D0006] logic stays apart from the transport, interfaces, storage and hardware around it."
+status: active
+explanation: |
+  Handlers, command lines, user interfaces, drivers and other adapters carry
+  data between the outside and the domain logic and decide nothing themselves.
+  So the logic can be tested on its own, without a network, a browser or a
+  device, and what surrounds it can change without touching it.

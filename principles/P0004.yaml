@@ -1,0 +1,9 @@
+name: fail-early-and-loudly
+statement: A fault shows itself at the earliest point that can detect it, and nothing fails in silence.
+status: active
+explanation: |
+  The earlier a fault shows, the cheaper it is to find its cause: the compiler
+  before a test, a test before the merge, the start of a program before a rare
+  path at runtime. Silence is the worst way to fail, because nobody looks for a
+  fault that reported nothing: a swallowed error, a check that was skipped and a
+  warning that nobody has to act on all fail in silence.
