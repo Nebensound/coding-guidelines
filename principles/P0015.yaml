@@ -1,5 +1,5 @@
 name: documentation-is-the-specification
-statement: "The documentation is the specification: one text, written first and kept with the code, for those who use the thing and those who build it, with a marker wherever it describes what is not built yet."
+statement: "The documentation is the specification: one text, written first and kept with the code."
 status: active
 explanation: |
   Between describing afterwards and specifying apart, there is one text, not a

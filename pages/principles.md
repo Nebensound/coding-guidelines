@@ -33,7 +33,7 @@ principle does not mean overturning things constantly.
 
 ### P0015 (documentation-is-the-specification)
 
-The documentation is the specification: one text, written first and kept with the code, for those who use the thing and those who build it, with a marker wherever it describes what is not built yet.
+The documentation is the specification: one text, written first and kept with the code.
 
 - `status`: `active`
 
