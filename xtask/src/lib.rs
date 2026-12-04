@@ -18,6 +18,7 @@ pub mod id;
 pub mod item;
 pub mod markdown;
 pub mod repository;
+pub mod rules;
 
 use anstyle::{AnsiColor, Style};
 use clap::{Args, Parser, Subcommand};
@@ -92,12 +93,18 @@ enum CheckTask {
     /// `pages-src/`; writes nothing and uses no network. Fails on a file in
     /// the wrong place, an item file that does not read as its kind, a
     /// reference or long form to an item that does not exist or that is not
-    /// written as the model writes it, a long form that does not stand on a
-    /// line of its own at the top level of a page source, text that follows
-    /// a long form without a heading of its own, a reference inside the text
-    /// of another link or of an image, a long form or a
-    /// relative link in the text of an item, a group whose `rules` or
-    /// `groups` name an item that does not exist or that includes itself, an
+    /// written as the model writes it, a long form or a line
+    /// `<!-- standards -->` that does not stand on a line of its own at the
+    /// top level of a page source, text or such a line that follows a long
+    /// form without a heading of its own, a reference inside the text of
+    /// another link or of an image, a long form, a line `<!-- standards -->`
+    /// or a relative link in the text of an item, a group whose `rules` or
+    /// `groups` name an item that does not exist or that includes itself, a
+    /// rule whose `overrides` names itself, a rule that does not exist, a
+    /// retired rule while it is active, or a rule with another addressee, a
+    /// narrower reach, the same reach or the same `applies-when`; a rule that
+    /// overrides itself through others; a rule whose `standards` name the
+    /// same part of a document twice or a day read that is no real date; an
     /// item set in with headings below level 6, a heading in the text of an
     /// item, a page source that does not start with its title and summary, a
     /// page the start page does not reach, and an active rule that stands in
@@ -117,7 +124,9 @@ enum GenTask {
     /// Write the reading pages and the page of every item.
     ///
     /// Reads what `check model` reads; writes `pages/<name>.md` for every
-    /// page source and `pages/items/<identifier>.md` for every item, and
+    /// page source, with the line `<!-- standards -->` replaced by the list
+    /// of every adopted standard, and `pages/items/<identifier>.md` for every
+    /// item, and
     /// removes every other Markdown file there but the README of each folder.
     /// Uses
     /// no network. Writes nothing and fails while `check model` finds

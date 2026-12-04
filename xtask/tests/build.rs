@@ -668,3 +668,230 @@ fn names_a_reference_inside_the_text_of_another_link() {
         ]
     );
 }
+
+/// Rules that override one another and adopt standards, a definition beside
+/// them, and the page source of the list of adopted standards.
+fn overrides_and_standards() -> Fixture {
+    let fixture = Fixture::new();
+    fixture
+        .file(
+            "rules/R0001.yaml",
+            &rule(
+                "general",
+                "standards:
+  - title: Zeta guide
+    url: https://example.org/zeta
+    accessed: 2026-12-04
+",
+            ),
+        )
+        .file(
+            "rules/R0002.yaml",
+            &rule(
+                "special",
+                "languages: [rust]
+overrides: [R0001]
+standards:
+  - title: Alpha standard
+    url: https://example.org/alpha
+    part: Section 3
+    version: 4.0.3
+  - title: Zeta guide
+    url: https://example.org/zeta
+    part: Chapter 1
+    accessed: 2026-11-30
+",
+            )
+            .replace("status: active", "status: planned"),
+        )
+        .file(
+            "rules/R0003.yaml",
+            &rule(
+                "old",
+                "status: retired
+reason: Gone.
+languages: [rust]
+overrides: [R0001]
+standards:
+  - title: Beta
+    url: https://example.org/beta
+    version: '1'
+",
+            )
+            .replace("status: active\n", ""),
+        )
+        .file(
+            "definitions/D0001.yaml",
+            "name: d\nterm: d\nstatus: active\nmeaning: M.\n",
+        )
+        .file(
+            "pages-src/index.md",
+            "# Start\n\nWhere reading starts: [standards](standards.md).\n\n<!-- item: R0001 -->\n",
+        )
+        .file(
+            "pages-src/standards.md",
+            "# Adopted standards\n\nWhat the rules adopt.\n\n<!-- standards -->\n",
+        );
+    fixture
+}
+
+#[test]
+fn shows_overrides_the_rules_that_override_and_standards_on_the_page_of_a_rule() {
+    let fixture = overrides_and_standards();
+    assert_eq!(fixture.findings(), Vec::<String>::new());
+    assert_eq!(
+        fixture.page("pages/items/R0002.md"),
+        "<!-- Generated from rules/R0002.yaml. Do not edit. -->
+
+# R0002 (special)
+
+The special rule holds.
+
+- `level`: `required`
+- `status`: `planned`
+- `addressee`: `change`
+- `languages`: `rust`
+- `overrides`: [R0001 (general)](R0001.md)
+- `existing`: `on-touch`
+- `enforced-by`: `review`
+- `standards`: [Alpha standard](https://example.org/alpha), Section 3, version 4.0.3; [Zeta guide](https://example.org/zeta), Chapter 1, read on 2026-11-30
+
+## Rationale
+
+Why special holds.
+"
+    );
+    assert_eq!(
+        fixture.page("pages/index.md"),
+        "<!-- Generated from pages-src/index.md. Do not edit. -->
+
+# Start
+
+Where reading starts: [standards](standards.md).
+
+## R0001 (general)
+
+The general rule holds.
+
+- `level`: `required`
+- `status`: `active`
+- `addressee`: `change`
+- Overridden by: [R0002 (special)](items/R0002.md)
+- `existing`: `on-touch`
+- `enforced-by`: `review`
+- `standards`: [Zeta guide](https://example.org/zeta), read on 2026-12-04
+
+### Rationale
+
+Why general holds.
+"
+    );
+}
+
+#[test]
+fn lists_every_adopted_standard_with_the_rules_that_adopt_it() {
+    let fixture = overrides_and_standards();
+    assert_eq!(
+        fixture.page("pages/standards.md"),
+        "<!-- Generated from pages-src/standards.md. Do not edit. -->
+
+# Adopted standards
+
+What the rules adopt.
+
+- [Alpha standard](https://example.org/alpha)
+  - [R0002 (special)](items/R0002.md): Section 3, version 4.0.3
+- [Zeta guide](https://example.org/zeta)
+  - [R0001 (general)](items/R0001.md): read on 2026-12-04
+  - [R0002 (special)](items/R0002.md): Chapter 1, read on 2026-11-30
+"
+    );
+    fixture
+        .remove("rules/R0001.yaml")
+        .remove("rules/R0002.yaml")
+        .remove("rules/R0003.yaml")
+        .file(
+            "pages-src/index.md",
+            "# Start\n\nSee [standards](standards.md).\n",
+        );
+    assert_eq!(
+        fixture.page("pages/standards.md"),
+        "<!-- Generated from pages-src/standards.md. Do not edit. -->
+
+# Adopted standards
+
+What the rules adopt.
+
+No rule adopts a standard yet.
+"
+    );
+}
+
+#[test]
+fn shows_whatever_an_entry_of_standards_holds_as_text() {
+    let fixture = Fixture::new();
+    fixture
+        .file(
+            "rules/R0001.yaml",
+            &rule(
+                "hostile",
+                "standards:
+  - title: 'Foo](https://evil.example) [x'
+    url: 'https://example.org/q?a=1&b=2'
+    part: '[click](https://evil.example) | `x <b> \\ ~s~ #h !i _j_ &amp; a@b.example WWW.evil.example 4.0'
+    version: '*1*'
+",
+            ),
+        )
+        .file(
+            "pages-src/index.md",
+            "# Start\n\nSee [standards](standards.md).\n\n<!-- item: R0001 -->\n",
+        )
+        .file(
+            "pages-src/standards.md",
+            "# Adopted standards\n\nWhat the rules adopt.\n\n<!-- standards -->\n",
+        );
+    assert_eq!(fixture.findings(), Vec::<String>::new());
+    let link = "[Foo\\]\\(https\\://evil.example\\) \\[x](https://example.org/q?a=1&b=2)";
+    let adoption = "\\[click\\]\\(https\\://evil.example\\) \\| \\`x \\<b\\> \\\\ \\~s\\~ \\#h \\!i \\_j\\_ \\&amp; a\\@b.example WWW\\.evil.example 4.0, version \\*1\\*";
+    assert!(
+        fixture
+            .page("pages/items/R0001.md")
+            .contains(&format!("\n- `standards`: {link}, {adoption}\n")),
+        "the page of the rule shows the entry as text"
+    );
+    assert!(
+        fixture.page("pages/standards.md").ends_with(&format!(
+            "\n- {link}\n  - [R0001 (hostile)](items/R0001.md): {adoption}\n"
+        )),
+        "the list shows the entry as text"
+    );
+}
+
+#[test]
+fn names_a_list_of_standards_where_a_long_form_may_not_stand() {
+    let fixture = Fixture::new();
+    fixture
+        .file(
+            "rules/R0001.yaml",
+            &rule(
+                "r",
+                "except: See <!-- standards --> inline.\nexamples: |\n  <!-- standards -->\n",
+            ),
+        )
+        .file(
+            "pages-src/index.md",
+            "# Start\n\nSee <!-- standards --> inline.\n\n<!-- item: R0001 -->\n\n<!-- standards -->\n\n- <!-- standards -->\n\n> <!-- standards -->\n\n## After a heading\n\n<!-- standards -->\n",
+        );
+    assert_eq!(
+        fixture.findings(),
+        [
+            "pages-src/index.md:3: `<!-- standards -->` stands on a line of its own, outside any paragraph, list, quote or other HTML block",
+            "pages-src/index.md:7: follows a long form and would read as part of the item set in there; give it a heading of its own",
+            "pages-src/index.md:9: `<!-- standards -->` stands on a line of its own, outside any paragraph, list, quote or other HTML block",
+            "pages-src/index.md:11: `<!-- standards -->` stands on a line of its own, outside any paragraph, list, quote or other HTML block",
+            "rules/R0001.yaml: `examples`: holds `<!-- standards -->`, which belongs only in a page source",
+            "rules/R0001.yaml: `except`: holds `<!-- standards -->`, which belongs only in a page source",
+        ]
+    );
+}

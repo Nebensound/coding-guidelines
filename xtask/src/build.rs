@@ -8,9 +8,10 @@
 
 use crate::finding::Finding;
 use crate::id::Id;
-use crate::item::{Body, Item, Rule, Status};
-use crate::markdown::{self, Block, Scan, Shape};
+use crate::item::{Body, Item, Rule, Standard, State, Status};
+use crate::markdown::{self, Block, STANDARDS, Scan, Shape};
 use crate::repository::{ITEM_PAGES, PAGES, Repository, SOURCES};
+use crate::rules;
 use std::collections::{BTreeMap, BTreeSet};
 use std::ops::Range;
 
@@ -33,6 +34,7 @@ pub struct Build {
 #[must_use]
 pub fn build(repository: &Repository) -> Build {
     let mut findings: BTreeSet<Finding> = repository.findings.iter().cloned().collect();
+    findings.extend(rules::check(&repository.items));
     let mut pages = BTreeMap::new();
     let mut placed = BTreeSet::new();
     let mut scans = BTreeMap::new();
@@ -217,6 +219,16 @@ impl<'a> Page<'a> {
     fn source(&mut self, path: &str, text: &str, scan: &Scan) -> String {
         let origin = Origin::Source { path, text };
         let mut edits = self.references(scan, origin);
+        for &offset in &scan.misplaced_standards {
+            self.report(
+                origin,
+                offset,
+                format!(
+                    "`{STANDARDS}` stands on a line of its own, outside any paragraph, list, \
+                     quote or other HTML block"
+                ),
+            );
+        }
         for &offset in &scan.misplaced_long_forms {
             self.report(
                 origin,
@@ -232,7 +244,7 @@ impl<'a> Page<'a> {
                 Block::LongForm => after_long_form = true,
                 Block::Title | Block::Heading => after_long_form = false,
                 Block::Html => {}
-                Block::Paragraph | Block::Other => {
+                Block::Paragraph | Block::Other | Block::Standards => {
                     if after_long_form {
                         self.report(
                             origin,
@@ -279,6 +291,9 @@ impl<'a> Page<'a> {
                 );
             }
             edits.push((long.range.clone(), Edit::Blocks(blocks)));
+        }
+        for range in &scan.standards {
+            edits.push((range.clone(), Edit::Blocks(self.standards())));
         }
         edits.sort_by_key(|(range, _)| range.start);
         splice(text, edits)
@@ -359,6 +374,13 @@ impl<'a> Page<'a> {
                 "holds a long form; a long form stands only in a page source".to_owned(),
             );
         }
+        if !scan.standards.is_empty() || !scan.misplaced_standards.is_empty() {
+            self.report(
+                origin,
+                0,
+                format!("holds `{STANDARDS}`, which belongs only in a page source"),
+            );
+        }
         for link in scan.links.iter().filter(|link| !absolute(link)) {
             self.report(
                 origin,
@@ -371,6 +393,36 @@ impl<'a> Page<'a> {
         }
         let edits = self.references(&scan, origin);
         splice(text, edits)
+    }
+
+    /// The list of every standard that an `active` or a `planned` rule
+    /// adopts, sorted by title, each with the rules that adopt it.
+    fn standards(&self) -> String {
+        let mut adopted: BTreeMap<(&str, &str), Vec<String>> = BTreeMap::new();
+        for item in self.items.values() {
+            let Body::Rule(rule) = &item.body else {
+                continue;
+            };
+            if item.status == Status::Retired {
+                continue;
+            }
+            for standard in &rule.standards {
+                adopted
+                    .entry((&standard.title, &standard.url))
+                    .or_default()
+                    .push(format!("  - {}: {}", self.link(item), adoption(standard)));
+            }
+        }
+        if adopted.is_empty() {
+            return "No rule adopts a standard yet.".to_owned();
+        }
+        let list: Vec<String> = adopted
+            .into_iter()
+            .map(|((title, url), rules)| {
+                format!("- {}\n{}", document(title, url), rules.join("\n"))
+            })
+            .collect();
+        list.join("\n")
     }
 
     /// The short form of `item` resolved: its identifier and name, linked to
@@ -580,6 +632,31 @@ impl<'a> Page<'a> {
             let text = self.text(item, "except", text);
             lines.push(entry("except", &text));
         }
+        let mut overridden = Vec::new();
+        for id in &rule.overrides {
+            let origin = Origin::Field {
+                path: &item.path,
+                field: "overrides",
+            };
+            if let Some(general) = self.known(&id.to_string(), origin, 0) {
+                overridden.push(self.link(general));
+            }
+        }
+        if !overridden.is_empty() {
+            lines.push(entry("overrides", &overridden.join(", ")));
+        }
+        let overriding: Vec<String> = self
+            .items
+            .values()
+            .filter(|other| {
+                other.status != Status::Retired
+                    && matches!(&other.body, Body::Rule(special) if special.overrides.contains(&item.id))
+            })
+            .map(|special| self.link(special))
+            .collect();
+        if !overriding.is_empty() {
+            lines.push(format!("- Overridden by: {}", overriding.join(", ")));
+        }
         lines.push(code("existing", rule.existing.word()));
         lines.push(codes("enforced-by", &rule.enforced_by));
         let mut principles = Vec::new();
@@ -594,6 +671,20 @@ impl<'a> Page<'a> {
         }
         if !principles.is_empty() {
             lines.push(entry("principles", &principles.join(", ")));
+        }
+        if !rule.standards.is_empty() {
+            let standards: Vec<String> = rule
+                .standards
+                .iter()
+                .map(|standard| {
+                    format!(
+                        "{}, {}",
+                        document(&standard.title, &standard.url),
+                        adoption(standard)
+                    )
+                })
+                .collect();
+            lines.push(entry("standards", &standards.join("; ")));
         }
         if let Some(next) = &rule.next {
             let mut parts = vec![format!("from `{}`", next.from)];
@@ -626,6 +717,41 @@ fn sections(item: &Item) -> Vec<(&'static str, &'static str, &str)> {
     sections.extend(rationale.map(|text| ("Rationale", "rationale", text)));
     sections.extend(examples.map(|text| ("Examples", "examples", text)));
     sections
+}
+
+/// What a rule adopts of a standard: the part, then the version or the day
+/// it was read.
+fn adoption(standard: &Standard) -> String {
+    let state = match &standard.state {
+        State::Version(version) => format!("version {}", plain(version)),
+        State::Accessed(day) => format!("read on {}", plain(day)),
+    };
+    match &standard.part {
+        Some(part) => format!("{}, {state}", plain(part)),
+        None => state,
+    }
+}
+
+/// The title of a document linked to its address. The schema keeps out of
+/// an address whatever could end the link early or read as a character
+/// reference, so it stands as written.
+fn document(title: &str, url: &str) -> String {
+    format!("[{}]({url})", plain(title))
+}
+
+/// `value` as Markdown that shows it as written: every character that could
+/// start Markdown of its own, end a link early or make an address a link of
+/// its own stands escaped, and so does the dot after `www`.
+fn plain(value: &str) -> String {
+    let mut escaped = String::with_capacity(value.len());
+    for character in value.chars() {
+        let after_www = character == '.' && escaped.to_ascii_lowercase().ends_with("www");
+        if after_www || "\\`*_[]()<>!|&~#:@".contains(character) {
+            escaped.push('\\');
+        }
+        escaped.push(character);
+    }
+    escaped
 }
 
 /// Whether a link leads outside the repository, so that it holds on every

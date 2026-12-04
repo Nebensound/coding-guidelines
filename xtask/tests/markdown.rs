@@ -161,3 +161,13 @@ fn names_a_reference_inside_the_text_of_another_link_or_an_image() {
     );
     assert_eq!(scan.links, ["https://example.org", "a.png", "b.md", "c.md"]);
 }
+
+#[test]
+fn finds_the_list_of_standards_at_the_top_level_only() {
+    let text = "# T\n\n<!-- standards -->\n\n- <!-- standards -->\n\n<!--  standards -->\n\nA <!-- standards --> b\n";
+    let scan = scan(text);
+    assert_eq!(scan.standards, vec![(5..24)]);
+    assert_eq!(scan.misplaced_standards, [27, 70]);
+    assert!(scan.misplaced_long_forms.is_empty());
+    assert_eq!(scan.blocks[1], (5, Block::Standards));
+}
