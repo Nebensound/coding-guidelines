@@ -137,7 +137,14 @@ The file of a rule has these fields:
   part of the document: what binds is the document in the named `version` or,
   for a document without versions, as it stood on the day in `accessed`. The
   `statement` still says in one sentence what we do; `standards` says where to
-  look it up. The check of this repository holds that `accessed` is a day of
+  look it up. A rule adopts a document only when it is a standard of a
+  standards body, the convention that the maintainers of a language or a format
+  publish for it, or a convention so widely used that it is the standard in
+  practice. The house rules of a single company or a single person do not
+  qualify, however good they are: they are written to fit their owner, and they
+  can change in ways we do not want. Such a document may be named in the
+  `explanation` as further reading, and our own rule says what applies. No
+  program can judge this; review does. The check of this repository holds that `accessed` is a day of
   the calendar. It does not compare the day with today, so the same files give
   the same result on every day.
 - `next`: optional announcement of a stricter step on a rule that binds

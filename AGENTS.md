@@ -39,7 +39,11 @@ This applies to every change, whoever makes it.
 - Where an established standard says what a rule demands, adopt it in
   `standards`, with its version or, for a document without versions, the day
   it was read, as described in [Fields of a rule](README.md#fields-of-a-rule).
-  The `statement` still says in one sentence what we do.
+  The `statement` still says in one sentence what we do. Adopt only a standard
+  of a standards body, the convention the maintainers of a language or a format
+  publish, or a convention that is the standard in practice; name the house
+  rules of a single company or person in the `explanation` as further reading
+  instead.
 - Write the Markdown in the text of an item as Prettier writes it (`_emphasis_`,
   `-` before a list item): the format check reads that text only on the
   generated pages, where a finding names the page and not the item file.
