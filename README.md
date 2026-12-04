@@ -301,13 +301,26 @@ the named `version` or, for a document without versions, the document as it
 stood on the day in `accessed`. The `statement` still says in one sentence what
 we do; `standards` says where to look it up.
 
-A rule adopts a document only when it is a standard of a standards body, the
-convention that the maintainers of a language or a format publish for it, or a
-convention so widely used that it is the standard in practice. The house rules
-of a single company or a single person do not qualify, however good they are:
-they are written to fit their owner, and they can change in ways we do not
-want. Such a document may be named in the `explanation` as further reading, and
-our own rule says what applies. No program can judge this; review does.
+A rule adopts only a document that we trust. Such a document saves us work: we
+refer to it instead of writing everything ourselves. These questions decide it:
+
+1. **Can everybody who has to follow the rule read it?** The document is
+   public: anyone the rule binds can open it at its address.
+2. **Is its state fixed?** It has a version or an edition that the rule names.
+   Where it has none, it changes rarely and in ways we can foresee, and the
+   rule names the day it was read.
+3. **Does its author stand for the field?** The author is a standards body,
+   the maintainers of a programming language or a format, or an institution or
+   a company known for this kind of work. An author not known for the field
+   does not rule a document out, but we examine such a document closely before
+   we build on it.
+4. **Does it fit us?** It says what we would otherwise write ourselves, and it
+   is likely to keep going in our direction.
+
+The `explanation` of a rule that adopts a document says in a sentence or two
+why we rely on it. Review judges the answers; no program can. A document that
+does not pass can still be named in an `explanation` as further reading; then
+our own rule says what applies.
 
 The check of this repository makes sure that `accessed` is a real date. It does
 not compare the date with today, so the same files give the same result on
