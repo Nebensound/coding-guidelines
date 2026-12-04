@@ -1,0 +1,22 @@
+name: users-and-languages-stated
+statement: We state in a product's documentation who its users are and which languages its [user-facing text][D0011] is written in.
+level: required
+status: active
+addressee: repository
+repositories:
+  - own
+applies-when: |
+  The repository's product shows [user-facing text][D0011].
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0015
+  - P0008
+explanation: |
+  The documentation is the specification ([P0015]). So we write the decision
+  of [R0003] there, together with the users we made it for, before we write the
+  first [user-facing text][D0011].
+rationale: |
+  Without it, every contributor guesses the language anew, and the product
+  ends up in two. A reviewer has nothing to hold a new text against.

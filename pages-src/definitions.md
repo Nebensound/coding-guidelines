@@ -1,9 +1,10 @@
 # Definitions
 
-These are the terms our principles use that could be read in more than one
-way, with the meaning they have in these guidelines. Wherever a text of the
-guidelines uses one of these terms, it links to the definition here. A term
-used only by rules is defined in the change that adds the first of those rules.
+These are the terms our principles and rules use that could be read in more
+than one way, with the meaning they have in these guidelines. Wherever a text
+of the guidelines uses one of these terms, it links to the definition here. A
+term used only by rules is defined in the change that adds the first of those
+rules.
 
 ## The problem and its interfaces
 
@@ -41,3 +42,9 @@ Data that needs special care.
 <!-- item: D0009 -->
 
 <!-- item: D0010 -->
+
+## Text for people
+
+What a product shows or sends to the people who use it.
+
+<!-- item: D0011 -->

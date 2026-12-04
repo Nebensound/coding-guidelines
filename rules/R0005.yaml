@@ -1,0 +1,21 @@
+name: localization-layer
+statement: We keep [user-facing text][D0011] in a localization layer, not in the code.
+level: required
+status: active
+addressee: change
+applies-when: |
+  The product has more than one language or is expected to get one.
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0014
+  - P0002
+explanation: |
+  Whether a product is "expected to get one" is what its documentation says
+  about its users ([R0004]). A product that keeps one language for good needs
+  no layer.
+rationale: |
+  Text scattered through the code cannot be translated, reviewed or kept
+  consistent without touching the logic. Every new language then means a change
+  to the program.

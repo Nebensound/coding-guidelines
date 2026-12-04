@@ -2,10 +2,11 @@
 
 # Definitions
 
-These are the terms our principles use that could be read in more than one
-way, with the meaning they have in these guidelines. Wherever a text of the
-guidelines uses one of these terms, it links to the definition here. A term
-used only by rules is defined in the change that adds the first of those rules.
+These are the terms our principles and rules use that could be read in more
+than one way, with the meaning they have in these guidelines. Wherever a text
+of the guidelines uses one of these terms, it links to the definition here. A
+term used only by rules is defined in the change that adds the first of those
+rules.
 
 ## The problem and its interfaces
 
@@ -101,5 +102,18 @@ or a private key, wherever it is stored.
 defined in Article 4(1) of the General Data Protection Regulation (Regulation
 (EU) 2016/679). A person can also be identifiable through data that points to
 them only in combination with other data, such as the address of a device.
+
+- `status`: `active`
+
+## Text for people
+
+What a product shows or sends to the people who use it.
+
+### D0011 (user-facing-text)
+
+**user-facing text**: Text that a product shows or sends to the people who use it, such as labels,
+messages, help texts, e-mails and the documents it produces. Text for the
+people who build or operate the product, such as comments, logs and technical
+error messages, is not user-facing text.
 
 - `status`: `active`

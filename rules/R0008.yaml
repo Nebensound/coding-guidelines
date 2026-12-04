@@ -1,0 +1,18 @@
+name: one-language-per-name
+statement: We do not mix languages within a name.
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0014
+explanation: |
+  This applies to every name, including one that is not in English, such as a
+  label or the name of a document.
+rationale: |
+  Only someone who speaks both languages can read a mixed name. A search in
+  either language misses it.
+examples: |
+  `invoiceNummer` mixes English and German. We rename it to `invoiceNumber`.

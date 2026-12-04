@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://nebensound.github.io/coding-guidelines/schemas/rule.json",
   "title": "A rule",
-  "description": "A rule (rules/R<number>.yaml). The identifier is the file name without its ending. The fields every item shares come from item.json. The value lists of languages and repositories are empty for now: items is false until the pull request that brings the first item needing a value adds it as an enum.",
+  "description": "A rule (rules/R<number>.yaml). The identifier is the file name without its ending. The fields every item shares come from item.json. The value lists hold only the values that items need: the pull request that brings the first item needing a value adds it to the enum. The list of languages is empty for now, so its items is false.",
   "type": "object",
   "allOf": [
     {
@@ -80,7 +80,9 @@
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
-      "items": false
+      "items": {
+        "enum": ["own"]
+      }
     },
     "applies-when": {
       "description": "A condition under which the rule applies.",
