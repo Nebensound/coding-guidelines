@@ -38,7 +38,8 @@ This applies to every change, whoever makes it.
   [Overriding a more general rule](README.md#overriding-a-more-general-rule).
 - Where an established standard says what a rule demands, adopt it in
   `standards`, with its version or, for a document without versions, the day
-  it was read, as described in [Fields of a rule](README.md#fields-of-a-rule).
+  it was read, as described in
+  [Adopting an external standard](README.md#adopting-an-external-standard).
   The `statement` still says in one sentence what we do. Adopt only a standard
   of a standards body, the convention the maintainers of a language or a format
   publish, or a convention that is the standard in practice; name the house

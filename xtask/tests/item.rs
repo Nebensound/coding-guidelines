@@ -248,8 +248,8 @@ fn names_a_standard_with_both_or_neither_of_version_and_accessed() {
     assert_eq!(
         read(id("R0042"), "r", &both).map(|item| item.id),
         Err(
-            "the entry of `standards` for https://example.org/page holds both of `version` and \
-             `accessed`; it holds `version` where the document has one and `accessed` where it \
+            "the entry of `standards` for https://example.org/page has both `version` and \
+             `accessed`; give `version` where the document has one, and `accessed` only where it \
              has none"
                 .to_owned()
         )
@@ -258,9 +258,9 @@ fn names_a_standard_with_both_or_neither_of_version_and_accessed() {
     assert_eq!(
         read(id("R0042"), "r", &neither).map(|item| item.id),
         Err(
-            "the entry of `standards` for https://example.org/page holds neither of `version` \
-             and `accessed`; it holds `version` where the document has one and `accessed` where \
-             it has none"
+            "the entry of `standards` for https://example.org/page has neither `version` nor \
+             `accessed`; give `version` where the document has one, and `accessed` only where it \
+             has none"
                 .to_owned()
         )
     );

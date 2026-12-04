@@ -125,32 +125,9 @@ The file of a rule has these fields:
   fixes the form, not the names.
 - `principles`: optional list of the principles the rule is built on.
 - `standards`: optional list of the external standards the rule adopts, at
-  least one. An entry has `title`, the name of the document on one line; `url`,
-  its address as an absolute `https` URL with a host; optionally `part`, the
-  part that is meant on one line, such as a chapter or a section, where absent
-  means the whole document; and exactly one of `version` and `accessed`.
-  `version` is the version or edition of the document, on one line, and is used
-  whenever the document has one. `accessed` stands in for a version where the
-  document has none: the day it was read, as `YYYY-MM-DD`. "On one line" means
-  no line break of any kind, a carriage return included. In `url`, whitespace,
-  parentheses, angle brackets, backslashes and an `&` that would read as a
-  character reference, such as `&amp;`, are percent-encoded, so that the
-  address stands in a link as written. No other key is allowed, the schema
-  refuses an entry with both or with neither of `version` and `accessed`, and
-  no two entries of a rule have the same `url` and `part`. The rule adopts the named
-  part of the document: what binds is the document in the named `version` or,
-  for a document without versions, as it stood on the day in `accessed`. The
-  `statement` still says in one sentence what we do; `standards` says where to
-  look it up. A rule adopts a document only when it is a standard of a
-  standards body, the convention that the maintainers of a language or a format
-  publish for it, or a convention so widely used that it is the standard in
-  practice. The house rules of a single company or a single person do not
-  qualify, however good they are: they are written to fit their owner, and they
-  can change in ways we do not want. Such a document may be named in the
-  `explanation` as further reading, and our own rule says what applies. No
-  program can judge this; review does. The check of this repository makes sure
-  that `accessed` is a real date. It does not compare the date with today, so
-  the same files give the same result on every day.
+  least one. Each entry names a document by `title` and `url`, optionally a
+  `part`, and either its `version` or the day it was `accessed`. See
+  [Adopting an external standard](#adopting-an-external-standard).
 - `next`: optional announcement of a stricter step on a rule that binds
   already: a table with `from`, the version of the step, and at least one of
   `level` and `existing`, what is to hold from that version on. See
@@ -300,6 +277,46 @@ makes sure that:
   same reach as the one it names takes its place everywhere; that is a retired
   rule with `replaced-by`, not an override.
 
+### Adopting an external standard
+
+A rule adopts a part of an external document by naming it in `standards`. An
+entry has these keys and no other:
+
+- `title`: the name of the document, on one line.
+- `url`: its address, an absolute `https` URL with a host.
+- `part`: optional; the part that is meant, on one line, such as a chapter or a
+  section. Without it, the entry means the whole document.
+- `version`: the version or edition of the document, on one line. It is used
+  whenever the document has one.
+- `accessed`: for a document without versions, the day it was read, as
+  `YYYY-MM-DD`.
+
+An entry has exactly one of `version` and `accessed`; the schema refuses an
+entry with both or with neither. No two entries of a rule have the same `url`
+and `part`. "On one line" means no line break of any kind, a carriage return
+included.
+
+The rule adopts the named part of the document. What binds is the document in
+the named `version` or, for a document without versions, the document as it
+stood on the day in `accessed`. The `statement` still says in one sentence what
+we do; `standards` says where to look it up.
+
+A rule adopts a document only when it is a standard of a standards body, the
+convention that the maintainers of a language or a format publish for it, or a
+convention so widely used that it is the standard in practice. The house rules
+of a single company or a single person do not qualify, however good they are:
+they are written to fit their owner, and they can change in ways we do not
+want. Such a document may be named in the `explanation` as further reading, and
+our own rule says what applies. No program can judge this; review does.
+
+The check of this repository makes sure that `accessed` is a real date. It does
+not compare the date with today, so the same files give the same result on
+every day.
+
+In `url`, whitespace, parentheses, angle brackets, backslashes and an `&` that
+would read as a character reference, such as `&amp;`, are percent-encoded, so
+that the address stands in a link as written.
+
 ## Reading pages
 
 - A page source (`pages-src/<name>.md`) is one Markdown file, written by hand,
@@ -350,10 +367,10 @@ makes sure that:
   sorted by title: each standard as its title linked to its address and, below
   it, the rules that adopt it in the short form, each with its part and its
   version or day. While no rule names a standard, the list is one sentence that
-  says so. The line anywhere else, in a paragraph, a list, a quote, another
-  HTML block or the text of an item, fails the check, as a misplaced long form
-  does. The list after an item set in would read as part of that item, so
-  there, as for text, the line needs a heading of its own before it. The page
+  says so. Anywhere else (in a paragraph, a list, a quote, another HTML block
+  or the text of an item) the line fails the check, as a misplaced long form
+  does. Right after an item set in, the list would read as part of that item,
+  so the line needs a heading of its own before it, as text does. The page
   `pages-src/standards.md` holds the line, and the start page links it.
 - Every item has a page of its own, `pages/items/<identifier>.md`, written by
   the generator: a first line that names the file of the item, then the item

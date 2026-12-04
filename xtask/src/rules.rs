@@ -54,8 +54,8 @@ pub fn check(items: &BTreeMap<Id, Item>) -> Vec<Finding> {
                 && !calendar_day(day)
             {
                 report(format!(
-                    "`standards`: the entry for {} has `accessed` `{day}`, which is no day of \
-                     the calendar",
+                    "`standards`: the entry for {} has `accessed` `{day}`, which is not a real \
+                     date",
                     standard.url
                 ));
             }
@@ -67,8 +67,7 @@ pub fn check(items: &BTreeMap<Id, Item>) -> Vec<Finding> {
                         format!("the part `{part}`")
                     });
                 report(format!(
-                    "`standards` names {} for {part} twice; one entry says what the rule \
-                     adopts of it",
+                    "`standards` names {} twice for {part}; keep one entry for it",
                     standard.url
                 ));
             }
@@ -83,8 +82,8 @@ fn relation(special: &Item, rule: &Rule, general: &Item, general_rule: &Rule) ->
     let mut messages = Vec::new();
     if special.status == Status::Active && general.status == Status::Retired {
         messages.push(format!(
-            "`overrides` names {id}, which is retired; an active rule overrides only a rule \
-             that is not"
+            "`overrides` names {id}, which is retired; an active rule cannot override a \
+             retired one"
         ));
     }
     if rule.addressee != general_rule.addressee {
@@ -99,7 +98,7 @@ fn relation(special: &Item, rule: &Rule, general: &Item, general_rule: &Rule) ->
     if !languages {
         messages.push(format!(
             "`overrides` names {id}, but its `languages` are not among those of {id}; a rule \
-             that overrides another is not wider than it"
+             cannot be wider than the rule it overrides"
         ));
     }
     let (places, general_places) = (
@@ -110,19 +109,19 @@ fn relation(special: &Item, rule: &Rule, general: &Item, general_rule: &Rule) ->
     if !repositories {
         messages.push(format!(
             "`overrides` names {id}, but its `repositories` reach places those of {id} do not; \
-             a rule that overrides another is not wider than it"
+             a rule cannot be wider than the rule it overrides"
         ));
     }
     let condition = rule.applies_when.as_deref().map(str::trim);
     let general_condition = general_rule.applies_when.as_deref().map(str::trim);
     let conditions = match (condition, general_condition) {
         (None, Some(_)) => Some(format!(
-            "`overrides` names {id}, which has an `applies-when`, but carries none; a rule \
-             without a condition is wider than one with a condition"
+            "`overrides` names {id}, which has an `applies-when`, but has none itself; a \
+             rule without a condition is wider than one with a condition"
         )),
         (Some(own), Some(other)) if own == other => Some(format!(
             "`overrides` names {id}, whose `applies-when` is the same as its own; a rule that \
-             overrides another sets a condition of its own"
+             overrides another needs a condition of its own"
         )),
         _ => None,
     };
@@ -133,8 +132,8 @@ fn relation(special: &Item, rule: &Rule, general: &Item, general_rule: &Rule) ->
     messages.extend(conditions);
     if fits && !narrower {
         messages.push(format!(
-            "`overrides` names {id} but is narrower by neither `languages`, `repositories` nor \
-             `applies-when`; a rule that takes the place of another everywhere retires it with \
+            "`overrides` names {id} but is not narrower in `languages`, `repositories` or \
+             `applies-when`; to take the place of a rule everywhere, retire that rule with \
              `replaced-by`"
         ));
     }

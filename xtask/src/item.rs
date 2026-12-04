@@ -396,10 +396,14 @@ fn standard(file: StandardFile) -> Result<Standard, String> {
         (Some(version), None) => State::Version(version),
         (None, Some(accessed)) => State::Accessed(accessed),
         (version, _) => {
-            let which = if version.is_some() { "both" } else { "neither" };
+            let which = if version.is_some() {
+                "both `version` and `accessed`"
+            } else {
+                "neither `version` nor `accessed`"
+            };
             return Err(format!(
-                "the entry of `standards` for {} holds {which} of `version` and `accessed`; \
-                 it holds `version` where the document has one and `accessed` where it has none",
+                "the entry of `standards` for {} has {which}; give `version` where the \
+                 document has one, and `accessed` only where it has none",
                 file.url
             ));
         }

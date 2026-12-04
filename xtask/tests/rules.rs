@@ -98,7 +98,7 @@ fn names_a_rule_that_overrides_itself_or_a_retired_rule() {
         [
             "rules/R0001.yaml: `overrides` names R0001, the rule itself; a rule overrides only other rules",
             "rules/R0001.yaml: `overrides`: refers to R0009, which does not exist",
-            "rules/R0003.yaml: `overrides` names R0002, which is retired; an active rule overrides only a rule that is not",
+            "rules/R0003.yaml: `overrides` names R0002, which is retired; an active rule cannot override a retired one",
         ]
     );
 }
@@ -210,8 +210,8 @@ fn names_a_rule_wider_than_the_one_it_overrides() {
                 "languages: [rust]\napplies-when: A change adds code.\noverrides: [R0007]\n",
             ),
         );
-    let wider_languages = "`overrides` names R0001, but its `languages` are not among those of R0001; a rule that overrides another is not wider than it";
-    let wider_repositories = "`overrides` names R0001, but its `repositories` reach places those of R0001 do not; a rule that overrides another is not wider than it";
+    let wider_languages = "`overrides` names R0001, but its `languages` are not among those of R0001; a rule cannot be wider than the rule it overrides";
+    let wider_repositories = "`overrides` names R0001, but its `repositories` reach places those of R0001 do not; a rule cannot be wider than the rule it overrides";
     assert_eq!(
         fixture.findings(),
         [
@@ -220,8 +220,8 @@ fn names_a_rule_wider_than_the_one_it_overrides() {
             format!("rules/R0004.yaml: {wider_repositories}"),
             format!("rules/R0005.yaml: {wider_repositories}"),
             format!("rules/R0006.yaml: {wider_repositories}"),
-            "rules/R0008.yaml: `overrides` names R0007, which has an `applies-when`, but carries none; a rule without a condition is wider than one with a condition".to_owned(),
-            "rules/R0009.yaml: `overrides` names R0007, whose `applies-when` is the same as its own; a rule that overrides another sets a condition of its own".to_owned(),
+            "rules/R0008.yaml: `overrides` names R0007, which has an `applies-when`, but has none itself; a rule without a condition is wider than one with a condition".to_owned(),
+            "rules/R0009.yaml: `overrides` names R0007, whose `applies-when` is the same as its own; a rule that overrides another needs a condition of its own".to_owned(),
         ]
     );
 }
@@ -256,7 +256,7 @@ fn names_a_rule_with_the_same_reach_as_the_one_it_overrides() {
         );
     let same = |id: &str, named: &str| {
         format!(
-            "rules/{id}.yaml: `overrides` names {named} but is narrower by neither `languages`, `repositories` nor `applies-when`; a rule that takes the place of another everywhere retires it with `replaced-by`"
+            "rules/{id}.yaml: `overrides` names {named} but is not narrower in `languages`, `repositories` or `applies-when`; to take the place of a rule everywhere, retire that rule with `replaced-by`"
         )
     };
     assert_eq!(
@@ -312,7 +312,7 @@ fn holds_every_day_read_to_the_calendar() {
         );
     let finding = |url: &str, day: &str| {
         format!(
-            "rules/R0002.yaml: `standards`: the entry for https://example.org/{url} has `accessed` `{day}`, which is no day of the calendar"
+            "rules/R0002.yaml: `standards`: the entry for https://example.org/{url} has `accessed` `{day}`, which is not a real date"
         )
     };
     assert_eq!(
@@ -366,8 +366,8 @@ fn names_a_standard_adopted_twice_with_the_same_part() {
     assert_eq!(
         fixture.findings(),
         [
-            "rules/R0001.yaml: `standards` names https://example.org/doc for the part `Chapter 2` twice; one entry says what the rule adopts of it",
-            "rules/R0001.yaml: `standards` names https://example.org/doc for the whole document twice; one entry says what the rule adopts of it",
+            "rules/R0001.yaml: `standards` names https://example.org/doc twice for the part `Chapter 2`; keep one entry for it",
+            "rules/R0001.yaml: `standards` names https://example.org/doc twice for the whole document; keep one entry for it",
         ]
     );
 }

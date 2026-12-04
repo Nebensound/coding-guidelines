@@ -890,8 +890,8 @@ fn names_a_list_of_standards_where_a_long_form_may_not_stand() {
             "pages-src/index.md:7: follows a long form and would read as part of the item set in there; give it a heading of its own",
             "pages-src/index.md:9: `<!-- standards -->` stands on a line of its own, outside any paragraph, list, quote or other HTML block",
             "pages-src/index.md:11: `<!-- standards -->` stands on a line of its own, outside any paragraph, list, quote or other HTML block",
-            "rules/R0001.yaml: `examples`: holds `<!-- standards -->`, which stands only in a page source",
-            "rules/R0001.yaml: `except`: holds `<!-- standards -->`, which stands only in a page source",
+            "rules/R0001.yaml: `examples`: holds `<!-- standards -->`, which belongs only in a page source",
+            "rules/R0001.yaml: `except`: holds `<!-- standards -->`, which belongs only in a page source",
         ]
     );
 }

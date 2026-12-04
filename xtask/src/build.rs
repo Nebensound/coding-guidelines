@@ -378,7 +378,7 @@ impl<'a> Page<'a> {
             self.report(
                 origin,
                 0,
-                format!("holds `{STANDARDS}`, which stands only in a page source"),
+                format!("holds `{STANDARDS}`, which belongs only in a page source"),
             );
         }
         for link in scan.links.iter().filter(|link| !absolute(link)) {
