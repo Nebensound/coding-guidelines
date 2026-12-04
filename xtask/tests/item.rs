@@ -1,7 +1,7 @@
 //! Tests of `item`.
 
 use xtask::id::Id;
-use xtask::item::{Addressee, Body, Existing, Level, Next, Status, read};
+use xtask::item::{Addressee, Body, Existing, Level, Next, Standard, State, Status, read};
 
 fn id(text: &str) -> Id {
     Id::parse(text).unwrap_or_else(|| panic!("{text} is an identifier"))
@@ -25,6 +25,16 @@ repositories:
   - own
 applies-when: A change adds code.
 except: Generated code.
+overrides:
+  - R0041
+standards:
+  - title: A standard
+    url: https://example.org/standard
+    part: Chapter 2
+    version: 4th edition
+  - title: A page
+    url: https://example.org/page
+    accessed: 2026-12-04
 next:
   from: 2.0.0
   level: required
@@ -59,6 +69,24 @@ fn reads_every_field_of_a_rule() {
     assert_eq!(rule.repositories, ["own"]);
     assert_eq!(rule.applies_when.as_deref(), Some("A change adds code."));
     assert_eq!(rule.except.as_deref(), Some("Generated code."));
+    assert_eq!(rule.overrides, [id("R0041")]);
+    assert_eq!(
+        rule.standards,
+        [
+            Standard {
+                title: "A standard".to_owned(),
+                url: "https://example.org/standard".to_owned(),
+                part: Some("Chapter 2".to_owned()),
+                state: State::Version("4th edition".to_owned())
+            },
+            Standard {
+                title: "A page".to_owned(),
+                url: "https://example.org/page".to_owned(),
+                part: None,
+                state: State::Accessed("2026-12-04".to_owned())
+            }
+        ]
+    );
     assert_eq!(
         rule.next,
         Some(Next {
@@ -162,6 +190,11 @@ fn names_an_identifier_of_the_wrong_kind_or_form() {
         read(id("G0001"), "g", group).map(|item| item.id),
         Err("`rules` holds `R1`, which is no identifier of a rule".to_owned())
     );
+    let overrides = RULE.replace("  - R0041", "  - P0041");
+    assert_eq!(
+        read(id("R0042"), "r", &overrides).map(|item| item.id),
+        Err("`overrides` holds `P0041`, which is no identifier of a rule".to_owned())
+    );
     let groups = "name: g\nstatus: active\ngroups: [R0001]\n";
     assert!(read(id("G0001"), "g", groups).is_err_and(|error| error.starts_with("`groups`")));
     let replaced = "name: p\nstatus: retired\nreason: r\nreplaced-by: R0001\nstatement: S.\n";
@@ -203,5 +236,32 @@ fn writes_every_value_as_the_file_does() {
             "on-touch",
             "required"
         ]
+    );
+}
+
+#[test]
+fn names_a_standard_with_both_or_neither_of_version_and_accessed() {
+    let both = RULE.replace(
+        "    accessed: 2026-12-04",
+        "    accessed: 2026-12-04\n    version: '2'",
+    );
+    assert_eq!(
+        read(id("R0042"), "r", &both).map(|item| item.id),
+        Err(
+            "the entry of `standards` for https://example.org/page holds both of `version` and \
+             `accessed`; it holds `version` where the document has one and `accessed` where it \
+             has none"
+                .to_owned()
+        )
+    );
+    let neither = RULE.replace("    accessed: 2026-12-04\n", "");
+    assert_eq!(
+        read(id("R0042"), "r", &neither).map(|item| item.id),
+        Err(
+            "the entry of `standards` for https://example.org/page holds neither of `version` \
+             and `accessed`; it holds `version` where the document has one and `accessed` where \
+             it has none"
+                .to_owned()
+        )
     );
 }

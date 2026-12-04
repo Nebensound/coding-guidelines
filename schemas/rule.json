@@ -92,6 +92,15 @@
       "type": "string",
       "minLength": 1
     },
+    "overrides": {
+      "description": "The more general rules this rule takes the place of where it applies: there they do not hold, everywhere else they hold unchanged. The check holds that each names another rule that exists, an active rule names no retired one, no rule overrides itself through others, both rules have the same addressee, and this rule is not wider than the one it names and narrower in at least one way.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "item.json#/$defs/rule-id"
+      }
+    },
     "existing": {
       "$ref": "#/$defs/existing"
     },
@@ -112,6 +121,15 @@
       "uniqueItems": true,
       "items": {
         "$ref": "item.json#/$defs/principle-id"
+      }
+    },
+    "standards": {
+      "description": "The external standards the rule adopts. What binds is the named part of each document in the named version or, for a document without versions, as it stood on the day it was read. The check holds that no two entries have the same url and part, and that accessed is a day of the calendar.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/standard"
       }
     },
     "next": {
@@ -166,6 +184,49 @@
   },
   "unevaluatedProperties": false,
   "$defs": {
+    "standard": {
+      "description": "A part of an external document in one state: its version where it has one, else the day it was read.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "url"],
+      "oneOf": [
+        {
+          "required": ["version"]
+        },
+        {
+          "required": ["accessed"]
+        }
+      ],
+      "properties": {
+        "title": {
+          "description": "The name of the document.",
+          "$ref": "#/$defs/line"
+        },
+        "url": {
+          "description": "The address of the document, an absolute https URL.",
+          "type": "string",
+          "pattern": "^https://[^\\s/?#]+[^\\s]*(?![\\s\\S])"
+        },
+        "part": {
+          "description": "The part that is meant, such as a chapter or a section. Absent means the whole document.",
+          "$ref": "#/$defs/line"
+        },
+        "version": {
+          "description": "The version or edition of the document, used whenever it has one.",
+          "$ref": "#/$defs/line"
+        },
+        "accessed": {
+          "description": "For a document without versions, the day it was read, as YYYY-MM-DD. Whether the day exists in the calendar the check holds.",
+          "type": "string",
+          "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])(?![\\s\\S])"
+        }
+      }
+    },
+    "line": {
+      "description": "Text on one line, without space at its start or its end.",
+      "type": "string",
+      "pattern": "^\\S(?:[^\\n]*\\S)?(?![\\s\\S])"
+    },
     "level": {
       "description": "required: a deviation needs the deviation process. recommended: a deviation needs a reason. permitted: states that something is allowed.",
       "enum": ["required", "recommended", "permitted"]

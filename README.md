@@ -115,12 +115,31 @@ The file of a rule has these fields:
   that brings the first item needing it. The values of `repositories` are places
   in a tree, described in [Where a rule holds](#where-a-rule-holds).
 - `applies-when` and `except`: optional text for a condition and an exception.
+- `overrides`: optional list of the more general rules this rule takes the
+  place of where it applies, at least one, none twice. See
+  [Overriding a more general rule](#overriding-a-more-general-rule).
 - `existing`: what holds for what was there before the rule: `exempt`,
   `on-touch` (brought in line when it is touched anyway) or `required`.
 - `enforced-by`: a list whose values are `review` or the name of an automated
   check as its owner calls it (lowercase words, hyphens, slashes). The schema
   fixes the form, not the names.
 - `principles`: optional list of the principles the rule is built on.
+- `standards`: optional list of the external standards the rule adopts, at
+  least one. An entry has `title`, the name of the document on one line; `url`,
+  its address as an absolute `https` URL; optionally `part`, the part that is
+  meant on one line, such as a chapter or a section, where absent means the
+  whole document; and exactly one of `version` and `accessed`. `version` is the
+  version or edition of the document, on one line, and is used whenever the
+  document has one. `accessed` stands in for a version where the document has
+  none: the day it was read, as `YYYY-MM-DD`. No other key is allowed, the
+  schema refuses an entry with both or with neither of the two, and no two
+  entries of a rule have the same `url` and `part`. The rule adopts the named
+  part of the document: what binds is the document in the named `version` or,
+  for a document without versions, as it stood on the day in `accessed`. The
+  `statement` still says in one sentence what we do; `standards` says where to
+  look it up. The check of this repository holds that `accessed` is a day of
+  the calendar. It does not compare the day with today, so the same files give
+  the same result on every day.
 - `next`: optional announcement of a stricter step on a rule that binds
   already: a table with `from`, the version of the step, and at least one of
   `level` and `existing`, what is to hold from that version on. See
@@ -232,6 +251,34 @@ everywhere (the field is absent)   own and foreign together
 - What a repository produces (a library, a service, firmware, a document) is
   stated as text in `applies-when`.
 
+### Overriding a more general rule
+
+A general rule says how something is done; a special rule says how it is done
+in one place. A special rule names the general one in `overrides`. Where the
+special rule applies, it takes the place of every rule it names, and there the
+named rule does not hold. Everywhere else the named rule holds unchanged, and
+its file is not touched.
+
+Two rules that both hold, without one naming the other in `overrides`, are not
+in conflict by this field: where they ask for different things, the stricter
+one applies.
+
+The check of this repository holds, for each rule a rule names in `overrides`:
+
+- The named rule exists and is another rule. An `active` rule names no
+  `retired` one.
+- No rule overrides itself through others. A chain, where a special rule names
+  one that names a more general one, is allowed.
+- Both rules have the same `addressee`.
+- The rule is not wider than the one it names: its `languages` are among those
+  of the named rule, and each node of its `repositories` is a node of the named
+  rule or lies below one. An absent field means every language and everywhere,
+  as always.
+- The rule is narrower in at least one way: it has fewer `languages`, a lower
+  `repositories` node or an `applies-when`. A rule with the same reach as the
+  one it names takes its place everywhere; that is a retired rule with
+  `replaced-by`, not an override.
+
 ## Reading pages
 
 - A page source (`pages-src/<name>.md`) is one Markdown file, written by hand,
@@ -254,10 +301,14 @@ everywhere (the field is absent)   own and foreign together
   which is the `statement` of a rule or a principle, the `term` of a definition
   in bold with a colon followed by its `meaning`, or the `purpose` of a group;
   then every other field it sets, as a list in the order the fields sections of
-  this README name them, a value as code, a text as text and an identifier as
-  its short form; then its
-  `explanation`, `rationale` and `examples` under the headings `Explanation`,
-  `Rationale` and `Examples`, one level lower.
+  this README name them, a value as code, a text as text, an identifier as its
+  short form, and a standard as its title linked to its address, followed by
+  its part and its version or the day it was read. A rule that other rules,
+  not `retired`, name in `overrides` shows among its fields the line
+  `Overridden by` with those rules in the short form; it is derived, never
+  written in the file. Then come its `explanation`, `rationale` and
+  `examples` under the headings `Explanation`, `Rationale` and `Examples`, one
+  level lower.
 - The long form of a group, `<!-- item: G0002 -->`, sets the whole group in at
   that place: its heading and `purpose`, then every rule of its resolved set in
   full, each as the long form of that rule would set it, so a page can place a
@@ -271,6 +322,14 @@ everywhere (the field is absent)   own and foreign together
   fails the check. A group that includes a group puts the sections of their
   rules three levels below its own heading, so a group with included groups is
   set in close to the title of a page.
+- A page source may hold the line `<!-- standards -->` at its top level, in the
+  places where a long form may stand. The generator replaces it with the list
+  of every standard that an `active` or a `planned` rule names in `standards`,
+  sorted by title: each standard as its title linked to its address and, below
+  it, the rules that adopt it in the short form, each with its part and its
+  version or day. While no rule names a standard, the list is one sentence that
+  says so. The page `pages-src/standards.md` holds that line, and the start
+  page links it.
 - Every item has a page of its own, `pages/items/<identifier>.md`, written by
   the generator: a first line that names the file of the item, then the item
   with its identifier and name as the top-level heading. The page of a rule, a
@@ -413,7 +472,7 @@ For a rule:
 | `next` removed and `level` or `existing` rewritten to what it announced: the step is taken                   | `stricter`                                       |
 | `next` added, or changed to announce more or from an earlier version                                         | `announced`                                      |
 | `next` changed to announce less or from a later version, or removed without its step being taken             | `relaxed`                                        |
-| `statement`, `applies-when` or `except`                                                                      | the kind the title claims                        |
+| `statement`, `applies-when`, `except`, `overrides` or `standards`                                            | the kind the title claims                        |
 | `explanation`, `rationale`, `examples`, `name`, `enforced-by`, `principles`, `reason` or `replaced-by`       | `editorial`                                      |
 
 For a definition, a principle and a group, which bind nothing by themselves:
@@ -434,6 +493,10 @@ For a definition, a principle and a group, which bind nothing by themselves:
   than `status` that the table reads as `stricter` or `added` is `announced`. A
   rule with `status: retired` binds nobody, so a change of its fields other than
   `status` is `editorial`.
+- No program can tell whether a special rule asks for more or for less than the
+  general rule it overrides, so a change of `overrides` has the kind the title
+  claims. The same holds for `standards`, which says what binds as much as the
+  `statement` does.
 - `next` is removed without its step being taken when the same pull request
   does not rewrite `level` and `existing` to what `next` announced. When it
   does, the step is taken: the raise counts, and the item is `stricter`.
@@ -478,9 +541,10 @@ change:
   `relax` and `retire`, then `announce`, then any other type. A raised `level`
   under a title without `!` fails, and so does an added, relaxed or retired rule
   under `announce`.
-- A change of free text that carries meaning under an editorial title passes,
-  and the check names the item for the reviewer. A corrected typo in a statement
-  stays possible, and a hidden stricter step is seen.
+- A change of free text that carries meaning, or of `standards`, under an
+  editorial title passes, and the check names the item for the reviewer. A
+  corrected typo in a statement stays possible, and a hidden stricter step is
+  seen.
 
 ### One kind per pull request
 
@@ -500,6 +564,9 @@ show. Where only its free text that carries meaning changed, it counts with the
 kind the title claims. Where both changed, the kind with the
 larger version step counts, and the kind the fields show when the steps are
 equal. A rule has no version number of its own.
+
+The line `Overridden by` on the page of a rule is derived as well: from the
+`overrides` of the rules that name it, never written in its own file.
 
 ### Through a branch in front of `main`
 

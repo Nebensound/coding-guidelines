@@ -5,7 +5,8 @@ of a topic sets in the rules of that topic in the wording their files hold.
 
 ## Foundations
 
-Every topic's rules rest on these two pages.
+Every topic's rules rest on these pages.
 
 - [Principles](principles.md): what the rules are built on.
 - [Definitions](definitions.md): the terms the principles and the rules use.
+- [Adopted standards](standards.md): the external standards the rules adopt.

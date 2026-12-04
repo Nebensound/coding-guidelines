@@ -32,6 +32,14 @@ This applies to every change, whoever makes it.
   A rationale that only says "best practice" is not one.
 - Refer to an item in the short form described in
   [References](README.md#references).
+- When a rule says how something is done in one place, and a more general rule
+  says how it is done everywhere, let the special rule name the general one in
+  `overrides`, as described in
+  [Overriding a more general rule](README.md#overriding-a-more-general-rule).
+- Where an established standard says what a rule demands, adopt it in
+  `standards`, with its version or, for a document without versions, the day
+  it was read, as described in [Fields of a rule](README.md#fields-of-a-rule).
+  The `statement` still says in one sentence what we do.
 - Write the Markdown in the text of an item as Prettier writes it (`_emphasis_`,
   `-` before a list item): the format check reads that text only on the
   generated pages, where a finding names the page and not the item file.

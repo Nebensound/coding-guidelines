@@ -79,12 +79,16 @@ pub struct Rule {
     pub applies_when: Option<String>,
     /// The exception to it.
     pub except: Option<String>,
+    /// The more general rules it takes the place of where it applies.
+    pub overrides: Vec<Id>,
     /// What holds for what was there before it.
     pub existing: Existing,
     /// Who or what enforces it.
     pub enforced_by: Vec<String>,
     /// The principles it is built on.
     pub principles: Vec<Id>,
+    /// The external standards it adopts.
+    pub standards: Vec<Standard>,
     /// An announced stricter step.
     pub next: Option<Next>,
     /// How to read and apply the statement, as Markdown.
@@ -104,6 +108,29 @@ pub struct Next {
     pub level: Option<Level>,
     /// What holds for what exists from that version on.
     pub existing: Option<Existing>,
+}
+
+/// An external standard a rule adopts: a part of a document in one state.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Standard {
+    /// The name of the document.
+    pub title: String,
+    /// Its address.
+    pub url: String,
+    /// The part that is meant; `None` for the whole document.
+    pub part: Option<String>,
+    /// The state of the document that binds.
+    pub state: State,
+}
+
+/// The state of a document that a rule adopts.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum State {
+    /// The version or edition the document names.
+    Version(String),
+    /// The day the document, which has no versions, was read, as
+    /// `YYYY-MM-DD`.
+    Accessed(String),
 }
 
 /// Whether an item is in force.
@@ -226,14 +253,27 @@ struct RuleFile {
     repositories: Vec<String>,
     applies_when: Option<String>,
     except: Option<String>,
+    #[serde(default)]
+    overrides: Vec<String>,
     existing: Existing,
     enforced_by: Vec<String>,
     #[serde(default)]
     principles: Vec<String>,
+    #[serde(default)]
+    standards: Vec<StandardFile>,
     next: Option<Next>,
     explanation: Option<String>,
     rationale: String,
     examples: Option<String>,
+}
+
+#[derive(Deserialize)]
+struct StandardFile {
+    title: String,
+    url: String,
+    part: Option<String>,
+    version: Option<String>,
+    accessed: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -292,9 +332,15 @@ pub fn read(id: Id, path: &str, text: &str) -> Result<Item, String> {
                 repositories: file.repositories,
                 applies_when: file.applies_when,
                 except: file.except,
+                overrides: ids(&file.overrides, Kind::Rule, "overrides")?,
                 existing: file.existing,
                 enforced_by: file.enforced_by,
                 principles: ids(&file.principles, Kind::Principle, "principles")?,
+                standards: file
+                    .standards
+                    .into_iter()
+                    .map(standard)
+                    .collect::<Result<_, _>>()?,
                 next: file.next,
                 explanation: file.explanation,
                 rationale: file.rationale,
@@ -340,6 +386,29 @@ pub fn read(id: Id, path: &str, text: &str) -> Result<Item, String> {
         reason: common.reason,
         replaced_by,
         body,
+    })
+}
+
+/// An entry of `standards` as the model holds it: with exactly one of
+/// `version` and `accessed`.
+fn standard(file: StandardFile) -> Result<Standard, String> {
+    let state = match (file.version, file.accessed) {
+        (Some(version), None) => State::Version(version),
+        (None, Some(accessed)) => State::Accessed(accessed),
+        (version, _) => {
+            let which = if version.is_some() { "both" } else { "neither" };
+            return Err(format!(
+                "the entry of `standards` for {} holds {which} of `version` and `accessed`; \
+                 it holds `version` where the document has one and `accessed` where it has none",
+                file.url
+            ));
+        }
+    };
+    Ok(Standard {
+        title: file.title,
+        url: file.url,
+        part: file.part,
+        state,
     })
 }
 

@@ -10,6 +10,9 @@
 use pulldown_cmark::{BrokenLink, CowStr, Event, HeadingLevel, LinkType, Options, Parser, Tag};
 use std::ops::Range;
 
+/// The line that stands for the list of every adopted standard.
+pub const STANDARDS: &str = "<!-- standards -->";
+
 /// A reference link whose label is meant as an identifier.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Reference {
@@ -49,6 +52,9 @@ pub struct Scan {
     pub references: Vec<Reference>,
     /// Every long form, in order.
     pub long_forms: Vec<LongForm>,
+    /// Where the line `<!-- standards -->` stands at the top level, its line
+    /// break included, in order.
+    pub standards: Vec<Range<usize>>,
     /// Where a long form stands anywhere but on a line of its own at the top
     /// level: inside a paragraph, a list, a quote or another HTML block.
     pub misplaced_long_forms: Vec<usize>,
@@ -111,6 +117,9 @@ pub fn scan(text: &str) -> Scan {
                         if depth == 1 && comment_names_item(written) {
                             let label = exact_label(written);
                             scan.long_forms.push(LongForm { range, label });
+                        } else if depth == 1 && written.trim_end_matches(['\n', '\r']) == STANDARDS
+                        {
+                            scan.standards.push(range);
                         } else if names_item_anywhere(written) {
                             scan.misplaced_long_forms.push(range.start);
                         }
