@@ -1,5 +1,5 @@
-name: names-say-meaning
-statement: We give a thing a name that says what it means in the [problem domain][D0001].
+name: term-before-use
+statement: We add a new term of the [problem domain][D0001] to the glossary or the data model before we use it.
 level: required
 status: active
 addressee: change
@@ -7,16 +7,12 @@ existing: on-touch
 enforced-by:
   - review
 principles:
-  - P0014
+  - P0015
+  - P0004
 explanation: |
-  A name says what the thing is for the problem we solve, not how we store or
-  compute it.
+  A repository keeps its terms in one place: a glossary in its documentation, or
+  the data model itself. The entry comes in the same change as the first use at
+  the latest.
 rationale: |
-  A name like `data` makes every reader work out its meaning from the code
-  around it. Each reader does that work again, and some get it wrong.
-examples: |
-  Names that carry meaning, against names that do not:
-
-  - `overdue_invoices` instead of `data`.
-  - `unpaid_total` instead of `tmp2`.
-  - `send_reminder()` instead of `process()`.
+  A term that exists only in code is defined by whoever used it first. The next
+  person defines it again, and the two meanings drift apart.

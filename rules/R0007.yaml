@@ -1,5 +1,5 @@
-name: term-before-use
-statement: We add a new term of the [problem domain][D0001] to the glossary or the data model before we use it.
+name: one-name-per-term
+statement: We use exactly one name for each term of the [problem domain][D0001].
 level: required
 status: active
 addressee: change
@@ -7,12 +7,13 @@ existing: on-touch
 enforced-by:
   - review
 principles:
-  - P0015
+  - P0014
   - P0004
 explanation: |
-  A repository keeps its terms in one place: a glossary in its documentation, or
-  the data model itself. The entry comes in the same change as the first use at
-  the latest.
+  The name is the same in code, data, interfaces and documentation.
 rationale: |
-  A term that exists only in code is defined by whoever used it first. The next
-  person defines it again, and the two meanings drift apart.
+  A second name makes readers look for a difference that does not exist. A
+  search for one of the names finds only half of the places.
+examples: |
+  `customer` in the code and `client` in the API for the same thing break the
+  rule. We pick one of them, say `customer`, and use it everywhere.

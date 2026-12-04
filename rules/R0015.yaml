@@ -1,0 +1,19 @@
+name: unit-as-suffix
+statement: We write the unit in a name as a suffix, using the symbol of the unit.
+level: required
+status: active
+addressee: change
+existing: exempt
+enforced-by:
+  - review
+principles:
+  - P0014
+explanation: |
+  The unit comes last, in the letter case of the name, with the symbol the unit
+  usually has (`ms`, `kg`, `km`), so `TIMEOUT_MS` in an environment variable. A
+  unit without a symbol is written out, as in `size_bytes`.
+rationale: |
+  A unit in the middle of a name, or written in three ways, is overlooked or
+  misread. Where it always comes last, the reader finds it at a glance.
+examples: |
+  `timeout_ms` follows the rule. `ms_timeout` and `timeout_millis` break it.

@@ -1,5 +1,5 @@
-name: abbreviations
-statement: We use an abbreviation in a name only when it has one meaning and the repository's documentation explains it.
+name: names-say-meaning
+statement: We give a thing a name that says what it means in the [problem domain][D0001].
 level: required
 status: active
 addressee: change
@@ -9,14 +9,14 @@ enforced-by:
 principles:
   - P0014
 explanation: |
-  An abbreviation that everybody in the field reads the same way, and that the
-  documentation lists, is fine. One that only saves a few letters is not.
+  A name says what the thing is for the problem we solve, not how we store or
+  compute it.
 rationale: |
-  An abbreviation with two meanings, or one that nobody wrote down, makes the
-  reader guess. A wrong guess goes unnoticed until the code does the wrong
-  thing.
+  A name like `data` makes every reader work out its meaning from the code
+  around it. Each reader does that work again, and some get it wrong.
 examples: |
-  - `imap_host` follows the rule: IMAP has one meaning, and the documentation
-    lists it.
-  - `usr_mgr` breaks it: it saves a few letters and explains nothing.
-  - `no` breaks it: it reads as "number" or as "no".
+  Names that carry meaning, against names that do not:
+
+  - `overdue_invoices` instead of `data`.
+  - `unpaid_total` instead of `tmp2`.
+  - `send_reminder()` instead of `process()`.

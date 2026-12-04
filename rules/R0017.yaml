@@ -1,0 +1,23 @@
+name: environment-variable-names
+statement: We write the names of environment variables in uppercase letters, digits and underscores, and do not start them with a digit.
+level: required
+status: active
+addressee: change
+existing: exempt
+enforced-by:
+  - review
+principles:
+  - P0010
+  - P0014
+explanation: |
+  This is the form used almost everywhere for the variables of an application.
+  It is also the set of characters that POSIX gives for the names its own
+  utilities use. For further reading, see
+  [The Open Group Base Specifications Issue 8, IEEE Std 1003.1-2024, Base Definitions, section 8.1](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap08.html).
+rationale: |
+  A name with other characters cannot be set in every shell, and a name in
+  another case is a different variable. `DATABASE_URL` and `databaseUrl` can
+  both exist and hold different values.
+examples: |
+  - `DATABASE_URL` follows the rule.
+  - `databaseUrl` breaks it.

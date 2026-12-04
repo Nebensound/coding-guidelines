@@ -1,0 +1,22 @@
+name: route-names
+statement: We write the path segments of a route in lowercase kebab-case.
+level: required
+status: active
+addressee: change
+except: |
+  A route whose path a protocol or a standard that we implement sets.
+existing: exempt
+enforced-by:
+  - review
+principles:
+  - P0014
+  - P0004
+explanation: |
+  A path segment is lowercase words joined by hyphens. A path parameter keeps
+  the form of the language that reads it.
+rationale: |
+  A path is case-sensitive, so a second spelling is a second address. An
+  underscore disappears under the underline of a link.
+examples: |
+  - `/delivery-notes/{id}` follows the rule.
+  - `/deliveryNotes` and `/delivery_notes` break it.

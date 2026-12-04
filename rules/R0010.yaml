@@ -1,5 +1,5 @@
-name: unit-in-the-name
-statement: We put the unit into the name of a value where no type can carry it.
+name: one-language-per-name
+statement: We do not mix languages within a name.
 level: required
 status: active
 addressee: change
@@ -8,17 +8,11 @@ enforced-by:
   - review
 principles:
   - P0014
-  - P0006
 explanation: |
-  The type comes first ([P0006]): a value with a unit gets a type that carries
-  it, such as a duration type. The name carries the unit only where no type
-  can: in a database field, an API or JSON field, a configuration key or an
-  environment variable.
+  This applies to every name, including one that is not in English, such as a
+  label or the name of a document.
 rationale: |
-  A number without its unit is read in the wrong unit sooner or later. A timeout
-  of 30 means seconds to one reader and milliseconds to the next.
+  Only someone who speaks both languages can read a mixed name. A search in
+  either language misses it.
 examples: |
-  - `timeout: Duration` in code: the type carries the unit, so the name does
-    not.
-  - `timeout_ms` as a key in a configuration file.
-  - `weight_kg` as a database field.
+  `invoiceNummer` mixes English and German. We rename it to `invoiceNumber`.

@@ -62,8 +62,8 @@ next reader may not speak the second language at all.
 ## The language of user-facing text
 
 [User-facing text](items/D0011.md) is for the people who use the product, so its
-language follows them. We choose the language for them, write the choice down
-and keep the text where we can translate it.
+language follows them. We write down who they are and which languages we chose
+for them, and we keep the text where we can translate it.
 
 ### R0003 (language-of-the-users)
 
@@ -91,9 +91,9 @@ We can add a translation at any time.
 Text that its users do not understand easily is not usable, however correct
 the product is. Users who cannot read it easily make mistakes or give up.
 
-### R0004 (users-and-languages-stated)
+### R0004 (users-stated)
 
-We state in a product's documentation who its users are and which languages its [user-facing text](items/D0011.md) is written in.
+We state in a product's documentation who its users are.
 
 - `level`: `required`
 - `status`: `active`
@@ -106,16 +106,38 @@ We state in a product's documentation who its users are and which languages its 
 
 #### Explanation
 
-The documentation is the specification ([P0015 (documentation-is-the-specification)](items/P0015.md)). So we write the decision
-of [R0003 (language-of-the-users)](items/R0003.md) there, together with the users we made it for, before we write the
-first [user-facing text](items/D0011.md).
+The documentation is the specification ([P0015 (documentation-is-the-specification)](items/P0015.md)). So we write down there who
+the users are before we write the first [user-facing text](items/D0011.md), because
+the language follows from them ([R0003 (language-of-the-users)](items/R0003.md)).
+
+#### Rationale
+
+Without it, nobody can tell whether we chose the language for the right
+people. Review has nothing to check the choice against.
+
+### R0005 (languages-stated)
+
+We state in a product's documentation which languages its [user-facing text](items/D0011.md) is written in.
+
+- `level`: `required`
+- `status`: `active`
+- `addressee`: `repository`
+- `repositories`: `own`
+- `applies-when`: The repository's product shows [user-facing text](items/D0011.md).
+- `existing`: `on-touch`
+- `enforced-by`: `review`
+- `principles`: [P0015 (documentation-is-the-specification)](items/P0015.md), [P0008 (explicit-and-defaults)](items/P0008.md)
+
+#### Explanation
+
+This is the decision of [R0003 (language-of-the-users)](items/R0003.md), written down where [R0004 (users-stated)](items/R0004.md) names the users.
 
 #### Rationale
 
 Without it, every contributor guesses the language anew, and the product
 ends up in two. A reviewer has nothing to hold a new text against.
 
-### R0005 (localization-layer)
+### R0006 (localization-layer)
 
 We keep [user-facing text](items/D0011.md) in a localization layer, not in the code.
 
@@ -130,8 +152,8 @@ We keep [user-facing text](items/D0011.md) in a localization layer, not in the c
 #### Explanation
 
 Whether a product is "expected to get one" is what its documentation says
-about its users ([R0004 (users-and-languages-stated)](items/R0004.md)). A product that keeps one language for good needs
-no layer.
+about its users and languages ([R0004 (users-stated)](items/R0004.md), [R0005 (languages-stated)](items/R0005.md)). A product that keeps one
+language for good needs no layer.
 
 #### Rationale
 
@@ -139,12 +161,13 @@ Text scattered through the code cannot be translated, reviewed or kept
 consistent without touching the logic. Every new language then means a change
 to the program.
 
-## Names
+## What a name says
 
 A name tells the next reader what a thing means. We take it from the
-[problem domain](items/D0001.md), use it for one thing only and keep it easy to read.
+[problem domain](items/D0001.md), keep one name for one thing, and write it so that
+nobody has to guess.
 
-### R0009 (names-say-meaning)
+### R0011 (names-say-meaning)
 
 We give a thing a name that says what it means in the [problem domain](items/D0001.md).
 
@@ -173,7 +196,7 @@ Names that carry meaning, against names that do not:
 - `unpaid_total` instead of `tmp2`.
 - `send_reminder()` instead of `process()`.
 
-### R0006 (one-name-per-term)
+### R0007 (one-name-per-term)
 
 We use exactly one name for each term of the [problem domain](items/D0001.md).
 
@@ -186,20 +209,45 @@ We use exactly one name for each term of the [problem domain](items/D0001.md).
 
 #### Explanation
 
-The name is the same in code, data, interfaces and documentation. Two names
-for one thing break the rule, and so does one name for two things.
+The name is the same in code, data, interfaces and documentation.
 
 #### Rationale
 
-A second name makes readers look for a difference that does not exist. One
-name for two things hides a difference that does.
+A second name makes readers look for a difference that does not exist. A
+search for one of the names finds only half of the places.
 
 #### Examples
 
 `customer` in the code and `client` in the API for the same thing break the
 rule. We pick one of them, say `customer`, and use it everywhere.
 
-### R0007 (term-before-use)
+### R0008 (one-term-per-name)
+
+We use a name for only one term of the [problem domain](items/D0001.md).
+
+- `level`: `required`
+- `status`: `active`
+- `addressee`: `change`
+- `existing`: `on-touch`
+- `enforced-by`: `review`
+- `principles`: [P0014 (made-for-people)](items/P0014.md)
+
+#### Explanation
+
+This is the other direction of [R0007 (one-name-per-term)](items/R0007.md). When one name has come to stand for
+two things, one of them gets a name of its own.
+
+#### Rationale
+
+One name for two things hides a difference that does exist. A reader who
+knows one of the meanings reads the other one wrong.
+
+#### Examples
+
+`account` for both a login and a customer's balance breaks the rule. We call
+the login `login` and keep `account` for the balance.
+
+### R0009 (term-before-use)
 
 We add a new term of the [problem domain](items/D0001.md) to the glossary or the data model before we use it.
 
@@ -221,7 +269,7 @@ the latest.
 A term that exists only in code is defined by whoever used it first. The next
 person defines it again, and the two meanings drift apart.
 
-### R0008 (one-language-per-name)
+### R0010 (one-language-per-name)
 
 We do not mix languages within a name.
 
@@ -246,14 +294,62 @@ either language misses it.
 
 `invoiceNummer` mixes English and German. We rename it to `invoiceNumber`.
 
-### R0010 (unit-in-the-name)
+### R0012 (abbreviations-have-one-meaning)
+
+We use an abbreviation in a name only when it has one meaning.
+
+- `level`: `required`
+- `status`: `active`
+- `addressee`: `change`
+- `existing`: `on-touch`
+- `enforced-by`: `review`
+- `principles`: [P0014 (made-for-people)](items/P0014.md)
+
+#### Explanation
+
+An abbreviation that everybody in the field reads the same way is fine. One
+that reads two ways, or only saves a few letters, is not.
+
+#### Rationale
+
+An abbreviation with two meanings makes the reader guess. A wrong guess goes
+unnoticed until the code does the wrong thing.
+
+#### Examples
+
+- `imap_host` follows the rule: IMAP has one meaning.
+- `usr_mgr` breaks it: it saves a few letters and explains nothing.
+- `no` breaks it: it reads as "number" or as "no".
+
+### R0013 (abbreviations-explained)
+
+We explain every abbreviation that we use in a name in the repository's documentation.
+
+- `level`: `required`
+- `status`: `active`
+- `addressee`: `change`
+- `existing`: `on-touch`
+- `enforced-by`: `review`
+- `principles`: [P0014 (made-for-people)](items/P0014.md), [P0015 (documentation-is-the-specification)](items/P0015.md)
+
+#### Explanation
+
+The glossary of [R0009 (term-before-use)](items/R0009.md) is the place for it. An abbreviation that the
+language or the field defines, such as HTTP, IMAP or URL, needs no entry.
+
+#### Rationale
+
+An abbreviation that nobody wrote down has to be guessed by every new reader.
+Two readers may guess two different meanings.
+
+### R0014 (unit-in-the-name)
 
 We put the unit into the name of a value where no type can carry it.
 
 - `level`: `required`
 - `status`: `active`
 - `addressee`: `change`
-- `existing`: `on-touch`
+- `existing`: `exempt`
 - `enforced-by`: `review`
 - `principles`: [P0014 (made-for-people)](items/P0014.md), [P0006 (strict-and-early)](items/P0006.md)
 
@@ -276,31 +372,197 @@ of 30 means seconds to one reader and milliseconds to the next.
 - `timeout_ms` as a key in a configuration file.
 - `weight_kg` as a database field.
 
-### R0011 (abbreviations)
+### R0015 (unit-as-suffix)
 
-We use an abbreviation in a name only when it has one meaning and the repository's documentation explains it.
+We write the unit in a name as a suffix, using the symbol of the unit.
+
+- `level`: `required`
+- `status`: `active`
+- `addressee`: `change`
+- `existing`: `exempt`
+- `enforced-by`: `review`
+- `principles`: [P0014 (made-for-people)](items/P0014.md)
+
+#### Explanation
+
+The unit comes last, in the letter case of the name, with the symbol the unit
+usually has (`ms`, `kg`, `km`), so `TIMEOUT_MS` in an environment variable. A
+unit without a symbol is written out, as in `size_bytes`.
+
+#### Rationale
+
+A unit in the middle of a name, or written in three ways, is overlooked or
+misread. Where it always comes last, the reader finds it at a glance.
+
+#### Examples
+
+`timeout_ms` follows the rule. `ms_timeout` and `timeout_millis` break it.
+
+## The form of a name
+
+How we write a name follows the convention of its language where one exists.
+Where none does, our own rules set the form for each kind of name.
+
+### R0016 (convention-of-the-language)
+
+We follow the established naming convention of each language and format.
 
 - `level`: `required`
 - `status`: `active`
 - `addressee`: `change`
 - `existing`: `on-touch`
 - `enforced-by`: `review`
+- `principles`: [P0010 (adopt-before-inventing)](items/P0010.md)
+
+#### Explanation
+
+Letter case, separators and the form of file names inside a language follow
+what the maintainers of the language or the format publish. Each language
+page names that document and the linter that checks it. Where no established
+convention exists, the rules [R0017 (environment-variable-names)](items/R0017.md) to [R0021 (file-names)](items/R0021.md) set ours.
+
+#### Rationale
+
+A convention of our own, where the language already has one, makes our code
+look foreign to everybody who knows the language. Its tools expect the
+established form too.
+
+### R0017 (environment-variable-names)
+
+We write the names of environment variables in uppercase letters, digits and underscores, and do not start them with a digit.
+
+- `level`: `required`
+- `status`: `active`
+- `addressee`: `change`
+- `existing`: `exempt`
+- `enforced-by`: `review`
+- `principles`: [P0010 (adopt-before-inventing)](items/P0010.md), [P0014 (made-for-people)](items/P0014.md)
+
+#### Explanation
+
+This is the form used almost everywhere for the variables of an application.
+It is also the set of characters that POSIX gives for the names its own
+utilities use. For further reading, see
+[The Open Group Base Specifications Issue 8, IEEE Std 1003.1-2024, Base Definitions, section 8.1](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap08.html).
+
+#### Rationale
+
+A name with other characters cannot be set in every shell, and a name in
+another case is a different variable. `DATABASE_URL` and `databaseUrl` can
+both exist and hold different values.
+
+#### Examples
+
+- `DATABASE_URL` follows the rule.
+- `databaseUrl` breaks it.
+
+### R0018 (route-names)
+
+We write the path segments of a route in lowercase kebab-case.
+
+- `level`: `required`
+- `status`: `active`
+- `addressee`: `change`
+- `except`: A route whose path a protocol or a standard that we implement sets.
+- `existing`: `exempt`
+- `enforced-by`: `review`
+- `principles`: [P0014 (made-for-people)](items/P0014.md), [P0004 (once)](items/P0004.md)
+
+#### Explanation
+
+A path segment is lowercase words joined by hyphens. A path parameter keeps
+the form of the language that reads it.
+
+#### Rationale
+
+A path is case-sensitive, so a second spelling is a second address. An
+underscore disappears under the underline of a link.
+
+#### Examples
+
+- `/delivery-notes/{id}` follows the rule.
+- `/deliveryNotes` and `/delivery_notes` break it.
+
+### R0019 (field-names)
+
+We write query parameters and API fields in snake_case.
+
+- `level`: `required`
+- `status`: `active`
+- `addressee`: `change`
+- `except`: A name that a protocol, a format or a product that we connect to sets.
+- `existing`: `exempt`
+- `enforced-by`: `review`
+- `principles`: [P0014 (made-for-people)](items/P0014.md), [P0004 (once)](items/P0004.md)
+
+#### Explanation
+
+A name is lowercase words joined by underscores. That is the same form as in
+Rust and in the database ([R0020 (database-names)](items/R0020.md)), so one name stays the same through every
+layer ([R0007 (one-name-per-term)](items/R0007.md)).
+
+#### Rationale
+
+A second form at the interface makes every field a translation, and every
+translation is a place for a mistake.
+
+#### Examples
+
+- `delivery_date` follows the rule.
+- `deliveryDate` breaks it.
+
+### R0020 (database-names)
+
+We write the names of database tables and columns in lowercase with underscores.
+
+- `level`: `required`
+- `status`: `active`
+- `addressee`: `change`
+- `except`: A database whose schema another product sets.
+- `existing`: `exempt`
+- `enforced-by`: `review`
+- `principles`: [P0014 (made-for-people)](items/P0014.md), [P0004 (once)](items/P0004.md)
+
+#### Explanation
+
+A name is lowercase words joined by underscores, without quoting.
+
+#### Rationale
+
+Several databases fold unquoted names to one case. A name in mixed case then
+works only in quotes, and it breaks wherever someone forgets them.
+
+#### Examples
+
+- `delivery_note.created_at` follows the rule.
+- `"DeliveryNote"."createdAt"` breaks it.
+
+### R0021 (file-names)
+
+We write the names of files and folders in lowercase with hyphens.
+
+- `level`: `required`
+- `status`: `active`
+- `addressee`: `change`
+- `except`: A file or a folder whose name a language, a tool or a platform sets, such as
+  `README.md`, `Cargo.toml` or a Rust module.
+- `existing`: `on-touch`
+- `enforced-by`: `review`
 - `principles`: [P0014 (made-for-people)](items/P0014.md)
 
 #### Explanation
 
-An abbreviation that everybody in the field reads the same way, and that the
-documentation lists, is fine. One that only saves a few letters is not.
+This applies to the files and folders whose names we are free to choose, such
+as documents, scripts, images and configuration of our own. A source file
+follows its language ([R0016 (convention-of-the-language)](items/R0016.md)).
 
 #### Rationale
 
-An abbreviation with two meanings, or one that nobody wrote down, makes the
-reader guess. A wrong guess goes unnoticed until the code does the wrong
-thing.
+Some file systems tell upper and lower case apart and some do not, so two
+names that differ only in case break on one of them. A space has to be quoted
+in every command.
 
 #### Examples
 
-- `imap_host` follows the rule: IMAP has one meaning, and the documentation
-  lists it.
-- `usr_mgr` breaks it: it saves a few letters and explains nothing.
-- `no` breaks it: it reads as "number" or as "no".
+- `release-notes.md` follows the rule.
+- `Release Notes.md` breaks it.

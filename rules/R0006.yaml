@@ -1,20 +1,21 @@
-name: one-name-per-term
-statement: We use exactly one name for each term of the [problem domain][D0001].
+name: localization-layer
+statement: We keep [user-facing text][D0011] in a localization layer, not in the code.
 level: required
 status: active
 addressee: change
+applies-when: |
+  The product has more than one language or is expected to get one.
 existing: on-touch
 enforced-by:
   - review
 principles:
   - P0014
-  - P0004
+  - P0002
 explanation: |
-  The name is the same in code, data, interfaces and documentation. Two names
-  for one thing break the rule, and so does one name for two things.
+  Whether a product is "expected to get one" is what its documentation says
+  about its users and languages ([R0004], [R0005]). A product that keeps one
+  language for good needs no layer.
 rationale: |
-  A second name makes readers look for a difference that does not exist. One
-  name for two things hides a difference that does.
-examples: |
-  `customer` in the code and `client` in the API for the same thing break the
-  rule. We pick one of them, say `customer`, and use it everywhere.
+  Text scattered through the code cannot be translated, reviewed or kept
+  consistent without touching the logic. Every new language then means a change
+  to the program.

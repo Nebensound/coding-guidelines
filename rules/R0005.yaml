@@ -1,21 +1,20 @@
-name: localization-layer
-statement: We keep [user-facing text][D0011] in a localization layer, not in the code.
+name: languages-stated
+statement: We state in a product's documentation which languages its [user-facing text][D0011] is written in.
 level: required
 status: active
-addressee: change
+addressee: repository
+repositories:
+  - own
 applies-when: |
-  The product has more than one language or is expected to get one.
+  The repository's product shows [user-facing text][D0011].
 existing: on-touch
 enforced-by:
   - review
 principles:
-  - P0014
-  - P0002
+  - P0015
+  - P0008
 explanation: |
-  Whether a product is "expected to get one" is what its documentation says
-  about its users ([R0004]). A product that keeps one language for good needs
-  no layer.
+  This is the decision of [R0003], written down where [R0004] names the users.
 rationale: |
-  Text scattered through the code cannot be translated, reviewed or kept
-  consistent without touching the logic. Every new language then means a change
-  to the program.
+  Without it, every contributor guesses the language anew, and the product
+  ends up in two. A reviewer has nothing to hold a new text against.

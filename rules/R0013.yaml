@@ -1,0 +1,17 @@
+name: abbreviations-explained
+statement: We explain every abbreviation that we use in a name in the repository's documentation.
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0014
+  - P0015
+explanation: |
+  The glossary of [R0009] is the place for it. An abbreviation that the
+  language or the field defines, such as HTTP, IMAP or URL, needs no entry.
+rationale: |
+  An abbreviation that nobody wrote down has to be guessed by every new reader.
+  Two readers may guess two different meanings.

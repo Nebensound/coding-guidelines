@@ -1,5 +1,5 @@
-name: one-language-per-name
-statement: We do not mix languages within a name.
+name: one-term-per-name
+statement: We use a name for only one term of the [problem domain][D0001].
 level: required
 status: active
 addressee: change
@@ -9,10 +9,11 @@ enforced-by:
 principles:
   - P0014
 explanation: |
-  This applies to every name, including one that is not in English, such as a
-  label or the name of a document.
+  This is the other direction of [R0007]. When one name has come to stand for
+  two things, one of them gets a name of its own.
 rationale: |
-  Only someone who speaks both languages can read a mixed name. A search in
-  either language misses it.
+  One name for two things hides a difference that does exist. A reader who
+  knows one of the meanings reads the other one wrong.
 examples: |
-  `invoiceNummer` mixes English and German. We rename it to `invoiceNumber`.
+  `account` for both a login and a customer's balance breaks the rule. We call
+  the login `login` and keep `account` for the balance.

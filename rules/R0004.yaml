@@ -1,5 +1,5 @@
-name: users-and-languages-stated
-statement: We state in a product's documentation who its users are and which languages its [user-facing text][D0011] is written in.
+name: users-stated
+statement: We state in a product's documentation who its users are.
 level: required
 status: active
 addressee: repository
@@ -14,9 +14,9 @@ principles:
   - P0015
   - P0008
 explanation: |
-  The documentation is the specification ([P0015]). So we write the decision
-  of [R0003] there, together with the users we made it for, before we write the
-  first [user-facing text][D0011].
+  The documentation is the specification ([P0015]). So we write down there who
+  the users are before we write the first [user-facing text][D0011], because
+  the language follows from them ([R0003]).
 rationale: |
-  Without it, every contributor guesses the language anew, and the product
-  ends up in two. A reviewer has nothing to hold a new text against.
+  Without it, nobody can tell whether we chose the language for the right
+  people. Review has nothing to check the choice against.

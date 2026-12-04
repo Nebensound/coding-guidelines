@@ -1,0 +1,23 @@
+name: field-names
+statement: We write query parameters and API fields in snake_case.
+level: required
+status: active
+addressee: change
+except: |
+  A name that a protocol, a format or a product that we connect to sets.
+existing: exempt
+enforced-by:
+  - review
+principles:
+  - P0014
+  - P0004
+explanation: |
+  A name is lowercase words joined by underscores. That is the same form as in
+  Rust and in the database ([R0020]), so one name stays the same through every
+  layer ([R0007]).
+rationale: |
+  A second form at the interface makes every field a translation, and every
+  translation is a place for a mistake.
+examples: |
+  - `delivery_date` follows the rule.
+  - `deliveryDate` breaks it.
