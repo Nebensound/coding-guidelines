@@ -15,9 +15,10 @@ explanation: |
   Technical text is text we write for the people who build or operate the
   product. [User-facing text][D0011] is not technical text; [R0003] covers it.
 
-  The exception keeps a repository in one language instead of mixing two. A
+  The exception keeps a repository in one [natural language][D0012] instead of
+  mixing two. A
   repository whose documentation is in German stays in German until we
   translate it as a whole. From then on, the rule applies to it in full.
 rationale: |
-  Technical text in two languages cannot be searched or read in one pass. The
-  next reader may not speak the second language at all.
+  Technical text in two [natural languages][D0012] cannot be searched or read in
+  one pass. The next reader may not speak the second one at all.

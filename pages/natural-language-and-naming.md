@@ -1,11 +1,11 @@
-<!-- Generated from pages-src/language-and-naming.md. Do not edit. -->
+<!-- Generated from pages-src/natural-language-and-naming.md. Do not edit. -->
 
-# Language and naming
+# Natural language and naming
 
-Which language we write code, technical text and [user-facing text](items/D0011.md)
-in, and how we name things.
+Which [natural language](items/D0012.md) we write code, technical text and
+[user-facing text](items/D0011.md) in, and how we name things.
 
-## The language of code and technical text
+## The natural language of code and technical text
 
 Code and the text around it are for the people who build and operate a
 product. We write both in English, so that all of them can read it.
@@ -23,9 +23,10 @@ We write identifiers in code and the names of source files, API fields, database
 
 #### Rationale
 
-Code is read by people and tools that do not share a second language, so a
-name in another language is lost on some of its readers. Names in one
-language can be searched, compared and shared across repositories.
+Code is read by people and tools that do not share a second
+[natural language](items/D0012.md), so a name that is not in English is lost on some of
+its readers. Names in one [natural language](items/D0012.md) can be searched, compared
+and shared across repositories.
 
 #### Examples
 
@@ -48,26 +49,27 @@ We write comments, documentation, logs, technical error messages, commit message
 #### Explanation
 
 Technical text is text we write for the people who build or operate the
-product. [User-facing text](items/D0011.md) is not technical text; [R0003 (language-of-the-users)](items/R0003.md) covers it.
+product. [User-facing text](items/D0011.md) is not technical text; [R0003 (natural-language-of-the-users)](items/R0003.md) covers it.
 
-The exception keeps a repository in one language instead of mixing two. A
+The exception keeps a repository in one [natural language](items/D0012.md) instead of
+mixing two. A
 repository whose documentation is in German stays in German until we
 translate it as a whole. From then on, the rule applies to it in full.
 
 #### Rationale
 
-Technical text in two languages cannot be searched or read in one pass. The
-next reader may not speak the second language at all.
+Technical text in two [natural languages](items/D0012.md) cannot be searched or read in
+one pass. The next reader may not speak the second one at all.
 
-## The language of user-facing text
+## The natural language of user-facing text
 
-[User-facing text](items/D0011.md) is for the people who use the product, so its
-language follows them. We write down who they are and which languages we chose
-for them, and we keep the text where we can translate it.
+[User-facing text](items/D0011.md) is for the people who use the product, so we choose
+its [natural language](items/D0012.md) for them. We write down who they are and what we
+chose, and we keep the text where we can translate it.
 
-### R0003 (language-of-the-users)
+### R0003 (natural-language-of-the-users)
 
-We write [user-facing text](items/D0011.md) in the language or languages that make it easy to understand for as many of its users as possible.
+We write [user-facing text](items/D0011.md) in whichever [natural languages](items/D0012.md) make it easy to understand for as many of its users as possible.
 
 - `level`: `required`
 - `status`: `active`
@@ -78,11 +80,12 @@ We write [user-facing text](items/D0011.md) in the language or languages that ma
 
 #### Explanation
 
-The language follows the people who use the product, not whether the
-repository is public or internal. There are two usual cases. A product used
-inside our company is written in German, the one language everybody there
-shares. A product used anywhere in the world is normally written in English,
-or in several languages.
+The [natural language](items/D0012.md) follows the people who use the product, not
+whether the repository is public or internal. Usually that is one, sometimes
+several. Two cases are common. A product used inside our company is written
+in German, the one [natural language](items/D0012.md) everybody there shares. A product
+used anywhere in the world is normally written in English, or in several
+[natural languages](items/D0012.md).
 
 We can add a translation at any time.
 
@@ -108,16 +111,16 @@ We state in a product's documentation who its users are.
 
 The documentation is the specification ([P0015 (documentation-is-the-specification)](items/P0015.md)). So we write down there who
 the users are before we write the first [user-facing text](items/D0011.md), because
-the language follows from them ([R0003 (language-of-the-users)](items/R0003.md)).
+the [natural language](items/D0012.md) follows from them ([R0003 (natural-language-of-the-users)](items/R0003.md)).
 
 #### Rationale
 
-Without it, nobody can tell whether we chose the language for the right
-people. Review has nothing to check the choice against.
+Without it, nobody can tell whether we chose the [natural language](items/D0012.md) for
+the right people. Review has nothing to check the choice against.
 
-### R0005 (languages-stated)
+### R0005 (natural-languages-stated)
 
-We state in a product's documentation which languages its [user-facing text](items/D0011.md) is written in.
+We state in a product's documentation which [natural languages](items/D0012.md) its [user-facing text](items/D0011.md) is written in.
 
 - `level`: `required`
 - `status`: `active`
@@ -130,12 +133,12 @@ We state in a product's documentation which languages its [user-facing text](ite
 
 #### Explanation
 
-This is the decision of [R0003 (language-of-the-users)](items/R0003.md), written down where [R0004 (users-stated)](items/R0004.md) names the users.
+This is the decision of [R0003 (natural-language-of-the-users)](items/R0003.md), written down where [R0004 (users-stated)](items/R0004.md) names the users.
 
 #### Rationale
 
-Without it, every contributor guesses the language anew, and the product
-ends up in two. A reviewer has nothing to hold a new text against.
+Without it, every contributor guesses the [natural language](items/D0012.md) anew, and
+the product ends up in two. A reviewer has nothing to hold a new text against.
 
 ### R0006 (localization-layer)
 
@@ -144,21 +147,23 @@ We keep [user-facing text](items/D0011.md) in a localization layer, not in the c
 - `level`: `required`
 - `status`: `active`
 - `addressee`: `change`
-- `applies-when`: The product has more than one language or is expected to get one.
+- `applies-when`: The product's [user-facing text](items/D0011.md) is in more than one
+  [natural language](items/D0012.md), or is expected to be.
 - `existing`: `on-touch`
 - `enforced-by`: `review`
 - `principles`: [P0014 (made-for-people)](items/P0014.md), [P0002 (think-far-build-little)](items/P0002.md)
 
 #### Explanation
 
-Whether a product is "expected to get one" is what its documentation says
-about its users and languages ([R0004 (users-stated)](items/R0004.md), [R0005 (languages-stated)](items/R0005.md)). A product that keeps one
-language for good needs no layer.
+Whether a second [natural language](items/D0012.md) is expected is what the
+documentation says about the product's users and [natural languages](items/D0012.md)
+([R0004 (users-stated)](items/R0004.md), [R0005 (natural-languages-stated)](items/R0005.md)). A product that keeps a single [natural language](items/D0012.md)
+for good needs no layer.
 
 #### Rationale
 
 Text scattered through the code cannot be translated, reviewed or kept
-consistent without touching the logic. Every new language then means a change
+consistent without touching the logic. Every translation then means a change
 to the program.
 
 ## What a name says
@@ -269,9 +274,9 @@ the latest.
 A term that exists only in code is defined by whoever used it first. The next
 person defines it again, and the two meanings drift apart.
 
-### R0010 (one-language-per-name)
+### R0010 (one-natural-language-per-name)
 
-We do not mix languages within a name.
+We do not mix [natural languages](items/D0012.md) within a name.
 
 - `level`: `required`
 - `status`: `active`
@@ -287,8 +292,8 @@ label or the name of a document.
 
 #### Rationale
 
-Only someone who speaks both languages can read a mixed name. A search in
-either language misses it.
+Only someone who speaks both [natural languages](items/D0012.md) can read a mixed name.
+A search in English or in German alone misses it.
 
 #### Examples
 
@@ -329,8 +334,8 @@ We explain every abbreviation that we use in a name in the repository's document
 - `level`: `required`
 - `status`: `active`
 - `addressee`: `change`
-- `except`: An abbreviation that the language or the technical field defines, such as
-  HTTP, IMAP or URL.
+- `except`: An abbreviation that the [programming language](items/D0013.md) or the technical field
+  defines, such as HTTP, IMAP or URL.
 - `existing`: `on-touch`
 - `enforced-by`: `review`
 - `principles`: [P0014 (made-for-people)](items/P0014.md), [P0015 (documentation-is-the-specification)](items/P0015.md)
@@ -338,7 +343,7 @@ We explain every abbreviation that we use in a name in the repository's document
 #### Explanation
 
 The glossary of [R0009 (term-before-use)](items/R0009.md) is the place for it. The exception covers what every
-reader in the field knows already.
+reader of the [programming language](items/D0013.md) or the field knows already.
 
 #### Rationale
 
@@ -403,12 +408,13 @@ misread. Where it always comes last, the reader finds it at a glance.
 
 ## The form of a name
 
-How we write a name follows the convention of its language where one exists.
-Where none does, our own rules set the form for each kind of name.
+How we write a name follows the convention of its
+[programming language](items/D0013.md) or format where one exists. Where none does, our
+own rules set the form for each kind of name.
 
-### R0016 (convention-of-the-language)
+### R0016 (convention-of-the-programming-language)
 
-We follow the established naming convention of each language and format.
+We follow the established naming convention of each [programming language](items/D0013.md) and format.
 
 - `level`: `required`
 - `status`: `active`
@@ -419,16 +425,17 @@ We follow the established naming convention of each language and format.
 
 #### Explanation
 
-Letter case, separators and the form of file names inside a language follow
-what the maintainers of the language or the format publish. Each language
-page names that document and the linter that checks it. Where no established
-convention exists, the rules [R0017 (environment-variable-names)](items/R0017.md) to [R0021 (file-names)](items/R0021.md) set ours.
+Letter case, separators and the form of file names inside a
+[programming language](items/D0013.md) or a format follow what its maintainers publish.
+The page of each [programming language](items/D0013.md) and format names that document
+and the linter that checks it. Where no established convention exists, the
+rules [R0017 (environment-variable-names)](items/R0017.md) to [R0021 (file-names)](items/R0021.md) set ours.
 
 #### Rationale
 
-A convention of our own, where the language already has one, makes our code
-look foreign to everybody who knows the language. Its tools expect the
-established form too.
+A convention of our own, where one already exists, makes our code look foreign
+to everybody who knows the [programming language](items/D0013.md). Its tools expect
+the established form too.
 
 ### R0017 (environment-variable-names)
 
@@ -474,7 +481,7 @@ We write the path segments of a route in lowercase kebab-case.
 #### Explanation
 
 A path segment is lowercase words joined by hyphens. A path parameter keeps
-the form of the language that reads it.
+the form of the [programming language](items/D0013.md) that reads it.
 
 #### Rationale
 
@@ -547,8 +554,8 @@ We write the names of files and folders in lowercase with hyphens.
 - `level`: `required`
 - `status`: `active`
 - `addressee`: `change`
-- `except`: A file or a folder whose name a language, a tool or a platform sets, such as
-  `README.md`, `Cargo.toml` or a Rust module.
+- `except`: A file or a folder whose name a [programming language](items/D0013.md), a format, a
+  tool or a platform sets, such as `README.md`, `Cargo.toml` or a Rust module.
 - `existing`: `on-touch`
 - `enforced-by`: `review`
 - `principles`: [P0014 (made-for-people)](items/P0014.md)
@@ -557,7 +564,7 @@ We write the names of files and folders in lowercase with hyphens.
 
 This applies to the files and folders whose names we are free to choose, such
 as documents, scripts, images and configuration of our own. A source file
-follows its language ([R0016 (convention-of-the-language)](items/R0016.md)).
+follows its [programming language](items/D0013.md) ([R0016 (convention-of-the-programming-language)](items/R0016.md)).
 
 #### Rationale
 

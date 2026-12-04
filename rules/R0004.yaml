@@ -16,7 +16,7 @@ principles:
 explanation: |
   The documentation is the specification ([P0015]). So we write down there who
   the users are before we write the first [user-facing text][D0011], because
-  the language follows from them ([R0003]).
+  the [natural language][D0012] follows from them ([R0003]).
 rationale: |
-  Without it, nobody can tell whether we chose the language for the right
-  people. Review has nothing to check the choice against.
+  Without it, nobody can tell whether we chose the [natural language][D0012] for
+  the right people. Review has nothing to check the choice against.

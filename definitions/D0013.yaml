@@ -1,0 +1,7 @@
+name: programming-language
+term: programming language
+status: active
+meaning: |
+  A language in which we write code that a machine builds or runs, such as Rust,
+  Python, SQL or a shell language. Notations for markup, style and data, such as
+  HTML, CSS, YAML, JSON and Markdown, are formats, not programming languages.

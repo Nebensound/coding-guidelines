@@ -13,7 +13,7 @@ principles:
   - P0004
 explanation: |
   A path segment is lowercase words joined by hyphens. A path parameter keeps
-  the form of the language that reads it.
+  the form of the [programming language][D0013] that reads it.
 rationale: |
   A path is case-sensitive, so a second spelling is a second address. An
   underscore disappears under the underline of a link.

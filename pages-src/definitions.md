@@ -43,6 +43,15 @@ Data that needs special care.
 
 <!-- item: D0010 -->
 
+## Natural and programming languages
+
+What people speak and write, and what we write code in. We always say which of
+the two we mean.
+
+<!-- item: D0012 -->
+
+<!-- item: D0013 -->
+
 ## Text for people
 
 What a product shows or sends to the people who use it.

@@ -15,7 +15,7 @@ Every topic's rules rest on these pages.
 
 ## General rules
 
-These rules apply whatever the programming language.
+These rules apply whatever the [programming language](items/D0013.md).
 
-- [Language and naming](language-and-naming.md): which language we write in,
-  and how we name things.
+- [Natural language and naming](natural-language-and-naming.md): which
+  [natural language](items/D0012.md) we write in, and how we name things.

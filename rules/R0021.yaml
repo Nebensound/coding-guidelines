@@ -4,8 +4,8 @@ level: required
 status: active
 addressee: change
 except: |
-  A file or a folder whose name a language, a tool or a platform sets, such as
-  `README.md`, `Cargo.toml` or a Rust module.
+  A file or a folder whose name a [programming language][D0013], a format, a
+  tool or a platform sets, such as `README.md`, `Cargo.toml` or a Rust module.
 existing: on-touch
 enforced-by:
   - review
@@ -14,7 +14,7 @@ principles:
 explanation: |
   This applies to the files and folders whose names we are free to choose, such
   as documents, scripts, images and configuration of our own. A source file
-  follows its language ([R0016]).
+  follows its [programming language][D0013] ([R0016]).
 rationale: |
   Some file systems tell upper and lower case apart and some do not, so two
   names that differ only in case break on one of them. A space has to be quoted

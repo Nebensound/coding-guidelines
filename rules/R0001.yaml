@@ -9,9 +9,10 @@ enforced-by:
 principles:
   - P0014
 rationale: |
-  Code is read by people and tools that do not share a second language, so a
-  name in another language is lost on some of its readers. Names in one
-  language can be searched, compared and shared across repositories.
+  Code is read by people and tools that do not share a second
+  [natural language][D0012], so a name that is not in English is lost on some of
+  its readers. Names in one [natural language][D0012] can be searched, compared
+  and shared across repositories.
 examples: |
   - `delivery_date` follows the rule.
   - `liefertermin`, the German name for the same field, breaks it.

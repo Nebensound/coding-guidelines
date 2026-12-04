@@ -1,5 +1,5 @@
-name: language-of-the-users
-statement: We write [user-facing text][D0011] in the language or languages that make it easy to understand for as many of its users as possible.
+name: natural-language-of-the-users
+statement: We write [user-facing text][D0011] in whichever [natural languages][D0012] make it easy to understand for as many of its users as possible.
 level: required
 status: active
 addressee: change
@@ -9,11 +9,12 @@ enforced-by:
 principles:
   - P0014
 explanation: |
-  The language follows the people who use the product, not whether the
-  repository is public or internal. There are two usual cases. A product used
-  inside our company is written in German, the one language everybody there
-  shares. A product used anywhere in the world is normally written in English,
-  or in several languages.
+  The [natural language][D0012] follows the people who use the product, not
+  whether the repository is public or internal. Usually that is one, sometimes
+  several. Two cases are common. A product used inside our company is written
+  in German, the one [natural language][D0012] everybody there shares. A product
+  used anywhere in the world is normally written in English, or in several
+  [natural languages][D0012].
 
   We can add a translation at any time.
 rationale: |

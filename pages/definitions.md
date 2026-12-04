@@ -105,6 +105,25 @@ them only in combination with other data, such as the address of a device.
 
 - `status`: `active`
 
+## Natural and programming languages
+
+What people speak and write, and what we write code in. We always say which of
+the two we mean.
+
+### D0012 (natural-language)
+
+**natural language**: A language that people speak and write, such as German or English.
+
+- `status`: `active`
+
+### D0013 (programming-language)
+
+**programming language**: A language in which we write code that a machine builds or runs, such as Rust,
+Python, SQL or a shell language. Notations for markup, style and data, such as
+HTML, CSS, YAML, JSON and Markdown, are formats, not programming languages.
+
+- `status`: `active`
+
 ## Text for people
 
 What a product shows or sends to the people who use it.

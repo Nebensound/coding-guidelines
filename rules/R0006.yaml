@@ -4,7 +4,8 @@ level: required
 status: active
 addressee: change
 applies-when: |
-  The product has more than one language or is expected to get one.
+  The product's [user-facing text][D0011] is in more than one
+  [natural language][D0012], or is expected to be.
 existing: on-touch
 enforced-by:
   - review
@@ -12,10 +13,11 @@ principles:
   - P0014
   - P0002
 explanation: |
-  Whether a product is "expected to get one" is what its documentation says
-  about its users and languages ([R0004], [R0005]). A product that keeps one
-  language for good needs no layer.
+  Whether a second [natural language][D0012] is expected is what the
+  documentation says about the product's users and [natural languages][D0012]
+  ([R0004], [R0005]). A product that keeps a single [natural language][D0012]
+  for good needs no layer.
 rationale: |
   Text scattered through the code cannot be translated, reviewed or kept
-  consistent without touching the logic. Every new language then means a change
+  consistent without touching the logic. Every translation then means a change
   to the program.

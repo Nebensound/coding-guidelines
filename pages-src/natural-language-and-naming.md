@@ -1,9 +1,9 @@
-# Language and naming
+# Natural language and naming
 
-Which language we write code, technical text and [user-facing text][D0011]
-in, and how we name things.
+Which [natural language][D0012] we write code, technical text and
+[user-facing text][D0011] in, and how we name things.
 
-## The language of code and technical text
+## The natural language of code and technical text
 
 Code and the text around it are for the people who build and operate a
 product. We write both in English, so that all of them can read it.
@@ -12,11 +12,11 @@ product. We write both in English, so that all of them can read it.
 
 <!-- item: R0002 -->
 
-## The language of user-facing text
+## The natural language of user-facing text
 
-[User-facing text][D0011] is for the people who use the product, so its
-language follows them. We write down who they are and which languages we chose
-for them, and we keep the text where we can translate it.
+[User-facing text][D0011] is for the people who use the product, so we choose
+its [natural language][D0012] for them. We write down who they are and what we
+chose, and we keep the text where we can translate it.
 
 <!-- item: R0003 -->
 
@@ -52,8 +52,9 @@ nobody has to guess.
 
 ## The form of a name
 
-How we write a name follows the convention of its language where one exists.
-Where none does, our own rules set the form for each kind of name.
+How we write a name follows the convention of its
+[programming language][D0013] or format where one exists. Where none does, our
+own rules set the form for each kind of name.
 
 <!-- item: R0016 -->
 
