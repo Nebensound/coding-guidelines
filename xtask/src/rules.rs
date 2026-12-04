@@ -95,24 +95,43 @@ fn relation(special: &Item, rule: &Rule, general: &Item, general_rule: &Rule) ->
             rule.addressee.word()
         ));
     }
-    let languages = within(&rule.languages, &general_rule.languages, same);
+    let languages = within(&rule.languages, &general_rule.languages);
     if !languages {
         messages.push(format!(
             "`overrides` names {id}, but its `languages` are not among those of {id}; a rule \
              that overrides another is not wider than it"
         ));
     }
-    let repositories = within(&rule.repositories, &general_rule.repositories, at_or_below);
+    let (places, general_places) = (
+        places(&rule.repositories),
+        places(&general_rule.repositories),
+    );
+    let repositories = places.is_subset(&general_places);
     if !repositories {
         messages.push(format!(
-            "`overrides` names {id}, but a node of its `repositories` is neither a node of {id} \
-             nor below one; a rule that overrides another is not wider than it"
+            "`overrides` names {id}, but its `repositories` reach places those of {id} do not; \
+             a rule that overrides another is not wider than it"
         ));
     }
-    let same_reach = within(&general_rule.languages, &rule.languages, same)
-        && within(&general_rule.repositories, &rule.repositories, at_or_below)
-        && rule.applies_when.is_none();
-    if languages && repositories && same_reach {
+    let condition = rule.applies_when.as_deref().map(str::trim);
+    let general_condition = general_rule.applies_when.as_deref().map(str::trim);
+    let conditions = match (condition, general_condition) {
+        (None, Some(_)) => Some(format!(
+            "`overrides` names {id}, which has an `applies-when`, but carries none; a rule \
+             without a condition is wider than one with a condition"
+        )),
+        (Some(own), Some(other)) if own == other => Some(format!(
+            "`overrides` names {id}, whose `applies-when` is the same as its own; a rule that \
+             overrides another sets a condition of its own"
+        )),
+        _ => None,
+    };
+    let narrower = !within(&general_rule.languages, &rule.languages)
+        || !general_places.is_subset(&places)
+        || condition.is_some() && condition != general_condition;
+    let fits = languages && repositories && conditions.is_none();
+    messages.extend(conditions);
+    if fits && !narrower {
         messages.push(format!(
             "`overrides` names {id} but is narrower by neither `languages`, `repositories` nor \
              `applies-when`; a rule that takes the place of another everywhere retires it with \
@@ -122,42 +141,29 @@ fn relation(special: &Item, rule: &Rule, general: &Item, general_rule: &Rule) ->
     messages
 }
 
-/// Whether the values `inner` hold nowhere `outer` does not: each lies at or
-/// below one of `outer` by `fits`. An empty list holds everywhere.
-fn within(inner: &[String], outer: &[String], fits: fn(&str, &str) -> bool) -> bool {
-    outer.is_empty()
-        || !inner.is_empty()
-            && inner
-                .iter()
-                .all(|value| outer.iter().any(|bound| fits(value, bound)))
+/// Whether the languages `inner` are among `outer`. An empty list means every
+/// language.
+fn within(inner: &[String], outer: &[String]) -> bool {
+    outer.is_empty() || !inner.is_empty() && inner.iter().all(|value| outer.contains(value))
 }
 
-/// Whether two languages are the same.
-fn same(language: &str, bound: &str) -> bool {
-    language == bound
-}
-
-/// Whether the node `node` of the tree of repositories is `bound` or lies
-/// below it.
-fn at_or_below(node: &str, bound: &str) -> bool {
-    let mut at = Some(node);
-    while let Some(current) = at {
-        if current == bound {
-            return true;
-        }
-        at = above(current);
+/// The places a rule holds in by its `repositories`, out of `foreign`,
+/// `public`, `internal` and `customer`, as the README's "Where a rule holds"
+/// draws the tree: a node stands for itself and everything below it, and an
+/// empty list for all four. A value the tree does not hold stands for itself.
+fn places(nodes: &[String]) -> BTreeSet<&str> {
+    if nodes.is_empty() {
+        return ["foreign", "public", "internal", "customer"].into();
     }
-    false
+    nodes.iter().flat_map(|node| below(node)).collect()
 }
 
-/// The node right above `node` in the tree of repositories, as the README's
-/// "Where a rule holds" draws it; `None` below everywhere, which no value
-/// names, and for a value the tree does not hold.
-fn above(node: &str) -> Option<&'static str> {
+/// The places the node `node` stands for.
+fn below(node: &str) -> Vec<&str> {
     match node {
-        "public" | "internal" => Some("own"),
-        "customer" => Some("internal"),
-        _ => None,
+        "own" => vec!["public", "internal", "customer"],
+        "internal" => vec!["internal", "customer"],
+        other => vec![other],
     }
 }
 

@@ -126,14 +126,18 @@ The file of a rule has these fields:
 - `principles`: optional list of the principles the rule is built on.
 - `standards`: optional list of the external standards the rule adopts, at
   least one. An entry has `title`, the name of the document on one line; `url`,
-  its address as an absolute `https` URL; optionally `part`, the part that is
-  meant on one line, such as a chapter or a section, where absent means the
-  whole document; and exactly one of `version` and `accessed`. `version` is the
-  version or edition of the document, on one line, and is used whenever the
-  document has one. `accessed` stands in for a version where the document has
-  none: the day it was read, as `YYYY-MM-DD`. No other key is allowed, the
-  schema refuses an entry with both or with neither of the two, and no two
-  entries of a rule have the same `url` and `part`. The rule adopts the named
+  its address as an absolute `https` URL with a host; optionally `part`, the
+  part that is meant on one line, such as a chapter or a section, where absent
+  means the whole document; and exactly one of `version` and `accessed`.
+  `version` is the version or edition of the document, on one line, and is used
+  whenever the document has one. `accessed` stands in for a version where the
+  document has none: the day it was read, as `YYYY-MM-DD`. "On one line" means
+  no line break of any kind, a carriage return included. In `url`, whitespace,
+  parentheses, angle brackets, backslashes and an `&` that would read as a
+  character reference, such as `&amp;`, are percent-encoded, so that the
+  address stands in a link as written. No other key is allowed, the schema
+  refuses an entry with both or with neither of `version` and `accessed`, and
+  no two entries of a rule have the same `url` and `part`. The rule adopts the named
   part of the document: what binds is the document in the named `version` or,
   for a document without versions, as it stood on the day in `accessed`. The
   `statement` still says in one sentence what we do; `standards` says where to
@@ -144,9 +148,9 @@ The file of a rule has these fields:
   qualify, however good they are: they are written to fit their owner, and they
   can change in ways we do not want. Such a document may be named in the
   `explanation` as further reading, and our own rule says what applies. No
-  program can judge this; review does. The check of this repository holds that `accessed` is a day of
-  the calendar. It does not compare the day with today, so the same files give
-  the same result on every day.
+  program can judge this; review does. The check of this repository makes sure
+  that `accessed` is a real date. It does not compare the date with today, so
+  the same files give the same result on every day.
 - `next`: optional announcement of a stricter step on a rule that binds
   already: a table with `from`, the version of the step, and at least one of
   `level` and `existing`, what is to hold from that version on. See
@@ -266,25 +270,35 @@ special rule applies, it takes the place of every rule it names, and there the
 named rule does not hold. Everywhere else the named rule holds unchanged, and
 its file is not touched.
 
-Two rules that both hold, without one naming the other in `overrides`, are not
-in conflict by this field: where they ask for different things, the stricter
-one applies.
+This field does not decide between two rules that both hold where neither names
+the other. Where they ask for different things, the stricter one applies.
 
-The check of this repository holds, for each rule a rule names in `overrides`:
+For each rule that a rule names in `overrides`, the check of this repository
+makes sure that:
 
 - The named rule exists and is another rule. An `active` rule names no
   `retired` one.
 - No rule overrides itself through others. A chain, where a special rule names
   one that names a more general one, is allowed.
 - Both rules have the same `addressee`.
-- The rule is not wider than the one it names: its `languages` are among those
-  of the named rule, and each node of its `repositories` is a node of the named
-  rule or lies below one. An absent field means every language and everywhere,
-  as always.
-- The rule is narrower in at least one way: it has fewer `languages`, a lower
-  `repositories` node or an `applies-when`. A rule with the same reach as the
-  one it names takes its place everywhere; that is a retired rule with
-  `replaced-by`, not an override.
+- The rule is not wider than the one it names, and narrower in at least one
+  way. Reach is compared in three parts:
+  - `languages`: the set of languages; an absent field means every language.
+  - `repositories`: the set of places the rule holds in, out of `foreign`,
+    `public`, `internal` and `customer`. A node stands for itself and every
+    node below it, `own` for `public`, `internal` and `customer`, and an absent
+    field for all four. So `[public, internal]` reaches as far as `[own]`.
+  - `applies-when`: a rule without a condition is wider than one with a
+    condition, so a rule that names a rule with an `applies-when` carries one
+    too. No program can compare two conditions, so the check asks only that
+    the condition is there and that its text is not the same as the named
+    rule's.
+
+  Not wider means that its languages and its places are among those of the
+  named rule. Narrower means fewer languages, fewer places, or an
+  `applies-when` where the named rule has none or another one. A rule with the
+  same reach as the one it names takes its place everywhere; that is a retired
+  rule with `replaced-by`, not an override.
 
 ## Reading pages
 
@@ -310,12 +324,13 @@ The check of this repository holds, for each rule a rule names in `overrides`:
   then every other field it sets, as a list in the order the fields sections of
   this README name them, a value as code, a text as text, an identifier as its
   short form, and a standard as its title linked to its address, followed by
-  its part and its version or the day it was read. A rule that other rules,
-  not `retired`, name in `overrides` shows among its fields the line
-  `Overridden by` with those rules in the short form; it is derived, never
-  written in the file. Then come its `explanation`, `rationale` and
-  `examples` under the headings `Explanation`, `Rationale` and `Examples`, one
-  level lower.
+  its part and its version or the day it was read. Whatever an entry of
+  `standards` holds is shown as text: no character in it can end the link
+  early or start Markdown of its own. When rules that are not `retired` name a
+  rule in `overrides`, its fields include the line `Overridden by`, which lists
+  them in the short form. The line is derived and never written in the file.
+  Then come its `explanation`, `rationale` and `examples` under the headings
+  `Explanation`, `Rationale` and `Examples`, one level lower.
 - The long form of a group, `<!-- item: G0002 -->`, sets the whole group in at
   that place: its heading and `purpose`, then every rule of its resolved set in
   full, each as the long form of that rule would set it, so a page can place a
@@ -335,8 +350,11 @@ The check of this repository holds, for each rule a rule names in `overrides`:
   sorted by title: each standard as its title linked to its address and, below
   it, the rules that adopt it in the short form, each with its part and its
   version or day. While no rule names a standard, the list is one sentence that
-  says so. The page `pages-src/standards.md` holds that line, and the start
-  page links it.
+  says so. The line anywhere else, in a paragraph, a list, a quote, another
+  HTML block or the text of an item, fails the check, as a misplaced long form
+  does. The list after an item set in would read as part of that item, so
+  there, as for text, the line needs a heading of its own before it. The page
+  `pages-src/standards.md` holds the line, and the start page links it.
 - Every item has a page of its own, `pages/items/<identifier>.md`, written by
   the generator: a first line that names the file of the item, then the item
   with its identifier and name as the top-level heading. The page of a rule, a
@@ -548,10 +566,10 @@ change:
   `relax` and `retire`, then `announce`, then any other type. A raised `level`
   under a title without `!` fails, and so does an added, relaxed or retired rule
   under `announce`.
-- A change of free text that carries meaning, or of `standards`, under an
-  editorial title passes, and the check names the item for the reviewer. A
-  corrected typo in a statement stays possible, and a hidden stricter step is
-  seen.
+- A change of free text that carries meaning, of `overrides` or of `standards`
+  under an editorial title passes, and the check names the item for the
+  reviewer. A corrected typo in a statement stays possible, and a hidden
+  stricter step is seen.
 
 ### One kind per pull request
 

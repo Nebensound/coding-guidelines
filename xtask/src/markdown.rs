@@ -58,6 +58,9 @@ pub struct Scan {
     /// Where a long form stands anywhere but on a line of its own at the top
     /// level: inside a paragraph, a list, a quote or another HTML block.
     pub misplaced_long_forms: Vec<usize>,
+    /// Where the line `<!-- standards -->` stands anywhere but on a line of
+    /// its own at the top level.
+    pub misplaced_standards: Vec<usize>,
     /// The start and the level of every heading, in order.
     pub headings: Vec<(usize, u8)>,
     /// The destination of every link and image a reader sees, references
@@ -86,6 +89,9 @@ pub enum Block {
     Paragraph,
     /// An HTML comment meant as a long form.
     LongForm,
+    /// The line `<!-- standards -->`, which shows the list of every adopted
+    /// standard.
+    Standards,
     /// Any other HTML block, which shows nothing on the page.
     Html,
     /// Anything else: a list, a quote, a code block, a table or a rule.
@@ -117,11 +123,12 @@ pub fn scan(text: &str) -> Scan {
                         if depth == 1 && comment_names_item(written) {
                             let label = exact_label(written);
                             scan.long_forms.push(LongForm { range, label });
-                        } else if depth == 1 && written.trim_end_matches(['\n', '\r']) == STANDARDS
-                        {
+                        } else if depth == 1 && is_standards(written) {
                             scan.standards.push(range);
                         } else if names_item_anywhere(written) {
                             scan.misplaced_long_forms.push(range.start);
+                        } else if written.contains(STANDARDS) {
+                            scan.misplaced_standards.push(range.start);
                         }
                     }
                     _ => {}
@@ -131,6 +138,9 @@ pub fn scan(text: &str) -> Scan {
             Event::Rule if depth == 0 => scan.blocks.push((range.start, Block::Other)),
             Event::InlineHtml(html) if names_item_anywhere(&html) => {
                 scan.misplaced_long_forms.push(range.start);
+            }
+            Event::InlineHtml(html) if html.contains(STANDARDS) => {
+                scan.misplaced_standards.push(range.start);
             }
             _ => {}
         }
@@ -178,6 +188,7 @@ fn block(tag: &Tag<'_>, written: &str) -> Block {
         Tag::Heading { .. } => Block::Heading,
         Tag::Paragraph => Block::Paragraph,
         Tag::HtmlBlock if comment_names_item(written) => Block::LongForm,
+        Tag::HtmlBlock if is_standards(written) => Block::Standards,
         Tag::HtmlBlock => Block::Html,
         _ => Block::Other,
     }
@@ -226,6 +237,11 @@ fn looks_like_identifier(label: &str) -> bool {
     chars.next().is_some_and(|first| "RDPGrdpg".contains(first))
         && !chars.as_str().is_empty()
         && chars.all(|char| char.is_ascii_digit())
+}
+
+/// Whether an HTML block is exactly the line `<!-- standards -->`.
+fn is_standards(written: &str) -> bool {
+    written.trim_end_matches(['\n', '\r']) == STANDARDS
 }
 
 /// Whether an HTML comment is meant as a long form.

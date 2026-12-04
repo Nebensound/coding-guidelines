@@ -46,9 +46,17 @@ fn passes_a_rule_that_overrides_a_wider_one_and_a_chain() {
         )
         .file(
             "rules/R0008.yaml",
+            &planned("public", "repositories: [public]\noverrides: [R0007]\n"),
+        )
+        .file(
+            "rules/R0009.yaml",
+            &planned("code", "applies-when: A change adds code.\n"),
+        )
+        .file(
+            "rules/R0010.yaml",
             &planned(
-                "split",
-                "repositories: [public, internal]\noverrides: [R0007]\n",
+                "tests",
+                "applies-when: A change adds tests.\noverrides: [R0009]\n",
             ),
         )
         .file(
@@ -104,7 +112,7 @@ fn names_every_rule_on_a_cycle() {
             &format!("rules/{id}.yaml"),
             &planned(
                 &id.to_lowercase(),
-                &format!("applies-when: Always.\noverrides: [{named}]\n"),
+                &format!("applies-when: Case {id}.\noverrides: [{named}]\n"),
             ),
         );
     }
@@ -186,9 +194,24 @@ fn names_a_rule_wider_than_the_one_it_overrides() {
                 "everywhere",
                 "languages: [rust]\napplies-when: Always.\noverrides: [R0001]\n",
             ),
+        )
+        .file(
+            "rules/R0007.yaml",
+            &planned("conditional", "applies-when: |\n  A change adds code.\n"),
+        )
+        .file(
+            "rules/R0008.yaml",
+            &planned("no-condition", "languages: [rust]\noverrides: [R0007]\n"),
+        )
+        .file(
+            "rules/R0009.yaml",
+            &planned(
+                "same-condition",
+                "languages: [rust]\napplies-when: A change adds code.\noverrides: [R0007]\n",
+            ),
         );
     let wider_languages = "`overrides` names R0001, but its `languages` are not among those of R0001; a rule that overrides another is not wider than it";
-    let wider_repositories = "`overrides` names R0001, but a node of its `repositories` is neither a node of R0001 nor below one; a rule that overrides another is not wider than it";
+    let wider_repositories = "`overrides` names R0001, but its `repositories` reach places those of R0001 do not; a rule that overrides another is not wider than it";
     assert_eq!(
         fixture.findings(),
         [
@@ -197,6 +220,8 @@ fn names_a_rule_wider_than_the_one_it_overrides() {
             format!("rules/R0004.yaml: {wider_repositories}"),
             format!("rules/R0005.yaml: {wider_repositories}"),
             format!("rules/R0006.yaml: {wider_repositories}"),
+            "rules/R0008.yaml: `overrides` names R0007, which has an `applies-when`, but carries none; a rule without a condition is wider than one with a condition".to_owned(),
+            "rules/R0009.yaml: `overrides` names R0007, whose `applies-when` is the same as its own; a rule that overrides another sets a condition of its own".to_owned(),
         ]
     );
 }
@@ -220,6 +245,14 @@ fn names_a_rule_with_the_same_reach_as_the_one_it_overrides() {
                 "reordered",
                 "languages: [python, rust]\nrepositories: [public]\noverrides: [R0003]\n",
             ),
+        )
+        .file("rules/R0005.yaml", &planned("own", "repositories: [own]\n"))
+        .file(
+            "rules/R0006.yaml",
+            &planned(
+                "split",
+                "repositories: [public, internal]\noverrides: [R0005]\n",
+            ),
         );
     let same = |id: &str, named: &str| {
         format!(
@@ -228,7 +261,11 @@ fn names_a_rule_with_the_same_reach_as_the_one_it_overrides() {
     };
     assert_eq!(
         fixture.findings(),
-        [same("R0002", "R0001"), same("R0004", "R0003")]
+        [
+            same("R0002", "R0001"),
+            same("R0004", "R0003"),
+            same("R0006", "R0005")
+        ]
     );
 }
 

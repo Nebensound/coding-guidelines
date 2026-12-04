@@ -730,7 +730,7 @@ standards:
         )
         .file(
             "pages-src/standards.md",
-            "# Adopted standards\n\nWhat the rules adopt.\n\n<!-- standards -->\n\n- <!-- standards -->\n",
+            "# Adopted standards\n\nWhat the rules adopt.\n\n<!-- standards -->\n",
         );
     fixture
 }
@@ -804,8 +804,6 @@ What the rules adopt.
 - [Zeta guide](https://example.org/zeta)
   - [R0001 (general)](items/R0001.md): read on 2026-12-04
   - [R0002 (special)](items/R0002.md): Chapter 1, read on 2026-11-30
-
-- <!-- standards -->
 "
     );
     fixture
@@ -825,8 +823,75 @@ What the rules adopt.
 What the rules adopt.
 
 No rule adopts a standard yet.
-
-- <!-- standards -->
 "
+    );
+}
+
+#[test]
+fn shows_whatever_an_entry_of_standards_holds_as_text() {
+    let fixture = Fixture::new();
+    fixture
+        .file(
+            "rules/R0001.yaml",
+            &rule(
+                "hostile",
+                "standards:
+  - title: 'Foo](https://evil.example) [x'
+    url: 'https://example.org/q?a=1&b=2'
+    part: '[click](https://evil.example) | `x <b> \\ ~s~ #h !i _j_ &amp; a@b.example WWW.evil.example 4.0'
+    version: '*1*'
+",
+            ),
+        )
+        .file(
+            "pages-src/index.md",
+            "# Start\n\nSee [standards](standards.md).\n\n<!-- item: R0001 -->\n",
+        )
+        .file(
+            "pages-src/standards.md",
+            "# Adopted standards\n\nWhat the rules adopt.\n\n<!-- standards -->\n",
+        );
+    assert_eq!(fixture.findings(), Vec::<String>::new());
+    let link = "[Foo\\]\\(https\\://evil.example\\) \\[x](https://example.org/q?a=1&b=2)";
+    let adoption = "\\[click\\]\\(https\\://evil.example\\) \\| \\`x \\<b\\> \\\\ \\~s\\~ \\#h \\!i \\_j\\_ \\&amp; a\\@b.example WWW\\.evil.example 4.0, version \\*1\\*";
+    assert!(
+        fixture
+            .page("pages/items/R0001.md")
+            .contains(&format!("\n- `standards`: {link}, {adoption}\n")),
+        "the page of the rule shows the entry as text"
+    );
+    assert!(
+        fixture.page("pages/standards.md").ends_with(&format!(
+            "\n- {link}\n  - [R0001 (hostile)](items/R0001.md): {adoption}\n"
+        )),
+        "the list shows the entry as text"
+    );
+}
+
+#[test]
+fn names_a_list_of_standards_where_a_long_form_may_not_stand() {
+    let fixture = Fixture::new();
+    fixture
+        .file(
+            "rules/R0001.yaml",
+            &rule(
+                "r",
+                "except: See <!-- standards --> inline.\nexamples: |\n  <!-- standards -->\n",
+            ),
+        )
+        .file(
+            "pages-src/index.md",
+            "# Start\n\nSee <!-- standards --> inline.\n\n<!-- item: R0001 -->\n\n<!-- standards -->\n\n- <!-- standards -->\n\n> <!-- standards -->\n\n## After a heading\n\n<!-- standards -->\n",
+        );
+    assert_eq!(
+        fixture.findings(),
+        [
+            "pages-src/index.md:3: `<!-- standards -->` stands on a line of its own, outside any paragraph, list, quote or other HTML block",
+            "pages-src/index.md:7: follows a long form and would read as part of the item set in there; give it a heading of its own",
+            "pages-src/index.md:9: `<!-- standards -->` stands on a line of its own, outside any paragraph, list, quote or other HTML block",
+            "pages-src/index.md:11: `<!-- standards -->` stands on a line of its own, outside any paragraph, list, quote or other HTML block",
+            "rules/R0001.yaml: `examples`: holds `<!-- standards -->`, which stands only in a page source",
+            "rules/R0001.yaml: `except`: holds `<!-- standards -->`, which stands only in a page source",
+        ]
     );
 }

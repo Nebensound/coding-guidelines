@@ -9,7 +9,7 @@
 use crate::finding::Finding;
 use crate::id::Id;
 use crate::item::{Body, Item, Rule, Standard, State, Status};
-use crate::markdown::{self, Block, Scan, Shape};
+use crate::markdown::{self, Block, STANDARDS, Scan, Shape};
 use crate::repository::{ITEM_PAGES, PAGES, Repository, SOURCES};
 use crate::rules;
 use std::collections::{BTreeMap, BTreeSet};
@@ -219,6 +219,16 @@ impl<'a> Page<'a> {
     fn source(&mut self, path: &str, text: &str, scan: &Scan) -> String {
         let origin = Origin::Source { path, text };
         let mut edits = self.references(scan, origin);
+        for &offset in &scan.misplaced_standards {
+            self.report(
+                origin,
+                offset,
+                format!(
+                    "`{STANDARDS}` stands on a line of its own, outside any paragraph, list, \
+                     quote or other HTML block"
+                ),
+            );
+        }
         for &offset in &scan.misplaced_long_forms {
             self.report(
                 origin,
@@ -234,7 +244,7 @@ impl<'a> Page<'a> {
                 Block::LongForm => after_long_form = true,
                 Block::Title | Block::Heading => after_long_form = false,
                 Block::Html => {}
-                Block::Paragraph | Block::Other => {
+                Block::Paragraph | Block::Other | Block::Standards => {
                     if after_long_form {
                         self.report(
                             origin,
@@ -364,6 +374,13 @@ impl<'a> Page<'a> {
                 "holds a long form; a long form stands only in a page source".to_owned(),
             );
         }
+        if !scan.standards.is_empty() || !scan.misplaced_standards.is_empty() {
+            self.report(
+                origin,
+                0,
+                format!("holds `{STANDARDS}`, which stands only in a page source"),
+            );
+        }
         for link in scan.links.iter().filter(|link| !absolute(link)) {
             self.report(
                 origin,
@@ -401,7 +418,9 @@ impl<'a> Page<'a> {
         }
         let list: Vec<String> = adopted
             .into_iter()
-            .map(|((title, url), rules)| format!("- [{title}]({url})\n{}", rules.join("\n")))
+            .map(|((title, url), rules)| {
+                format!("- {}\n{}", document(title, url), rules.join("\n"))
+            })
             .collect();
         list.join("\n")
     }
@@ -659,9 +678,8 @@ impl<'a> Page<'a> {
                 .iter()
                 .map(|standard| {
                     format!(
-                        "[{}]({}), {}",
-                        standard.title,
-                        standard.url,
+                        "{}, {}",
+                        document(&standard.title, &standard.url),
                         adoption(standard)
                     )
                 })
@@ -705,13 +723,35 @@ fn sections(item: &Item) -> Vec<(&'static str, &'static str, &str)> {
 /// it was read.
 fn adoption(standard: &Standard) -> String {
     let state = match &standard.state {
-        State::Version(version) => format!("version {version}"),
-        State::Accessed(day) => format!("read on {day}"),
+        State::Version(version) => format!("version {}", plain(version)),
+        State::Accessed(day) => format!("read on {}", plain(day)),
     };
     match &standard.part {
-        Some(part) => format!("{part}, {state}"),
+        Some(part) => format!("{}, {state}", plain(part)),
         None => state,
     }
+}
+
+/// The title of a document linked to its address. The schema keeps out of
+/// an address whatever could end the link early or read as a character
+/// reference, so it stands as written.
+fn document(title: &str, url: &str) -> String {
+    format!("[{}]({url})", plain(title))
+}
+
+/// `value` as Markdown that shows it as written: every character that could
+/// start Markdown of its own, end a link early or make an address a link of
+/// its own stands escaped, and so does the dot after `www`.
+fn plain(value: &str) -> String {
+    let mut escaped = String::with_capacity(value.len());
+    for character in value.chars() {
+        let after_www = character == '.' && escaped.to_ascii_lowercase().ends_with("www");
+        if after_www || "\\`*_[]()<>!|&~#:@".contains(character) {
+            escaped.push('\\');
+        }
+        escaped.push(character);
+    }
+    escaped
 }
 
 /// Whether a link leads outside the repository, so that it holds on every
