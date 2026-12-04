@@ -7,8 +7,9 @@ Which [natural language](items/D0012.md) we write code, technical text and
 
 ## The natural language of code and technical text
 
-Code and the text around it are for the people who build and operate a
-product. We write both in English, so that all of them can read it.
+Code, the text around it and its history are for the people who build and
+operate a product. We write all of them in English, so that everybody can read
+them.
 
 ### R0001 (english-names-in-code)
 
@@ -20,6 +21,13 @@ We write identifiers in code and the names of source files, API fields, database
 - `existing`: `on-touch`
 - `enforced-by`: `review`
 - `principles`: [P0014 (made-for-people)](items/P0014.md)
+
+#### Explanation
+
+A name that is not in English yet stays until its code is touched anyway.
+Until then, a comment beside it says in English what it means, so that
+everybody can work with it. Adding that comment changes nothing the code
+does.
 
 #### Rationale
 
@@ -33,16 +41,21 @@ and shared across repositories.
 - `delivery_date` follows the rule.
 - `liefertermin`, the German name for the same field, breaks it.
 
+Until its code is touched anyway, the German name keeps an English comment
+beside it:
+
+```rust
+let liefertermin = order.due_date(); // delivery date
+```
+
 ### R0002 (english-technical-text)
 
-We write comments, documentation, logs, technical error messages, commit messages, schemas and configuration in English.
+We write comments, documentation, logs, technical error messages, schemas and configuration in English.
 
 - `level`: `required`
 - `status`: `active`
 - `addressee`: `change`
-- `except`: A repository whose documentation is in German keeps its technical text in
-  German throughout until it is translated as a whole.
-- `existing`: `on-touch`
+- `existing`: `required`
 - `enforced-by`: `review`
 - `principles`: [P0014 (made-for-people)](items/P0014.md)
 
@@ -51,15 +64,36 @@ We write comments, documentation, logs, technical error messages, commit message
 Technical text is text we write for the people who build or operate the
 product. [User-facing text](items/D0011.md) is not technical text; [R0003 (natural-language-of-the-users)](items/R0003.md) covers it.
 
-The exception keeps a repository in one [natural language](items/D0012.md) instead of
-mixing two. A
-repository whose documentation is in German stays in German until we
-translate it as a whole. From then on, the rule applies to it in full.
+The rule binds what exists. A repository that takes up the guidelines
+translates its comments and its documentation. Nothing the code does changes
+by that.
 
 #### Rationale
 
 Technical text in two [natural languages](items/D0012.md) cannot be searched or read in
 one pass. The next reader may not speak the second one at all.
+
+### R0022 (english-commits-and-issues)
+
+We write commit messages, pull requests and issues in English.
+
+- `level`: `required`
+- `status`: `active`
+- `addressee`: `change`
+- `existing`: `exempt`
+- `enforced-by`: `review`
+- `principles`: [P0014 (made-for-people)](items/P0014.md)
+
+#### Explanation
+
+This covers the title and the text of a commit, a pull request and an issue,
+and the comments on them. What was written before the rule stays as it is:
+history that others already rely on does not change ([P0009 (whole-and-visible-change)](items/P0009.md)).
+
+#### Rationale
+
+The history of a repository is read by the same people as its code. A search
+through it finds only what is written in one [natural language](items/D0012.md).
 
 ## The natural language of user-facing text
 
