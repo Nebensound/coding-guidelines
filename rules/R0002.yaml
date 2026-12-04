@@ -1,5 +1,5 @@
-name: english-technical-text
-statement: We write comments, documentation, logs, technical error messages, schemas and configuration in English.
+name: english-comments-and-documentation
+statement: We write comments and documentation in English.
 level: required
 status: active
 addressee: change
@@ -9,12 +9,12 @@ enforced-by:
 principles:
   - P0014
 explanation: |
-  Technical text is text we write for the people who build or operate the
-  product. [User-facing text][D0011] is not technical text; [R0003] covers it.
+  This covers comments in code, documentation comments and the documentation of
+  the repository.
 
   The rule binds what exists. A repository that takes up the guidelines
-  translates its comments and its documentation. Nothing the code does changes
-  by that.
+  translates its comments and its documentation, and nothing the code does
+  changes by that.
 rationale: |
-  Technical text in two [natural languages][D0012] cannot be searched or read in
-  one pass. The next reader may not speak the second one at all.
+  Text in two [natural languages][D0012] cannot be searched or read in one pass.
+  The next reader may not speak the second one at all.

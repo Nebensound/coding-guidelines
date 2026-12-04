@@ -5,13 +5,15 @@ Which [natural language][D0012] we write code, technical text and
 
 ## The natural language of code and technical text
 
-Code, the text around it and its history are for the people who build and
-operate a product. We write all of them in English, so that everybody can read
-them.
+Code, the text around it, the text it writes and reads, and its history are
+for the people who build and operate a product. We write all of them in
+English, so that everybody can read them.
 
 <!-- item: R0001 -->
 
 <!-- item: R0002 -->
+
+<!-- item: R0023 -->
 
 <!-- item: R0022 -->
 

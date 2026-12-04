@@ -7,9 +7,9 @@ Which [natural language](items/D0012.md) we write code, technical text and
 
 ## The natural language of code and technical text
 
-Code, the text around it and its history are for the people who build and
-operate a product. We write all of them in English, so that everybody can read
-them.
+Code, the text around it, the text it writes and reads, and its history are
+for the people who build and operate a product. We write all of them in
+English, so that everybody can read them.
 
 ### R0001 (english-names-in-code)
 
@@ -48,9 +48,9 @@ beside it:
 let liefertermin = order.due_date(); // delivery date
 ```
 
-### R0002 (english-technical-text)
+### R0002 (english-comments-and-documentation)
 
-We write comments, documentation, logs, technical error messages, schemas and configuration in English.
+We write comments and documentation in English.
 
 - `level`: `required`
 - `status`: `active`
@@ -61,17 +61,43 @@ We write comments, documentation, logs, technical error messages, schemas and co
 
 #### Explanation
 
-Technical text is text we write for the people who build or operate the
-product. [User-facing text](items/D0011.md) is not technical text; [R0003 (natural-language-of-the-users)](items/R0003.md) covers it.
+This covers comments in code, documentation comments and the documentation of
+the repository.
 
 The rule binds what exists. A repository that takes up the guidelines
-translates its comments and its documentation. Nothing the code does changes
-by that.
+translates its comments and its documentation, and nothing the code does
+changes by that.
 
 #### Rationale
 
-Technical text in two [natural languages](items/D0012.md) cannot be searched or read in
-one pass. The next reader may not speak the second one at all.
+Text in two [natural languages](items/D0012.md) cannot be searched or read in one pass.
+The next reader may not speak the second one at all.
+
+### R0023 (english-technical-output)
+
+We write logs, technical error messages, schemas and configuration in English.
+
+- `level`: `required`
+- `status`: `active`
+- `addressee`: `change`
+- `existing`: `on-touch`
+- `enforced-by`: `review`
+- `principles`: [P0014 (made-for-people)](items/P0014.md)
+
+#### Explanation
+
+This is text that a program writes or reads for the people who build or
+operate the product. [User-facing text](items/D0011.md) is not meant; [R0003 (natural-language-of-the-users)](items/R0003.md) covers
+it.
+
+We bring an existing text of this kind in line when we touch its code anyway,
+because a changed log line or message can break whatever reads it.
+
+#### Rationale
+
+An operator who searches the logs, and a tool that reads them, find only what
+is written in one [natural language](items/D0012.md). A log line in German slips past
+both.
 
 ### R0022 (english-commits-and-issues)
 
