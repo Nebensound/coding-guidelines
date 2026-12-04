@@ -41,9 +41,9 @@ This applies to every change, whoever makes it.
   it was read, as described in
   [Adopting an external standard](README.md#adopting-an-external-standard).
   The `statement` still says in one sentence what we do. Adopt only a document
-  that passes the four questions there, and say in the `explanation` why we
-  rely on it; name any other document in the `explanation` as further reading
-  instead.
+  that meets the two conditions there and that we trust, as that section
+  describes the judgement, and say in the `explanation` what that trust rests
+  on; name any other document in the `explanation` as further reading instead.
 - Write the Markdown in the text of an item as Prettier writes it (`_emphasis_`,
   `-` before a list item): the format check reads that text only on the
   generated pages, where a finding names the page and not the item file.

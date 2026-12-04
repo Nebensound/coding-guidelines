@@ -302,25 +302,38 @@ stood on the day in `accessed`. The `statement` still says in one sentence what
 we do; `standards` says where to look it up.
 
 A rule adopts only a document that we trust. Such a document saves us work: we
-refer to it instead of writing everything ourselves. These questions decide it:
+refer to it instead of writing everything ourselves.
 
-1. **Can everybody who has to follow the rule read it?** The document is
+Two conditions must hold:
+
+1. **Everybody who has to follow the rule can read it.** The document is
    public: anyone the rule binds can open it at its address.
-2. **Is its state fixed?** It has a version or an edition that the rule names.
-   Where it has none, it changes rarely and in ways we can foresee, and the
-   rule names the day it was read.
-3. **Does its author stand for the field?** The author is a standards body,
-   the maintainers of a programming language or a format, or an institution or
-   a company known for this kind of work. An author not known for the field
-   does not rule a document out, but we examine such a document closely before
-   we build on it.
-4. **Does it fit us?** It says what we would otherwise write ourselves, and it
-   is likely to keep going in our direction.
+2. **Its state is fixed.** It has a version or an edition that the rule names.
+   Where it has none, the rule names the day it was read.
+
+Whether we trust a document that meets both is a judgement. It weighs four
+things:
+
+- **Where it comes from.** Who stands behind it: an authority in the field, an
+  institution of general standing, or somebody with weight in practice, who
+  uses the thing at scale and helps to develop it.
+- **Why it was written.** For the author's own work, or to sell something or
+  to win people for a position.
+- **How widely it is used and watched.** How many people work by it, and how
+  many read it closely enough that a mistake gets noticed.
+- **Whether it is kept up and fits us.** We expect it to be maintained and to
+  change in ways we can foresee, and it says what we would otherwise write
+  ourselves.
+
+No single point decides, for a document or against it. A guide by one person
+can earn trust through how widely it is used and watched; a document from a
+government can lose it because nobody keeps it up or because it goes another
+way than we do.
 
 The `explanation` of a rule that adopts a document says in a sentence or two
-why we rely on it. Review judges the answers; no program can. A document that
-does not pass can still be named in an `explanation` as further reading; then
-our own rule says what applies.
+what our trust in it rests on. Review judges that; no program can. A document
+that we do not trust enough to adopt can still be named in an `explanation` as
+further reading; then our own rule says what applies.
 
 The check of this repository makes sure that `accessed` is a real date. It does
 not compare the date with today, so the same files give the same result on
