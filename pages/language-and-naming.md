@@ -308,7 +308,8 @@ We use an abbreviation in a name only when it has one meaning.
 #### Explanation
 
 An abbreviation that everybody in the field reads the same way is fine. One
-that reads two ways, or only saves a few letters, is not.
+that reads two ways is not. Whether it is short enough to be worth it is not
+what this rule judges.
 
 #### Rationale
 
@@ -318,8 +319,8 @@ unnoticed until the code does the wrong thing.
 #### Examples
 
 - `imap_host` follows the rule: IMAP has one meaning.
-- `usr_mgr` breaks it: it saves a few letters and explains nothing.
 - `no` breaks it: it reads as "number" or as "no".
+- `res` breaks it: it reads as "result", "response" or "resource".
 
 ### R0013 (abbreviations-explained)
 
@@ -328,14 +329,16 @@ We explain every abbreviation that we use in a name in the repository's document
 - `level`: `required`
 - `status`: `active`
 - `addressee`: `change`
+- `except`: An abbreviation that the language or the technical field defines, such as
+  HTTP, IMAP or URL.
 - `existing`: `on-touch`
 - `enforced-by`: `review`
 - `principles`: [P0014 (made-for-people)](items/P0014.md), [P0015 (documentation-is-the-specification)](items/P0015.md)
 
 #### Explanation
 
-The glossary of [R0009 (term-before-use)](items/R0009.md) is the place for it. An abbreviation that the
-language or the field defines, such as HTTP, IMAP or URL, needs no entry.
+The glossary of [R0009 (term-before-use)](items/R0009.md) is the place for it. The exception covers what every
+reader in the field knows already.
 
 #### Rationale
 
