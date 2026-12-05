@@ -1,0 +1,7 @@
+name: documentation-comment
+term: documentation comment
+status: active
+meaning: |
+  A comment in the form a [programming language][D0013] provides for describing
+  an item to those who use it, from which the tools of the
+  [programming language][D0013] build its reference.

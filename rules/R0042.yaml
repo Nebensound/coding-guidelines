@@ -1,0 +1,34 @@
+name: no-comment-repeats-code
+statement: We write no comment that only repeats what the code says.
+level: required
+status: active
+addressee: change
+except: |
+  A [documentation comment][D0015].
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0014
+  - P0004
+explanation: |
+  A comment that says in other words what the next line does adds nothing, and
+  it is the first thing to go wrong when the line changes. A
+  [documentation comment][D0015] is left out: it describes an item to somebody
+  who does not read the code, so it may say what the code also says.
+rationale: |
+  Needless comments bury the ones that are needed. Each of them is a second copy
+  of what the code says, and it has to be kept true ([P0004]).
+examples: |
+  This follows the rule:
+
+  ```rust
+  retries += 1;
+  ```
+
+  This breaks it:
+
+  ```rust
+  // Increase the number of retries by one.
+  retries += 1;
+  ```

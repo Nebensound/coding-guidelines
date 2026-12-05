@@ -63,3 +63,9 @@ What a product shows or sends to the people who use it.
 How a text refers to its writer and to its reader.
 
 <!-- item: D0014 -->
+
+## Comments in code
+
+The comments that describe code to those who use it.
+
+<!-- item: D0015 -->

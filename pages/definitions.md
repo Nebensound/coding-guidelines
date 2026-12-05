@@ -148,3 +148,15 @@ second person ("you"), or the third person, which names neither the writer
 nor the reader.
 
 - `status`: `active`
+
+## Comments in code
+
+The comments that describe code to those who use it.
+
+### D0015 (documentation-comment)
+
+**documentation comment**: A comment in the form a [programming language](items/D0013.md) provides for describing
+an item to those who use it, from which the tools of the
+[programming language](items/D0013.md) build its reference.
+
+- `status`: `active`
