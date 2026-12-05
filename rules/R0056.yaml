@@ -17,7 +17,8 @@ rationale: |
   Everything visible is used sooner or later. From then on it cannot change
   without breaking somebody.
 examples: |
-  - A Rust function that only its own module and the modules inside it call is
-    `fn`, and one that other modules of its crate call is `pub(crate) fn`. Both
-    follow the rule.
+  - A Rust function is `fn` when only its own module and the modules inside it
+    call it, `pub(super) fn` when its sibling modules call it as well, and
+    `pub(crate) fn` only when modules elsewhere in its crate call it. Each
+    follows the rule.
   - `pub fn` for a function that nothing outside its crate calls breaks it.
