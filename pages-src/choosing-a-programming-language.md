@@ -18,9 +18,9 @@ component, so one repository can hold components in several
 
 In some areas another [programming language][D0013] is the established choice:
 a web front end, firmware, the database, the glue of a continuous integration
-(CI) job, and fields whose libraries exist only for Python. Any other choice is
-a [deviation from a rule][D0008], and the last rule says which reasons count
-for it.
+(CI) job, and fields whose libraries exist only for Python. Any other choice,
+in these areas as well, is a [deviation from a rule][D0008], and the last rule
+says which reasons count for it.
 
 <!-- item: R0046 -->
 

@@ -6,7 +6,8 @@ addressee: change
 repositories:
   - own
 applies-when: |
-  A change starts a new [component][D0016] that runs on a microcontroller.
+  A change starts a new [component][D0016] that runs on a microcontroller and is
+  written in C or C++ with PlatformIO or as a configuration of ESPHome.
 overrides:
   - R0045
 existing: exempt

@@ -6,7 +6,8 @@ addressee: change
 repositories:
   - own
 applies-when: |
-  A change starts a new [component][D0016] that runs in a browser.
+  A change starts a new [component][D0016] that runs in a browser and is written
+  in TypeScript or JavaScript.
 overrides:
   - R0045
 existing: exempt
