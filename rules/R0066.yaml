@@ -1,0 +1,21 @@
+name: distinct-time-types
+statement: We use different types for a point in time, a local date, a time zone and a duration.
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0006
+explanation: |
+  A point in time is the same everywhere; a local date is not a point in time; a
+  duration is neither. A string is none of them.
+rationale: |
+  Code that keeps all of them in one type mixes them up: it adds a date to a
+  point in time, or compares times from two time zones. The result is off by
+  hours, and only on some days.
+examples: |
+  - `created: DateTime<Utc>`, `due: NaiveDate`, `zone: Tz` and
+    `grace: TimeDelta` follow the rule.
+  - `created: String`, `due: String`, `zone: String` and `grace: i64` break it.

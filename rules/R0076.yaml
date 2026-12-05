@@ -1,0 +1,28 @@
+name: error-decided-by-type
+statement: We decide what to do about an error by its type, never by the text of its message.
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0006
+explanation: |
+  In Rust, the type is the variant of an error enumeration, or the
+  `std::io::ErrorKind` of an input and output error.
+rationale: |
+  A message is written for people and changes with the next fix of its wording.
+  A comparison with it then breaks, and no compiler notices.
+examples: |
+  This follows the rule:
+
+  ```rust
+  if let Err(FetchError::Timeout) = result {
+  ```
+
+  This breaks it:
+
+  ```rust
+  if error.to_string().contains("timed out") {
+  ```

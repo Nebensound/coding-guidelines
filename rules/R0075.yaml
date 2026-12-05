@@ -1,0 +1,28 @@
+name: credential-hidden-by-its-type
+statement: We hold a [credential][D0009] in a type that does not show its value in debug or log output.
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0006
+  - P0012
+explanation: |
+  Such a type prints a placeholder in place of the value, so a
+  [credential][D0009] cannot end up in a log through a formatted struct.
+rationale: |
+  Logs are kept, copied and read by many people. A token that reaches a log has
+  to be treated as leaked.
+examples: |
+  This follows the rule:
+
+  ```rust
+  #[derive(Debug)]
+  struct Settings {
+      api_token: SecretString,
+  }
+  ```
+
+  The same struct with `api_token: String` breaks it.

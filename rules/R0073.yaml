@@ -1,0 +1,18 @@
+name: input-validated-at-the-boundary
+statement: We turn every input into validated types where it enters the program.
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0006
+  - P0008
+explanation: |
+  An input is, for instance, a request, an environment variable, a row read from
+  a database, or an argument of a command line. The logic of the
+  [problem domain][D0001] never sees the raw form.
+rationale: |
+  Input that is checked deep inside the program is checked in some places and
+  forgotten in others. Raw values then reach logic that takes them as valid.

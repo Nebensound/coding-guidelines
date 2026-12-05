@@ -1,0 +1,29 @@
+name: database-constraints-mirror-types
+statement: "We state the invariants of a stored type as constraints of the database as well: uniqueness, nullability, ranges and relations."
+level: required
+status: active
+addressee: change
+applies-when: |
+  The type is stored in a database.
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0006
+  - P0004
+explanation: |
+  What the type guarantees in the code, the database states too: a unique
+  field gets a unique constraint, a required one `NOT NULL`, a bounded number a
+  check, and a reference a foreign key.
+rationale: |
+  The database is the last place that can refuse a wrong value, and other
+  programs write to it too. A unique field without a unique constraint is unique
+  until two writers meet.
+examples: |
+  This follows the rule:
+
+  ```sql
+  percentage INTEGER NOT NULL CHECK (percentage BETWEEN 0 AND 100)
+  ```
+
+  `percentage INTEGER` breaks it.

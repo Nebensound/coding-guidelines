@@ -1,0 +1,22 @@
+name: optional-only-where-absence-is-valid
+statement: We use an optional type only where the [problem domain][D0001] allows the value to be absent.
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0006
+explanation: |
+  Optional means "may be missing", not "not decided yet". A required value has a
+  required type.
+rationale: |
+  An optional value that is always there makes every user handle a case that
+  cannot happen. Some of them unwrap it instead, and the program stops on the
+  day it is missing after all.
+examples: |
+  For a customer who always has an email address:
+
+  - `email: EmailAddress` follows the rule.
+  - `email: Option<EmailAddress>` breaks it.

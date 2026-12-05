@@ -1,0 +1,28 @@
+name: explicit-unit-conversion
+statement: We calculate with values of different units only after an explicit conversion.
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0006
+explanation: |
+  The unit is part of the type or of the name; [R0014] and [R0015] say which and
+  how. This rule is about the arithmetic.
+rationale: |
+  Seconds added to milliseconds give a number that is wrong by a factor of a
+  thousand. Nothing in the line looks wrong.
+examples: |
+  This follows the rule:
+
+  ```rust
+  let wait = timeout + Duration::from_millis(delay_ms);
+  ```
+
+  This breaks it:
+
+  ```rust
+  let wait_ms = timeout_s + delay_ms;
+  ```
