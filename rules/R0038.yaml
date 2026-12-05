@@ -9,8 +9,10 @@ enforced-by:
 principles:
   - P0002
 explanation: |
-  A design may look ahead ([P0002]); the code does not. We build a part when its
-  second use exists, not because one might come.
+  A design may look ahead ([P0002]); the code does not. A part answers a need
+  that exists today. A fallback answers an error that can happen; an
+  abstraction answers a second use that is already there, not one that might
+  come.
 rationale: |
   A part built for a need that never comes is still read, tested and kept
   working by everybody after us. When the need does come, it rarely looks the
