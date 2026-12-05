@@ -492,7 +492,6 @@ We use no idioms, slang or culture-specific references.
 - `level`: `recommended`
 - `status`: `active`
 - `addressee`: `change`
-- `applies-when`: The text is in English.
 - `except`: [User-facing text](items/D0011.md), whose writing follows its users ([R0003 (natural-language-of-the-users)](items/R0003.md)).
 - `existing`: `on-touch`
 - `enforced-by`: `review`
@@ -500,11 +499,13 @@ We use no idioms, slang or culture-specific references.
 
 #### Explanation
 
-English is read by many people whose first [natural language](items/D0012.md) is
-another one. An idiom, a joke or a reference to one country's culture is what
-they understand last. False friends need the same care: words that look like
-a word of the reader's own [natural language](items/D0012.md) and mean something else,
-such as "eventually" and the German "eventuell". Hint 9 of the booklet
+The rule holds in every [natural language](items/D0012.md) we write in. A text is read
+by people whose first [natural language](items/D0012.md) is another one, English most
+of all, and by translation programs. An idiom, a joke or a reference to one
+country's culture is what they understand last. False friends need the same
+care: words that look like a word of the reader's own
+[natural language](items/D0012.md) and mean something else, such as the English
+"eventually" and the German "eventuell". Hint 9 of the booklet
 [How to write clearly](https://doi.org/10.2782/54318) lists some of them. For
 further reading, see Google's page
 [Write for a global audience](https://developers.google.com/style/translation).
@@ -516,7 +517,8 @@ A translation tool makes the same mistake.
 
 #### Examples
 
-- "Out of the box" and "a ballpark figure" break the rule.
+- "Out of the box" and "a ballpark figure", two English idioms, break the
+  rule.
 - "Without any setup" and "a rough estimate" say the same and follow it.
 
 ## What a name says
