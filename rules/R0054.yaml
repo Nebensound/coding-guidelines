@@ -1,0 +1,38 @@
+name: adapters-hold-no-domain-logic
+statement: We put no decision of the [problem domain][D0001] into a request handler, a command line, a hardware adapter or a user interface.
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0003
+explanation: |
+  A handler reads its input, calls the logic and writes the answer. Whether an
+  order may be cancelled is decided in the [problem domain][D0001], not in the
+  handler that receives the click.
+rationale: |
+  A decision in a handler is made again, a little differently, in the next
+  handler. No test of the logic finds it.
+examples: |
+  This follows the rule: whether a shipped order may be cancelled is decided in
+  `Orders::cancel`.
+
+  ```rust
+  async fn cancel(Path(id): Path<OrderId>, State(orders): State<Orders>) -> Response {
+      to_response(orders.cancel(id).await)
+  }
+  ```
+
+  This breaks it: the handler makes the decision, and the command line has to
+  make it again.
+
+  ```rust
+  async fn cancel(Path(id): Path<OrderId>, State(orders): State<Orders>) -> Response {
+      if orders.load(id).await.shipped_at.is_some() {
+          return StatusCode::CONFLICT.into_response();
+      }
+      to_response(orders.cancel(id).await)
+  }
+  ```

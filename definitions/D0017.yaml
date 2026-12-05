@@ -1,0 +1,6 @@
+name: dependency
+term: dependency
+status: active
+meaning: |
+  Software that we did not write and that our code is built with or runs on: a
+  library, a base image, a tool or an action of a workflow.

@@ -17,6 +17,8 @@ These rules apply whatever the [programming language][D0013].
 
 - [Working method](working-method.md): how we go about a change, from what we
   read before it to when it is finished.
+- [Architecture and dependencies](architecture-and-dependencies.md): how we
+  cut code into parts, and what we ask of a [dependency][D0017].
 - [Choosing a programming language](choosing-a-programming-language.md): in
   which [programming language][D0013] we write a new [component][D0016].
 - [Natural language and naming](natural-language-and-naming.md): which

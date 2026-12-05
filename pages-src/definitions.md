@@ -33,6 +33,12 @@ The parts a product is built from.
 
 <!-- item: D0016 -->
 
+## What we build on
+
+Software of others that our code is built with or runs on.
+
+<!-- item: D0017 -->
+
 ## Exceptions
 
 The two things we can set aside on purpose: a tool's finding and a rule.

@@ -1,0 +1,24 @@
+name: narrowest-visibility
+statement: We give every item the narrowest visibility that its users allow.
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0003
+  - P0008
+explanation: |
+  What nobody outside needs is private. What one neighbour needs is visible to
+  that neighbour, where the [programming language][D0013] can say so. Only what
+  others are meant to build on is public.
+rationale: |
+  Everything visible is used sooner or later. From then on it cannot change
+  without breaking somebody.
+examples: |
+  - A Rust function is `fn` when only its own module and the modules inside it
+    call it, `pub(super) fn` when its sibling modules call it as well, and
+    `pub(crate) fn` only when modules elsewhere in its crate call it. Each
+    follows the rule.
+  - `pub fn` for a function that nothing outside its crate calls breaks it.

@@ -1,0 +1,37 @@
+name: no-blocking-in-async-code
+statement: We run no blocking work on a thread that serves asynchronous tasks.
+level: required
+status: active
+addressee: change
+applies-when: |
+  The code runs in an asynchronous runtime.
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0013
+  - P0016
+explanation: |
+  Blocking work is a call that holds its thread until something outside answers
+  or a long computation ends: reading a file with a blocking call, waiting for a
+  lock, hashing a password. Such work can run where the runtime provides for it,
+  such as a pool of blocking threads.
+rationale: |
+  One blocked thread of an asynchronous runtime stops every task that waits for
+  it. The fault shows only under load.
+examples: |
+  This follows the rule:
+
+  ```rust
+  async fn register(password: String) -> Result<Hash, JoinError> {
+      tokio::task::spawn_blocking(move || hash_password(&password)).await
+  }
+  ```
+
+  This breaks it:
+
+  ```rust
+  async fn register(password: String) -> Hash {
+      hash_password(&password)
+  }
+  ```
