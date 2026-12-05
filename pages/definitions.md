@@ -77,6 +77,17 @@ library, a command-line tool, a web front end or the firmware of a device.
 
 - `status`: `active`
 
+## What we build on
+
+Software of others that our code is built with or runs on.
+
+### D0017 (dependency)
+
+**dependency**: Software that we did not write and that our code is built with or runs on: a
+library, a base image, a tool or an action of a workflow.
+
+- `status`: `active`
+
 ## Exceptions
 
 The two things we can set aside on purpose: a tool's finding and a rule.

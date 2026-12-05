@@ -1,0 +1,22 @@
+name: established-library-first
+statement: We use an established, maintained library for a problem that many have solved, before we write our own solution.
+level: recommended
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0010
+  - P0004
+explanation: |
+  A problem that many have solved is, for instance, parsing a format, speaking a
+  protocol, or cryptography. Established means widely used; maintained means
+  that faults get fixed. Where nothing established fits, we write our own.
+rationale: |
+  A library that many use has met the cases we have not thought of, and its
+  maintenance costs us nothing. Cryptography is where a solution of our own most
+  often goes wrong.
+examples: |
+  - Reading the configuration with the `toml` crate follows the rule.
+  - A parser of our own for the same file breaks it.

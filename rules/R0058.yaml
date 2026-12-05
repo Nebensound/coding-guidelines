@@ -1,0 +1,25 @@
+name: new-dependency-reasoned
+statement: "We give the reason for a new [dependency][D0017] in the pull request that adds it: what it gives us, how it is maintained and what risk it brings."
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0010
+explanation: |
+  Two or three sentences in the description of the pull request are enough. A
+  new version of a [dependency][D0017] we already have is not a new
+  [dependency][D0017].
+rationale: |
+  A [dependency][D0017] runs with the same access as our own code and stays for
+  years. The moment it is added is the one moment somebody looks at it closely.
+examples: |
+  This description follows the rule:
+
+  > Adds the `csv` crate to read the price lists. It saves us a parser of our
+  > own for quoted fields. It has regular releases and many users. The risk is
+  > low: it reads only files that we produce, and it makes no network calls.
+
+  "Adds the `csv` crate." alone breaks it.

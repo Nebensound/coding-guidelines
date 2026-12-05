@@ -1,0 +1,22 @@
+name: one-responsibility-per-module
+statement: We give every module and every package one responsibility that one sentence can state.
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0003
+explanation: |
+  The sentence is the test. A module whose sentence needs "and" between two
+  unrelated things is two modules. The client of an external service, the logic
+  of the [problem domain][D0001] and the wiring of the program at start are
+  three responsibilities.
+rationale: |
+  A part with several responsibilities changes for several reasons. Each of
+  those changes puts the others at risk.
+examples: |
+  - A module `invoice` that "turns an order into an invoice" follows the rule.
+  - A module `helpers` that "formats dates and retries failed requests" breaks
+    it.
