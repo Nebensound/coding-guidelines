@@ -1,0 +1,20 @@
+name: change-complete
+statement: We finish a change only when its code, tests, documentation, configuration, schemas and generated files agree with each other.
+level: required
+status: active
+addressee: change
+existing: exempt
+enforced-by:
+  - review
+principles:
+  - P0009
+  - P0015
+explanation: |
+  One pull request carries all of it. A generated file is generated again, not
+  edited by hand.
+rationale: |
+  A part that lags behind tells the next reader something false. Nobody comes
+  back to correct it, because nobody knows that it is behind.
+examples: |
+  A change that renames a field in the code and in the tests, but leaves the old
+  name in the schema and on the page that describes the field, breaks the rule.

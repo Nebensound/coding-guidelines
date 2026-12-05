@@ -1,0 +1,20 @@
+name: design-agreed-first
+statement: We agree on a written design before we change the architecture, add a module or a database schema, or make a [breaking change][D0005].
+level: required
+status: active
+addressee: change
+existing: exempt
+enforced-by:
+  - review
+principles:
+  - P0002
+  - P0009
+explanation: |
+  The design is short. It says what is built, what is left out and how it fits
+  with what exists. We agree on it with whoever decides for the repository
+  before the work starts. A change that stays inside the design a module already
+  has needs no new one.
+rationale: |
+  A design that first shows up in the diff is discussed in review, when changing
+  it means doing the work again. Before the work starts, the same discussion
+  changes a few paragraphs.

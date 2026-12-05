@@ -1,0 +1,23 @@
+name: ask-when-intent-unclear
+statement: We ask when the intent of the [problem domain][D0001] is unclear instead of guessing it.
+level: required
+status: active
+addressee: change
+existing: exempt
+enforced-by:
+  - review
+principles:
+  - P0001
+  - P0015
+explanation: |
+  Guessing includes working out the intent from the tests or from the code: a
+  test shows what the code did when the test was written, not what was meant. We
+  ask whoever decides for the product, and the answer goes into the
+  specification ([P0015]), where the next reader finds it.
+rationale: |
+  A guess that looks plausible is built, tested and shipped before anybody
+  notices that it was a guess. By then other code relies on it.
+examples: |
+  A test expects a rounded amount. Whether the rounding is intended, or a fault
+  that the test wrote down, is a question for the person who knows the
+  [problem domain][D0001].
