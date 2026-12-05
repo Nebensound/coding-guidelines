@@ -10,8 +10,9 @@ principles:
   - P0009
   - P0015
 explanation: |
-  One pull request carries all of it. A generated file is generated again, not
-  edited by hand.
+  The parts agree when the change is merged; none of them follows later.
+  Generated files count as well: each one matches the source it is generated
+  from.
 rationale: |
   A part that lags behind tells the next reader something false. Nobody comes
   back to correct it, because nobody knows that it is behind.

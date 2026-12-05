@@ -185,8 +185,9 @@ We finish a change only when its code, tests, documentation, configuration, sche
 
 #### Explanation
 
-One pull request carries all of it. A generated file is generated again, not
-edited by hand.
+The parts agree when the change is merged; none of them follows later.
+Generated files count as well: each one matches the source it is generated
+from.
 
 #### Rationale
 
