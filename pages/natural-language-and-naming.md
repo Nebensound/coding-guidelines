@@ -230,7 +230,7 @@ to the program.
 
 We write for the people who read a text. Each repository names its readers and
 the [grammatical person](items/D0014.md) it writes in, and the other rules follow from
-that. Most of them adopt a hint of the booklet
+that. Several of them adopt a hint of the booklet
 [How to write clearly](https://doi.org/10.2782/54318). Its hints 1, 5, 6, 7
 and 10 are not rules here, because two people could not agree whether a text
 meets them; we recommend them as further reading.
@@ -246,7 +246,6 @@ We state in a repository's contribution rules who its documentation is written f
 - `existing`: `on-touch`
 - `enforced-by`: `review`
 - `principles`: [P0014 (made-for-people)](items/P0014.md), [P0008 (explicit-and-defaults)](items/P0008.md)
-- `standards`: [How to write clearly](https://doi.org/10.2782/54318), Hint 2\: Focus on the reader — be direct and interesting, version 2012 edition, ISBN 978-92-79-23855-0
 
 #### Explanation
 
@@ -254,14 +253,10 @@ The contribution rules are the file that tells a contributor how to work in
 the repository, such as `CONTRIBUTING.md` or `AGENTS.md`. There we name the
 readers and what they already know, for instance "people who plan pipe
 systems every day" or "developers who call the library". The other rules on
-how we write follow from it: which terms need an explanation ([R0031 (technical-term-explained)](items/R0031.md)) and
-which abbreviations need writing out ([R0030 (abbreviation-written-out)](items/R0030.md)).
-
-We trust the booklet "How to write clearly": the European Commission's
-Directorate-General for Translation wrote it for the daily work of its own
-staff, who use it in each of the Union's official
-[natural languages](items/D0012.md), and it says what we would otherwise write
-ourselves.
+how we write follow from that statement: which terms need an explanation
+([R0031 (technical-term-explained)](items/R0031.md)) and which abbreviations need writing out ([R0030 (abbreviation-written-out)](items/R0030.md)). Hint 2 of the
+booklet [How to write clearly](https://doi.org/10.2782/54318) explains why
+the readers come first; we recommend it as further reading.
 
 #### Rationale
 

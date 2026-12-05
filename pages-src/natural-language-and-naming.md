@@ -35,7 +35,7 @@ chose, and we keep the text where we can translate it.
 
 We write for the people who read a text. Each repository names its readers and
 the [grammatical person][D0014] it writes in, and the other rules follow from
-that. Most of them adopt a hint of the booklet
+that. Several of them adopt a hint of the booklet
 [How to write clearly](https://doi.org/10.2782/54318). Its hints 1, 5, 6, 7
 and 10 are not rules here, because two people could not agree whether a text
 meets them; we recommend them as further reading.
