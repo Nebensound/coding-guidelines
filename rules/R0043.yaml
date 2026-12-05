@@ -1,0 +1,37 @@
+name: no-history-in-comments
+statement: "We write no comment about how the code came to be: what it was before, what was changed, or which change, issue or conversation led to it."
+level: required
+status: active
+addressee: change
+except: |
+  A marker for unfinished work, which points to its issue.
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0014
+  - P0009
+explanation: |
+  The history of the code is in the commit message and the pull request, where
+  it stays with the change it belongs to. A comment describes the code as it
+  is. The rule covers what an assistant writes about the change it just made,
+  too. A marker for unfinished work is not history: it says what is still to
+  do.
+rationale: |
+  A comment about a change is true on the day of the change and noise from then
+  on. The reader of the code cannot see the code it compares with.
+examples: |
+  This follows the rule:
+
+  ```rust
+  // The slowest supplier API takes up to 45 seconds to answer.
+  const TIMEOUT: Duration = Duration::from_secs(60);
+  ```
+
+  This breaks it:
+
+  ```rust
+  // Raised from 30 to 60 seconds: the slowest supplier API takes up to 45
+  // seconds to answer.
+  const TIMEOUT: Duration = Duration::from_secs(60);
+  ```

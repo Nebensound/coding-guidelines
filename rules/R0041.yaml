@@ -1,0 +1,38 @@
+name: public-item-documented
+statement: We give every item that code outside its module can use a [documentation comment][D0015].
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0014
+  - P0015
+explanation: |
+  What code outside its module can use is what the
+  [programming language][D0013] makes visible there: a public item in Rust, an
+  exported one in TypeScript, a name without a leading underscore in Python. The
+  [documentation comment][D0015] describes the item to those who use it. Its
+  form, and the check that finds a missing one, belong to the page of each
+  [programming language][D0013].
+rationale: |
+  Somebody who uses an item reads its documentation, not its body. Without it,
+  they guess from the name.
+examples: |
+  This follows the rule:
+
+  ```rust
+  /// Returns the day the order is delivered, or `None` until it is scheduled.
+  pub fn due_date(&self) -> Option<NaiveDate> {
+      self.due_date
+  }
+  ```
+
+  This breaks it:
+
+  ```rust
+  pub fn due_date(&self) -> Option<NaiveDate> {
+      self.due_date
+  }
+  ```

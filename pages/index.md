@@ -21,3 +21,5 @@ These rules apply whatever the [programming language](items/D0013.md).
   read before it to when it is finished.
 - [Natural language and naming](natural-language-and-naming.md): which
   [natural language](items/D0012.md) we write in, how we write, and how we name things.
+- [Comments in code](comments-in-code.md): what a comment in code says and what
+  it leaves out.
