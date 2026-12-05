@@ -69,9 +69,9 @@ repositories.
 
 In some areas another [programming language](items/D0013.md) is the established choice:
 a web front end, firmware, the database, the glue of a continuous integration
-(CI) job, and fields whose libraries exist only for Python. Any other choice is
-a [deviation from a rule](items/D0008.md), and the last rule says which reasons count
-for it.
+(CI) job, and fields whose libraries exist only for Python. Any other choice,
+in these areas as well, is a [deviation from a rule](items/D0008.md), and the last rule
+says which reasons count for it.
 
 ### R0046 (typescript-for-web-front-ends)
 
@@ -81,7 +81,8 @@ We may write a web front end in TypeScript or JavaScript, with HTML and CSS.
 - `status`: `active`
 - `addressee`: `change`
 - `repositories`: `own`
-- `applies-when`: A change starts a new [component](items/D0016.md) that runs in a browser.
+- `applies-when`: A change starts a new [component](items/D0016.md) that runs in a browser and is written
+  in TypeScript or JavaScript.
 - `overrides`: [R0045 (rust-for-new-components)](items/R0045.md)
 - `existing`: `exempt`
 - `enforced-by`: `review`
@@ -106,7 +107,8 @@ We may write code for target hardware in C or C++ with PlatformIO, or as a confi
 - `status`: `active`
 - `addressee`: `change`
 - `repositories`: `own`
-- `applies-when`: A change starts a new [component](items/D0016.md) that runs on a microcontroller.
+- `applies-when`: A change starts a new [component](items/D0016.md) that runs on a microcontroller and is
+  written in C or C++ with PlatformIO or as a configuration of ESPHome.
 - `overrides`: [R0045 (rust-for-new-components)](items/R0045.md)
 - `existing`: `exempt`
 - `enforced-by`: `review`
@@ -181,9 +183,9 @@ We may write a [component](items/D0016.md) in Python.
 - `status`: `active`
 - `addressee`: `change`
 - `repositories`: `own`
-- `applies-when`: The libraries that the [problem domain](items/D0001.md) of a new [component](items/D0016.md)
-  needs exist only for Python, and using them from Rust would cost more than it
-  gains.
+- `applies-when`: A change starts a new [component](items/D0016.md) in Python, the libraries that its
+  [problem domain](items/D0001.md) needs exist only for Python, and using them from Rust
+  would cost more than it gains.
 - `overrides`: [R0045 (rust-for-new-components)](items/R0045.md)
 - `existing`: `exempt`
 - `enforced-by`: `review`
@@ -191,9 +193,9 @@ We may write a [component](items/D0016.md) in Python.
 
 #### Explanation
 
-The condition has two parts, and both have to hold. Familiarity with Python,
-or code that exists already, does not meet it; [R0051 (reasons-for-another-programming-language)](items/R0051.md) says so for every other
-choice too.
+The condition names two things about the libraries, and both have to hold.
+Familiarity with Python, or code that exists already, does not meet it;
+[R0051 (reasons-for-another-programming-language)](items/R0051.md) says so for every other choice too.
 
 #### Rationale
 

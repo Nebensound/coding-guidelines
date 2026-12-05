@@ -6,9 +6,9 @@ addressee: change
 repositories:
   - own
 applies-when: |
-  The libraries that the [problem domain][D0001] of a new [component][D0016]
-  needs exist only for Python, and using them from Rust would cost more than it
-  gains.
+  A change starts a new [component][D0016] in Python, the libraries that its
+  [problem domain][D0001] needs exist only for Python, and using them from Rust
+  would cost more than it gains.
 overrides:
   - R0045
 existing: exempt
@@ -18,9 +18,9 @@ principles:
   - P0011
   - P0010
 explanation: |
-  The condition has two parts, and both have to hold. Familiarity with Python,
-  or code that exists already, does not meet it; [R0051] says so for every other
-  choice too.
+  The condition names two things about the libraries, and both have to hold.
+  Familiarity with Python, or code that exists already, does not meet it;
+  [R0051] says so for every other choice too.
 rationale: |
   Some fields have their libraries in Python alone. Writing them again would
   cost more than the [component][D0016] is worth.
