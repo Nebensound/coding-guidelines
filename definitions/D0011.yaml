@@ -1,0 +1,8 @@
+name: user-facing-text
+term: user-facing text
+status: active
+meaning: |
+  Text that a product shows or sends to the people who use it, such as labels,
+  messages, help texts, e-mails and the documents it produces. Text for the
+  people who build or operate the product, such as comments, logs and technical
+  error messages, is not user-facing text.

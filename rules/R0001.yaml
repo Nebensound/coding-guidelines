@@ -1,0 +1,30 @@
+name: english-names-in-code
+statement: We write identifiers in code and the names of source files, API fields, database fields, environment variables, routes and CSS classes in English.
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0014
+explanation: |
+  A name that is not in English yet stays until its code is touched anyway.
+  Until then, a comment beside it says in English what it means, so that
+  everybody can work with it. Adding that comment changes nothing the code
+  does.
+rationale: |
+  Code is read by people and tools that do not share a second
+  [natural language][D0012], so a name that is not in English is lost on some of
+  its readers. Names in one [natural language][D0012] can be searched, compared
+  and shared across repositories.
+examples: |
+  - `delivery_date` follows the rule.
+  - `liefertermin`, the German name for the same field, breaks it.
+
+  Until its code is touched anyway, the German name keeps an English comment
+  beside it:
+
+  ```rust
+  let liefertermin = order.due_date(); // delivery date
+  ```

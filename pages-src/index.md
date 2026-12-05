@@ -10,3 +10,10 @@ Every topic's rules rest on these pages.
 - [Principles](principles.md): what the rules are built on.
 - [Definitions](definitions.md): the terms the principles and the rules use.
 - [Adopted standards](standards.md): the external standards the rules adopt.
+
+## General rules
+
+These rules apply whatever the [programming language][D0013].
+
+- [Natural language and naming](natural-language-and-naming.md): which
+  [natural language][D0012] we write in, and how we name things.

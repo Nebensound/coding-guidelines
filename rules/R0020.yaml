@@ -1,0 +1,21 @@
+name: database-names
+statement: We write the names of database tables and columns in lowercase with underscores.
+level: required
+status: active
+addressee: change
+except: |
+  A database whose schema another product sets.
+existing: exempt
+enforced-by:
+  - review
+principles:
+  - P0014
+  - P0004
+explanation: |
+  A name is lowercase words joined by underscores, without quoting.
+rationale: |
+  Several databases fold unquoted names to one case. A name in mixed case then
+  works only in quotes, and it breaks wherever someone forgets them.
+examples: |
+  - `delivery_note.created_at` follows the rule.
+  - `"DeliveryNote"."createdAt"` breaks it.

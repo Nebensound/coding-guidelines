@@ -1,0 +1,19 @@
+name: one-name-per-term
+statement: We use exactly one name for each term of the [problem domain][D0001].
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0014
+  - P0004
+explanation: |
+  The name is the same in code, data, interfaces and documentation.
+rationale: |
+  A second name makes readers look for a difference that does not exist. A
+  search for one of the names finds only half of the places.
+examples: |
+  `customer` in the code and `client` in the API for the same thing break the
+  rule. We pick one of them, say `customer`, and use it everywhere.

@@ -1,0 +1,17 @@
+name: english-commits-and-issues
+statement: We write commit messages, pull requests and issues in English.
+level: required
+status: active
+addressee: change
+existing: exempt
+enforced-by:
+  - review
+principles:
+  - P0014
+explanation: |
+  This covers the title and the text of a commit, a pull request and an issue,
+  and the comments on them. What was written before the rule stays as it is:
+  history that others already rely on does not change ([P0009]).
+rationale: |
+  The history of a repository is read by the same people as its code. A search
+  through it finds only what is written in one [natural language][D0012].

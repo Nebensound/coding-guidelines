@@ -1,0 +1,19 @@
+name: one-term-per-name
+statement: We use a name for only one term of the [problem domain][D0001].
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0014
+explanation: |
+  This is the other direction of [R0007]. When one name has come to stand for
+  two things, one of them gets a name of its own.
+rationale: |
+  One name for two things hides a difference that does exist. A reader who
+  knows one of the meanings reads the other one wrong.
+examples: |
+  `account` for both a login and a customer's balance breaks the rule. We call
+  the login `login` and keep `account` for the balance.

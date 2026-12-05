@@ -1,0 +1,21 @@
+name: english-technical-output
+statement: We write logs, technical error messages, schemas and configuration in English.
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0014
+explanation: |
+  This is text that a program writes or reads for the people who build or
+  operate the product. [User-facing text][D0011] is not meant; [R0003] covers
+  it.
+
+  We bring an existing text of this kind in line when we touch its code anyway,
+  because a changed log line or message can break whatever reads it.
+rationale: |
+  An operator who searches the logs, and a tool that reads them, find only what
+  is written in one [natural language][D0012]. A log line in German slips past
+  both.

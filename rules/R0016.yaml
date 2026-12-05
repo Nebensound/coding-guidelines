@@ -1,0 +1,20 @@
+name: convention-of-the-programming-language
+statement: We follow the established naming convention of each [programming language][D0013] and format.
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0010
+explanation: |
+  Letter case, separators and the form of file names inside a
+  [programming language][D0013] or a format follow what its maintainers publish.
+  The page of each [programming language][D0013] and format names that document
+  and the linter that checks it. Where no established convention exists, the
+  rules [R0017] to [R0021] set ours.
+rationale: |
+  A convention of our own, where one already exists, makes our code look foreign
+  to everybody who knows the [programming language][D0013]. Its tools expect
+  the established form too.

@@ -1,0 +1,20 @@
+name: english-comments-and-documentation
+statement: We write comments and documentation in English.
+level: required
+status: active
+addressee: change
+existing: required
+enforced-by:
+  - review
+principles:
+  - P0014
+explanation: |
+  This covers comments in code, documentation comments and the documentation of
+  the repository.
+
+  The rule binds what exists. A repository that takes up the guidelines
+  translates its comments and its documentation, and nothing the code does
+  changes by that.
+rationale: |
+  Text in two [natural languages][D0012] cannot be searched or read in one pass.
+  The next reader may not speak the second one at all.
