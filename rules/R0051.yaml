@@ -1,0 +1,23 @@
+name: reasons-for-another-programming-language
+statement: We give as the reason for any other [programming language][D0013] only the target platform, the libraries that exist, what operation needs, or a constraint of integration.
+level: required
+status: active
+addressee: change
+repositories:
+  - own
+applies-when: |
+  A change starts a new [component][D0016] in a [programming language][D0013]
+  that none of these rules names for it.
+existing: exempt
+enforced-by:
+  - review
+principles:
+  - P0011
+explanation: |
+  A choice that no rule here names is a [deviation from a rule][D0008], and
+  this rule says which reasons it may give. Habit, code from somebody else that
+  exists already, and personal preference are not reasons.
+rationale: |
+  A reason that comes from the target can be checked by somebody else; a
+  preference cannot. It also brings a toolchain that everybody after us has to
+  keep.

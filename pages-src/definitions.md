@@ -27,6 +27,12 @@ shipping.
 
 <!-- item: D0006 -->
 
+## Parts of a product
+
+The parts a product is built from.
+
+<!-- item: D0016 -->
+
 ## Exceptions
 
 The two things we can set aside on purpose: a tool's finding and a rule.

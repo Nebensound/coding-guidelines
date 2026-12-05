@@ -1,0 +1,22 @@
+name: sql-for-databases
+statement: We may write database schemas, queries and migrations in SQL.
+level: permitted
+status: active
+addressee: change
+repositories:
+  - own
+applies-when: |
+  The code is a database schema, a query or a migration.
+existing: exempt
+enforced-by:
+  - review
+principles:
+  - P0011
+  - P0010
+explanation: |
+  SQL is what the database runs. The [component][D0016] that uses the database
+  is written in its own [programming language][D0013].
+rationale: |
+  A schema or a migration in the database's own form can be read, checked and
+  run by the tools of the database. Everybody who works with the database can
+  read it.

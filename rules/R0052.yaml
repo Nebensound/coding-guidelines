@@ -1,0 +1,19 @@
+name: several-programming-languages-in-a-repository
+statement: We may keep [components][D0016] in different [programming languages][D0013] in one repository.
+level: permitted
+status: active
+addressee: repository
+repositories:
+  - own
+existing: exempt
+enforced-by:
+  - review
+principles:
+  - P0011
+explanation: |
+  A product with a server in Rust and a front end in TypeScript can live in one
+  repository. Each [component][D0016] follows the rules of its own
+  [programming language][D0013].
+rationale: |
+  What belongs together stays together. [R0045] is about components, not
+  repositories.

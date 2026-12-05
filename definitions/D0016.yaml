@@ -1,0 +1,6 @@
+name: component
+term: component
+status: active
+meaning: |
+  A part of a product that is built and shipped by itself, such as a service, a
+  library, a command-line tool, a web front end or the firmware of a device.

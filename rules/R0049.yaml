@@ -1,0 +1,22 @@
+name: shell-for-ci-glue
+statement: We may write the glue between the steps of a CI job in shell.
+level: permitted
+status: active
+addressee: change
+repositories:
+  - own
+applies-when: |
+  The code only joins the steps of a CI job and holds no logic of its own.
+existing: exempt
+enforced-by:
+  - review
+principles:
+  - P0011
+explanation: |
+  In a continuous integration (CI) job, glue calls one program after another and
+  passes on what they return. As soon as a script decides something, the
+  condition no longer holds: the logic is then a program of its own, and
+  [R0045] applies to it.
+rationale: |
+  A CI job is a list of commands, and a line of shell is its natural form. Logic
+  in shell is neither typed nor tested.
