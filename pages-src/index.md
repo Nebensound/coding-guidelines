@@ -19,6 +19,8 @@ These rules apply whatever the [programming language][D0013].
   read before it to when it is finished.
 - [Architecture and dependencies](architecture-and-dependencies.md): how we
   cut code into parts, and what we ask of a [dependency][D0017].
+- [Type safety and domain modelling](type-safety-and-domain-modelling.md): how
+  types carry what a value means.
 - [Choosing a programming language](choosing-a-programming-language.md): in
   which [programming language][D0013] we write a new [component][D0016].
 - [Natural language and naming](natural-language-and-naming.md): which

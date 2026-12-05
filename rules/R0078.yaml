@@ -1,0 +1,18 @@
+name: type-suppression-only-at-untyped-boundary
+statement: We [suppress][D0007] a finding of the type checker only for a value from outside code without types that we validate at run time.
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0006
+explanation: |
+  In our own code we fix what the type checker finds instead of
+  [suppressing][D0007] it. A library without types is the one case where the
+  checker cannot be satisfied, and there the value is checked when the program
+  runs.
+rationale: |
+  A [suppression][D0007] in our own code hides a fault that the checker found.
+  It stays when the code around it changes, and it hides the next fault too.

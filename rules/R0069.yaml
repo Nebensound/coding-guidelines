@@ -1,0 +1,34 @@
+name: exhaustive-match
+statement: We match an enumeration without a branch that catches every other value.
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0006
+explanation: |
+  A branch that catches every other value is, in Rust, `_` or a bare name in a
+  `match`. Several variants listed in one branch follow the rule.
+rationale: |
+  With no such branch, a new variant is an error at every place that has to
+  decide about it. With one, it silently takes the default.
+examples: |
+  This follows the rule:
+
+  ```rust
+  match status {
+      Status::Open | Status::Paid => true,
+      Status::Cancelled => false,
+  }
+  ```
+
+  This breaks it:
+
+  ```rust
+  match status {
+      Status::Open | Status::Paid => true,
+      _ => false,
+  }
+  ```

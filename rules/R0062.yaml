@@ -1,0 +1,21 @@
+name: separate-types-for-identifiers
+statement: We give identifiers that mean different things separate types, even where they are stored alike.
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0006
+  - P0014
+explanation: |
+  An invoice id, a payment id and an invoice number may all be integers or
+  strings where they are stored. In the code they are three types.
+rationale: |
+  Two identifiers of the same bare type can be swapped without any error. Only
+  separate types make the compiler refuse one in the place of the other.
+examples: |
+  - `fn settle(invoice: InvoiceId, payment: PaymentId)` follows the rule.
+  - `fn settle(invoice: i64, payment: i64)` breaks it: `settle(payment, invoice)`
+    compiles.

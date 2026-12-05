@@ -1,0 +1,20 @@
+name: finite-sets-as-enumerations
+statement: We model a finite set of values as an enumeration, not as a boolean, a number code or a string.
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0006
+  - P0014
+explanation: |
+  This includes a set of two values. A boolean says nothing at the place where it
+  is passed: neither what `true` means nor what `false` means.
+rationale: |
+  A number code or a string can hold values that are not in the set. An
+  enumeration names each value, and the compiler knows all of them.
+examples: |
+  - `sync(SyncScope::AllInvoices)` follows the rule.
+  - `sync(true)` breaks it.

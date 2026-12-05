@@ -1,0 +1,28 @@
+name: money-exact-with-currency
+statement: We hold an amount of money as an exact decimal number together with its currency.
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0006
+explanation: |
+  Exact means that 0.10 is held as 0.10, which a floating-point number cannot
+  do. The currency is part of the same value as the amount.
+rationale: |
+  The rounding errors of floating-point numbers add up over the lines of an
+  invoice. An amount without its currency is a number, not money, and gets added
+  to an amount in another currency.
+examples: |
+  This follows the rule:
+
+  ```rust
+  struct Money {
+      amount: Decimal,
+      currency: Currency,
+  }
+  ```
+
+  `let price: f64 = 19.99;` breaks it.
