@@ -15,8 +15,8 @@ principles:
 explanation: |
   In a continuous integration (CI) job, glue calls one program after another and
   passes on what they return. As soon as a script decides something, the
-  condition no longer holds: the logic is then a program of its own, and
-  [R0045] applies to it.
+  condition no longer holds, and this rule does not permit it. Logic that
+  becomes a new [component][D0016] falls under [R0045].
 rationale: |
   A CI job is a list of commands, and a line of shell is its natural form. Logic
   in shell is neither typed nor tested.
