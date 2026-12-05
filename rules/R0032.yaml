@@ -1,0 +1,34 @@
+name: no-idioms
+statement: We use no idioms, slang or culture-specific references.
+level: recommended
+status: active
+addressee: change
+applies-when: |
+  The text is in English.
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0014
+standards:
+  - title: Write for a global audience
+    url: https://developers.google.com/style/translation
+    accessed: 2026-12-05
+explanation: |
+  English is read by many people whose first [natural language][D0012] is
+  another one. An idiom, a joke or a reference to one country's culture is what
+  they understand last. False friends need the same care: words that look like
+  a word of the reader's own [natural language][D0012] and mean something else,
+  such as "eventually" and the German "eventuell". Hint 9 of the booklet
+  [How to write clearly](https://doi.org/10.2782/54318) lists some of them.
+
+  We trust Google's page "Write for a global audience": Google writes
+  documentation for developers all over the world and wrote the page for that
+  work, its style guide is widely used and watched, and the page says what we
+  would otherwise write ourselves.
+rationale: |
+  A reader who does not know an idiom reads it word for word and gets it wrong.
+  A translation tool makes the same mistake.
+examples: |
+  - "Out of the box" and "a ballpark figure" break the rule.
+  - "Without any setup" and "a rough estimate" say the same and follow it.

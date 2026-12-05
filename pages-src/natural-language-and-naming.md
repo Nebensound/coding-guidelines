@@ -1,7 +1,7 @@
 # Natural language and naming
 
 Which [natural language][D0012] we write code, technical text and
-[user-facing text][D0011] in, and how we name things.
+[user-facing text][D0011] in, how we write, and how we name things.
 
 ## The natural language of code and technical text
 
@@ -30,6 +30,33 @@ chose, and we keep the text where we can translate it.
 <!-- item: R0005 -->
 
 <!-- item: R0006 -->
+
+## How we write
+
+We write for the people who read a text. Each repository names its readers and
+the [grammatical person][D0014] it writes in, and the other rules follow from
+that. Most of them adopt a hint of the booklet
+[How to write clearly](https://doi.org/10.2782/54318). Its hints 1, 5, 6, 7
+and 10 are not rules here, because two people could not agree whether a text
+meets them; we recommend them as further reading.
+
+<!-- item: R0024 -->
+
+<!-- item: R0025 -->
+
+<!-- item: R0026 -->
+
+<!-- item: R0027 -->
+
+<!-- item: R0028 -->
+
+<!-- item: R0029 -->
+
+<!-- item: R0030 -->
+
+<!-- item: R0031 -->
+
+<!-- item: R0032 -->
 
 ## What a name says
 

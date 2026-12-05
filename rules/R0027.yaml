@@ -1,0 +1,28 @@
+name: summary-first
+statement: We start a document with a summary of what it says.
+level: recommended
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0014
+standards:
+  - title: How to write clearly
+    url: https://doi.org/10.2782/54318
+    part: "Hint 3: Get your document into shape"
+    version: 2012 edition, ISBN 978-92-79-23855-0
+explanation: |
+  The first paragraph after the title says what the document is about and what
+  the reader gets from it. A reader who stops there has the main point. A
+  document of a few lines is its own summary.
+
+  We trust the booklet "How to write clearly": the European Commission's
+  Directorate-General for Translation wrote it for the daily work of its own
+  staff, who use it in each of the Union's official
+  [natural languages][D0012], and it says what we would otherwise write
+  ourselves.
+rationale: |
+  The beginning is the part most readers read, and for many the only one. A
+  main point that comes last reaches few of them.

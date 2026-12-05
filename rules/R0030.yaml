@@ -1,0 +1,36 @@
+name: abbreviation-written-out
+statement: We write out an abbreviation where a document first uses it, with the abbreviation in brackets after it.
+level: required
+status: active
+addressee: change
+except: |
+  An abbreviation that the readers the repository names know, such as HTTP for
+  developers.
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0014
+standards:
+  - title: How to write clearly
+    url: https://doi.org/10.2782/54318
+    part: 'Hint 9: Beware of false friends, jargon and abbreviations, section "Take care with abbreviations"'
+    version: 2012 edition, ISBN 978-92-79-23855-0
+explanation: |
+  The long form comes first, then the abbreviation in brackets, then the
+  abbreviation alone. The exception follows from [R0024]: what the named
+  readers know needs no writing out, and writing it out would slow them down.
+  An abbreviation that a document uses only once or twice is better left out.
+
+  We trust the booklet "How to write clearly": the European Commission's
+  Directorate-General for Translation wrote it for the daily work of its own
+  staff, who use it in each of the Union's official
+  [natural languages][D0012], and it says what we would otherwise write
+  ourselves.
+rationale: |
+  An abbreviation that the reader does not know stops the reading. The reader
+  has to look it up or guess, and may guess wrong.
+examples: |
+  - "Trusted Publishing (TP)" at its first use, and "TP" after that, follow the
+    rule.
+  - HTTP in a text for developers needs no long form.

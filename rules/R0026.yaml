@@ -1,0 +1,21 @@
+name: grammatical-person-kept
+statement: We write a repository's documentation in the [grammatical person][D0014] the repository states.
+level: required
+status: active
+addressee: change
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0014
+explanation: |
+  This applies to the documentation of the repository, not to quotations and
+  not to text that a tool generates.
+rationale: |
+  A sentence in another [grammatical person][D0014] breaks the voice of the
+  text. The reader stops to work out who speaks and whom the sentence means.
+examples: |
+  In a repository that writes as "we":
+
+  - "We run the check before every push." follows the rule.
+  - "You run the check before every push." breaks it.

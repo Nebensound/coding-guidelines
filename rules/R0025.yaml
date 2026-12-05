@@ -1,0 +1,21 @@
+name: grammatical-person-stated
+statement: We state in a repository's contribution rules the [grammatical person][D0014] its documentation is written in.
+level: required
+status: active
+addressee: repository
+repositories:
+  - own
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0014
+  - P0008
+explanation: |
+  The repository chooses; the guidelines do not. These guidelines speak as
+  "we", a manual may address its reader as "you", and a specification may name
+  neither.
+rationale: |
+  A text that switches between [grammatical persons][D0014] reads as if several
+  people wrote it who did not agree. Without a stated choice, every contributor
+  picks one of their own.

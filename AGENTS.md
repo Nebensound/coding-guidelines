@@ -23,6 +23,11 @@ in force like a change in any other repository.
 
 This applies to every change, whoever makes it.
 
+- Write for the readers of the guidelines: the people and agents who write code
+  in the organization's repositories and review it. Write in the first person
+  plural ("we"), the [grammatical person](pages/items/D0014.md) of the
+  guidelines.
+
 - Split a sentence that holds two requirements, which can be followed or
   violated separately, into two rules. Decide between rule and principle as
   described in [Kinds of content](README.md#kinds-of-content).

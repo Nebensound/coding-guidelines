@@ -3,7 +3,7 @@
 # Natural language and naming
 
 Which [natural language](items/D0012.md) we write code, technical text and
-[user-facing text](items/D0011.md) in, and how we name things.
+[user-facing text](items/D0011.md) in, how we write, and how we name things.
 
 ## The natural language of code and technical text
 
@@ -225,6 +225,299 @@ for good needs no layer.
 Text scattered through the code cannot be translated, reviewed or kept
 consistent without touching the logic. Every translation then means a change
 to the program.
+
+## How we write
+
+We write for the people who read a text. Each repository names its readers and
+the [grammatical person](items/D0014.md) it writes in, and the other rules follow from
+that. Most of them adopt a hint of the booklet
+[How to write clearly](https://doi.org/10.2782/54318). Its hints 1, 5, 6, 7
+and 10 are not rules here, because two people could not agree whether a text
+meets them; we recommend them as further reading.
+
+### R0024 (readers-stated)
+
+We state in a repository's contribution rules who its documentation is written for.
+
+- `level`: `required`
+- `status`: `active`
+- `addressee`: `repository`
+- `repositories`: `own`
+- `existing`: `on-touch`
+- `enforced-by`: `review`
+- `principles`: [P0014 (made-for-people)](items/P0014.md), [P0008 (explicit-and-defaults)](items/P0008.md)
+- `standards`: [How to write clearly](https://doi.org/10.2782/54318), Hint 2\: Focus on the reader — be direct and interesting, version 2012 edition, ISBN 978-92-79-23855-0
+
+#### Explanation
+
+The contribution rules are the file that tells a contributor how to work in
+the repository, such as `CONTRIBUTING.md` or `AGENTS.md`. There we name the
+readers and what they already know, for instance "people who plan pipe
+systems every day" or "developers who call the library". The other rules on
+how we write follow from it: which terms need an explanation ([R0031 (technical-term-explained)](items/R0031.md)) and
+which abbreviations need writing out ([R0030 (abbreviation-written-out)](items/R0030.md)).
+
+We trust the booklet "How to write clearly": the European Commission's
+Directorate-General for Translation wrote it for the daily work of its own
+staff, who use it in each of the Union's official
+[natural languages](items/D0012.md), and it says what we would otherwise write
+ourselves.
+
+#### Rationale
+
+A writer who does not know the readers explains too much or too little.
+Readers who know the field wade through what they know, and the others get
+lost.
+
+### R0025 (grammatical-person-stated)
+
+We state in a repository's contribution rules the [grammatical person](items/D0014.md) its documentation is written in.
+
+- `level`: `required`
+- `status`: `active`
+- `addressee`: `repository`
+- `repositories`: `own`
+- `existing`: `on-touch`
+- `enforced-by`: `review`
+- `principles`: [P0014 (made-for-people)](items/P0014.md), [P0008 (explicit-and-defaults)](items/P0008.md)
+
+#### Explanation
+
+The repository chooses; the guidelines do not. These guidelines speak as
+"we", a manual may address its reader as "you", and a specification may name
+neither.
+
+#### Rationale
+
+A text that switches between [grammatical persons](items/D0014.md) reads as if several
+people wrote it who did not agree. Without a stated choice, every contributor
+picks one of their own.
+
+### R0026 (grammatical-person-kept)
+
+We write a repository's documentation in the [grammatical person](items/D0014.md) the repository states.
+
+- `level`: `required`
+- `status`: `active`
+- `addressee`: `change`
+- `existing`: `on-touch`
+- `enforced-by`: `review`
+- `principles`: [P0014 (made-for-people)](items/P0014.md)
+
+#### Explanation
+
+This applies to the documentation of the repository, not to quotations and
+not to text that a tool generates.
+
+#### Rationale
+
+A sentence in another [grammatical person](items/D0014.md) breaks the voice of the
+text. The reader stops to work out who speaks and whom the sentence means.
+
+#### Examples
+
+In a repository that writes as "we":
+
+- "We run the check before every push." follows the rule.
+- "You run the check before every push." breaks it.
+
+### R0027 (summary-first)
+
+We start a document with a summary of what it says.
+
+- `level`: `recommended`
+- `status`: `active`
+- `addressee`: `change`
+- `existing`: `on-touch`
+- `enforced-by`: `review`
+- `principles`: [P0014 (made-for-people)](items/P0014.md)
+- `standards`: [How to write clearly](https://doi.org/10.2782/54318), Hint 3\: Get your document into shape, version 2012 edition, ISBN 978-92-79-23855-0
+
+#### Explanation
+
+The first paragraph after the title says what the document is about and what
+the reader gets from it. A reader who stops there has the main point. A
+document of a few lines is its own summary.
+
+We trust the booklet "How to write clearly": the European Commission's
+Directorate-General for Translation wrote it for the daily work of its own
+staff, who use it in each of the Union's official
+[natural languages](items/D0012.md), and it says what we would otherwise write
+ourselves.
+
+#### Rationale
+
+The beginning is the part most readers read, and for many the only one. A
+main point that comes last reaches few of them.
+
+### R0028 (average-sentence-length)
+
+We keep the sentences of a document at 20 words or fewer on average.
+
+- `level`: `recommended`
+- `status`: `active`
+- `addressee`: `change`
+- `existing`: `on-touch`
+- `enforced-by`: `review`
+- `principles`: [P0014 (made-for-people)](items/P0014.md)
+- `standards`: [How to write clearly](https://doi.org/10.2782/54318), Hint 4\: KISS\: Keep It Short and Simple, version 2012 edition, ISBN 978-92-79-23855-0
+
+#### Explanation
+
+The figure is a guide, not a limit for every sentence: long and short
+sentences alternate. We count the sentences of running text, not code, tables
+or lists of names. The figure comes from the booklet and is the same in its
+English and its German edition.
+
+We trust the booklet "How to write clearly": the European Commission's
+Directorate-General for Translation wrote it for the daily work of its own
+staff, who use it in each of the Union's official
+[natural languages](items/D0012.md), and it says what we would otherwise write
+ourselves.
+
+#### Rationale
+
+A reader has to hold a sentence in mind until it ends. A reader in a second
+[natural language](items/D0012.md) runs out of room sooner.
+
+### R0029 (active-voice)
+
+We write in the active voice.
+
+- `level`: `recommended`
+- `status`: `active`
+- `addressee`: `change`
+- `existing`: `on-touch`
+- `enforced-by`: `review`
+- `principles`: [P0014 (made-for-people)](items/P0014.md)
+- `standards`: [How to write clearly](https://doi.org/10.2782/54318), Hint 8\: Prefer active verbs to passive — and name the agent, version 2012 edition, ISBN 978-92-79-23855-0
+
+#### Explanation
+
+The active voice names who acts. The passive is fine where it is obvious who
+acts, or where nobody knows, as the booklet says.
+
+We trust the booklet "How to write clearly": the European Commission's
+Directorate-General for Translation wrote it for the daily work of its own
+staff, who use it in each of the Union's official
+[natural languages](items/D0012.md), and it says what we would otherwise write
+ourselves.
+
+#### Rationale
+
+A sentence in the passive often leaves out who acts, and the reader has to
+guess who does what. In an instruction, that guess decides whether anybody
+does it.
+
+#### Examples
+
+- "The check reads the file." follows the rule.
+- "The file is read." breaks it: it does not say what reads the file.
+
+### R0030 (abbreviation-written-out)
+
+We write out an abbreviation where a document first uses it, with the abbreviation in brackets after it.
+
+- `level`: `required`
+- `status`: `active`
+- `addressee`: `change`
+- `except`: An abbreviation that the readers the repository names know, such as HTTP for
+  developers.
+- `existing`: `on-touch`
+- `enforced-by`: `review`
+- `principles`: [P0014 (made-for-people)](items/P0014.md)
+- `standards`: [How to write clearly](https://doi.org/10.2782/54318), Hint 9\: Beware of false friends, jargon and abbreviations, section "Take care with abbreviations", version 2012 edition, ISBN 978-92-79-23855-0
+
+#### Explanation
+
+The long form comes first, then the abbreviation in brackets, then the
+abbreviation alone. The exception follows from [R0024 (readers-stated)](items/R0024.md): what the named
+readers know needs no writing out, and writing it out would slow them down.
+An abbreviation that a document uses only once or twice is better left out.
+
+We trust the booklet "How to write clearly": the European Commission's
+Directorate-General for Translation wrote it for the daily work of its own
+staff, who use it in each of the Union's official
+[natural languages](items/D0012.md), and it says what we would otherwise write
+ourselves.
+
+#### Rationale
+
+An abbreviation that the reader does not know stops the reading. The reader
+has to look it up or guess, and may guess wrong.
+
+#### Examples
+
+- "Trusted Publishing (TP)" at its first use, and "TP" after that, follow the
+  rule.
+- HTTP in a text for developers needs no long form.
+
+### R0031 (technical-term-explained)
+
+We explain a technical term where a document first uses it, or link its explanation.
+
+- `level`: `required`
+- `status`: `active`
+- `addressee`: `change`
+- `applies-when`: The readers the repository names are not from the field the term belongs to.
+- `existing`: `on-touch`
+- `enforced-by`: `review`
+- `principles`: [P0014 (made-for-people)](items/P0014.md)
+- `standards`: [How to write clearly](https://doi.org/10.2782/54318), Hint 9\: Beware of false friends, jargon and abbreviations, section "Avoid or explain jargon", version 2012 edition, ISBN 978-92-79-23855-0
+
+#### Explanation
+
+The condition follows from [R0024 (readers-stated)](items/R0024.md). A text for people of the field uses its
+terms as they are; that is not jargon. A text for other readers explains a
+term at its first use or links its entry in the glossary ([R0009 (term-before-use)](items/R0009.md)).
+
+We trust the booklet "How to write clearly": the European Commission's
+Directorate-General for Translation wrote it for the daily work of its own
+staff, who use it in each of the Union's official
+[natural languages](items/D0012.md), and it says what we would otherwise write
+ourselves.
+
+#### Rationale
+
+A reader who does not know a term stops reading or guesses. Either way, the
+text has failed that reader.
+
+### R0032 (no-idioms)
+
+We use no idioms, slang or culture-specific references.
+
+- `level`: `recommended`
+- `status`: `active`
+- `addressee`: `change`
+- `applies-when`: The text is in English.
+- `existing`: `on-touch`
+- `enforced-by`: `review`
+- `principles`: [P0014 (made-for-people)](items/P0014.md)
+- `standards`: [Write for a global audience](https://developers.google.com/style/translation), read on 2026-12-05
+
+#### Explanation
+
+English is read by many people whose first [natural language](items/D0012.md) is
+another one. An idiom, a joke or a reference to one country's culture is what
+they understand last. False friends need the same care: words that look like
+a word of the reader's own [natural language](items/D0012.md) and mean something else,
+such as "eventually" and the German "eventuell". Hint 9 of the booklet
+[How to write clearly](https://doi.org/10.2782/54318) lists some of them.
+
+We trust Google's page "Write for a global audience": Google writes
+documentation for developers all over the world and wrote the page for that
+work, its style guide is widely used and watched, and the page says what we
+would otherwise write ourselves.
+
+#### Rationale
+
+A reader who does not know an idiom reads it word for word and gets it wrong.
+A translation tool makes the same mistake.
+
+#### Examples
+
+- "Out of the box" and "a ballpark figure" break the rule.
+- "Without any setup" and "a rough estimate" say the same and follow it.
 
 ## What a name says
 

@@ -1,0 +1,30 @@
+name: technical-term-explained
+statement: We explain a technical term where a document first uses it, or link its explanation.
+level: required
+status: active
+addressee: change
+applies-when: |
+  The readers the repository names are not from the field the term belongs to.
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0014
+standards:
+  - title: How to write clearly
+    url: https://doi.org/10.2782/54318
+    part: 'Hint 9: Beware of false friends, jargon and abbreviations, section "Avoid or explain jargon"'
+    version: 2012 edition, ISBN 978-92-79-23855-0
+explanation: |
+  The condition follows from [R0024]. A text for people of the field uses its
+  terms as they are; that is not jargon. A text for other readers explains a
+  term at its first use or links its entry in the glossary ([R0009]).
+
+  We trust the booklet "How to write clearly": the European Commission's
+  Directorate-General for Translation wrote it for the daily work of its own
+  staff, who use it in each of the Union's official
+  [natural languages][D0012], and it says what we would otherwise write
+  ourselves.
+rationale: |
+  A reader who does not know a term stops reading or guesses. Either way, the
+  text has failed that reader.
