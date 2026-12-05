@@ -300,14 +300,17 @@ We write a repository's documentation in the [grammatical person](items/D0014.md
 - `level`: `required`
 - `status`: `active`
 - `addressee`: `change`
+- `except`: A quotation, and text that a tool generates.
 - `existing`: `on-touch`
 - `enforced-by`: `review`
 - `principles`: [P0014 (made-for-people)](items/P0014.md)
 
 #### Explanation
 
-This applies to the documentation of the repository, not to quotations and
-not to text that a tool generates.
+This covers the documentation of the repository: its README, its other
+documents and the documentation comments in its code. The exceptions follow
+from what they are: a quotation keeps its words, and nobody writes what a tool
+generates.
 
 #### Rationale
 
@@ -328,6 +331,7 @@ We start a document with a summary of what it says.
 - `level`: `recommended`
 - `status`: `active`
 - `addressee`: `change`
+- `except`: [User-facing text](items/D0011.md), whose writing follows its users ([R0003 (natural-language-of-the-users)](items/R0003.md)).
 - `existing`: `on-touch`
 - `enforced-by`: `review`
 - `principles`: [P0014 (made-for-people)](items/P0014.md)
@@ -357,6 +361,7 @@ We keep the sentences of a document at 20 words or fewer on average.
 - `level`: `recommended`
 - `status`: `active`
 - `addressee`: `change`
+- `except`: [User-facing text](items/D0011.md), whose writing follows its users ([R0003 (natural-language-of-the-users)](items/R0003.md)).
 - `existing`: `on-touch`
 - `enforced-by`: `review`
 - `principles`: [P0014 (made-for-people)](items/P0014.md)
@@ -387,6 +392,7 @@ We write in the active voice.
 - `level`: `recommended`
 - `status`: `active`
 - `addressee`: `change`
+- `except`: [User-facing text](items/D0011.md), whose writing follows its users ([R0003 (natural-language-of-the-users)](items/R0003.md)).
 - `existing`: `on-touch`
 - `enforced-by`: `review`
 - `principles`: [P0014 (made-for-people)](items/P0014.md)
@@ -422,7 +428,8 @@ We write out an abbreviation where a document first uses it, with the abbreviati
 - `status`: `active`
 - `addressee`: `change`
 - `except`: An abbreviation that the readers the repository names know, such as HTTP for
-  developers.
+  developers. [User-facing text](items/D0011.md), whose writing follows its users
+  ([R0003 (natural-language-of-the-users)](items/R0003.md)).
 - `existing`: `on-touch`
 - `enforced-by`: `review`
 - `principles`: [P0014 (made-for-people)](items/P0014.md)
@@ -460,6 +467,7 @@ We explain a technical term where a document first uses it, or link its explanat
 - `status`: `active`
 - `addressee`: `change`
 - `applies-when`: The readers the repository names are not from the field the term belongs to.
+- `except`: [User-facing text](items/D0011.md), whose writing follows its users ([R0003 (natural-language-of-the-users)](items/R0003.md)).
 - `existing`: `on-touch`
 - `enforced-by`: `review`
 - `principles`: [P0014 (made-for-people)](items/P0014.md)
@@ -490,10 +498,10 @@ We use no idioms, slang or culture-specific references.
 - `status`: `active`
 - `addressee`: `change`
 - `applies-when`: The text is in English.
+- `except`: [User-facing text](items/D0011.md), whose writing follows its users ([R0003 (natural-language-of-the-users)](items/R0003.md)).
 - `existing`: `on-touch`
 - `enforced-by`: `review`
 - `principles`: [P0014 (made-for-people)](items/P0014.md)
-- `standards`: [Write for a global audience](https://developers.google.com/style/translation), read on 2026-12-05
 
 #### Explanation
 
@@ -502,12 +510,9 @@ another one. An idiom, a joke or a reference to one country's culture is what
 they understand last. False friends need the same care: words that look like
 a word of the reader's own [natural language](items/D0012.md) and mean something else,
 such as "eventually" and the German "eventuell". Hint 9 of the booklet
-[How to write clearly](https://doi.org/10.2782/54318) lists some of them.
-
-We trust Google's page "Write for a global audience": Google writes
-documentation for developers all over the world and wrote the page for that
-work, its style guide is widely used and watched, and the page says what we
-would otherwise write ourselves.
+[How to write clearly](https://doi.org/10.2782/54318) lists some of them. For
+further reading, see Google's page
+[Write for a global audience](https://developers.google.com/style/translation).
 
 #### Rationale
 

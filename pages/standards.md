@@ -15,5 +15,3 @@ read where the standard has no versions.
   - [R0029 (active-voice)](items/R0029.md): Hint 8\: Prefer active verbs to passive — and name the agent, version 2012 edition, ISBN 978-92-79-23855-0
   - [R0030 (abbreviation-written-out)](items/R0030.md): Hint 9\: Beware of false friends, jargon and abbreviations, section "Take care with abbreviations", version 2012 edition, ISBN 978-92-79-23855-0
   - [R0031 (technical-term-explained)](items/R0031.md): Hint 9\: Beware of false friends, jargon and abbreviations, section "Avoid or explain jargon", version 2012 edition, ISBN 978-92-79-23855-0
-- [Write for a global audience](https://developers.google.com/style/translation)
-  - [R0032 (no-idioms)](items/R0032.md): read on 2026-12-05

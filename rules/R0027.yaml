@@ -3,6 +3,8 @@ statement: We start a document with a summary of what it says.
 level: recommended
 status: active
 addressee: change
+except: |
+  [User-facing text][D0011], whose writing follows its users ([R0003]).
 existing: on-touch
 enforced-by:
   - review

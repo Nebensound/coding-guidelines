@@ -3,14 +3,18 @@ statement: We write a repository's documentation in the [grammatical person][D00
 level: required
 status: active
 addressee: change
+except: |
+  A quotation, and text that a tool generates.
 existing: on-touch
 enforced-by:
   - review
 principles:
   - P0014
 explanation: |
-  This applies to the documentation of the repository, not to quotations and
-  not to text that a tool generates.
+  This covers the documentation of the repository: its README, its other
+  documents and the documentation comments in its code. The exceptions follow
+  from what they are: a quotation keeps its words, and nobody writes what a tool
+  generates.
 rationale: |
   A sentence in another [grammatical person][D0014] breaks the voice of the
   text. The reader stops to work out who speaks and whom the sentence means.

@@ -5,7 +5,8 @@ status: active
 addressee: change
 except: |
   An abbreviation that the readers the repository names know, such as HTTP for
-  developers.
+  developers. [User-facing text][D0011], whose writing follows its users
+  ([R0003]).
 existing: on-touch
 enforced-by:
   - review

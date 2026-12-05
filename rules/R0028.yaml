@@ -3,6 +3,8 @@ statement: We keep the sentences of a document at 20 words or fewer on average.
 level: recommended
 status: active
 addressee: change
+except: |
+  [User-facing text][D0011], whose writing follows its users ([R0003]).
 existing: on-touch
 enforced-by:
   - review

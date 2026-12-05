@@ -5,6 +5,8 @@ status: active
 addressee: change
 applies-when: |
   The readers the repository names are not from the field the term belongs to.
+except: |
+  [User-facing text][D0011], whose writing follows its users ([R0003]).
 existing: on-touch
 enforced-by:
   - review
