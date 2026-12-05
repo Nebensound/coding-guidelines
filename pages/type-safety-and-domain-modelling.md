@@ -313,6 +313,8 @@ We match an enumeration without a branch that catches every other value.
 - `level`: `required`
 - `status`: `active`
 - `addressee`: `change`
+- `except`: A match on an enumeration that its definition keeps open to further values,
+  where the [programming language](items/D0013.md) requires such a branch.
 - `existing`: `on-touch`
 - `enforced-by`: `review`
 - `principles`: [P0006 (strict-and-early)](items/P0006.md)
@@ -320,7 +322,9 @@ We match an enumeration without a branch that catches every other value.
 #### Explanation
 
 A branch that catches every other value is, in Rust, `_` or a bare name in a
-`match`. Several variants listed in one branch follow the rule.
+`match`. Several variants listed in one branch follow the rule. The exception
+is, for instance, an enumeration of another crate marked `#[non_exhaustive]`
+in Rust, where the compiler asks for the branch.
 
 #### Rationale
 
@@ -561,8 +565,8 @@ We use no dynamic type, unstructured map, unchecked cast or general JSON value i
 
 #### Explanation
 
-A dynamic type is, for instance, `any` in TypeScript or `Any` and `object` in
-Python. A general JavaScript Object Notation (JSON) value is, for instance,
+A dynamic type is, for instance, `any` in TypeScript or `Any` in Python. A
+general JavaScript Object Notation (JSON) value is, for instance,
 `serde_json::Value` in Rust. At a documented open boundary it is what the
 outside hands us, and it is turned into types there ([R0073 (input-validated-at-the-boundary)](items/R0073.md)).
 
