@@ -261,8 +261,8 @@ the readers come first; we recommend it as further reading.
 #### Rationale
 
 A writer who does not know the readers explains too much or too little.
-Readers who know the field wade through what they know, and the others get
-lost.
+Readers who know the field read what they already know, and the others cannot
+follow.
 
 ### R0025 (grammatical-person-stated)
 
