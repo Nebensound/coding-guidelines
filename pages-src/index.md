@@ -15,5 +15,7 @@ Every topic's rules rest on these pages.
 
 These rules apply whatever the [programming language][D0013].
 
+- [Working method](working-method.md): how we go about a change, from what we
+  read before it to when it is finished.
 - [Natural language and naming](natural-language-and-naming.md): which
   [natural language][D0012] we write in, how we write, and how we name things.
