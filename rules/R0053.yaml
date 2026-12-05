@@ -1,5 +1,5 @@
 name: domain-free-of-technology
-statement: We keep the logic of the [problem domain][D0001] free of the types and functions of a transport, a user interface, a framework or a piece of hardware.
+statement: We keep the logic of the [problem domain][D0001] free of the types and functions of transport, storage, user interfaces, frameworks and hardware.
 level: required
 status: active
 addressee: change
@@ -9,11 +9,11 @@ enforced-by:
 principles:
   - P0003
 explanation: |
-  The direction is what counts. The code that speaks HTTP, draws a window or
-  drives a pin may use the modules of the [problem domain][D0001]; those modules
-  use none of its types and functions. A type of a web framework in the
-  signature of a domain function breaks the rule, and so does the handle of a
-  serial port.
+  The direction is what counts. The code that speaks HTTP, reads a database,
+  draws a window or drives a pin may use the modules of the
+  [problem domain][D0001]; those modules use none of its types and functions. A
+  type of a web framework in the signature of a domain function breaks the rule,
+  and so does a database handle.
 rationale: |
   Logic that knows its technology can only be tested with that technology
   running. It has to be rewritten when the technology changes.
