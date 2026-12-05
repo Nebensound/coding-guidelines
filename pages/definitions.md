@@ -66,6 +66,17 @@ package, a binary, a container image, a firmware image or a rendered document.
 
 - `status`: `active`
 
+## Parts of a product
+
+The parts a product is built from.
+
+### D0016 (component)
+
+**component**: A part of a product that is built and shipped by itself, such as a service, a
+library, a command-line tool, a web front end or the firmware of a device.
+
+- `status`: `active`
+
 ## Exceptions
 
 The two things we can set aside on purpose: a tool's finding and a rule.

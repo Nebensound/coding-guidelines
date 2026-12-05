@@ -1,0 +1,27 @@
+name: rust-for-new-components
+statement: We write a new [component][D0016] in Rust.
+level: required
+status: active
+addressee: change
+repositories:
+  - own
+applies-when: |
+  A change starts a new [component][D0016].
+existing: exempt
+enforced-by:
+  - review
+principles:
+  - P0011
+  - P0006
+explanation: |
+  The [programming language][D0013] is chosen for each [component][D0016], not
+  for the repository it lives in. The rule is about code we write ourselves; a
+  maintained tool in another [programming language][D0013] is still the right
+  choice ([P0010]). The rules after this one name the areas where another
+  choice is established.
+rationale: |
+  Rust gives us what the principles ask for without extra machinery: types that
+  carry meaning, errors that cannot be ignored silently, and a program that
+  behaves in production as it did in the test. Every further
+  [programming language][D0013] is one more toolchain, one more set of checks
+  and one more thing every reader has to know.

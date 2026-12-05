@@ -1,0 +1,24 @@
+name: typescript-for-web-front-ends
+statement: We may write a web front end in TypeScript or JavaScript, with HTML and CSS.
+level: permitted
+status: active
+addressee: change
+repositories:
+  - own
+applies-when: |
+  A change starts a new [component][D0016] that runs in a browser and is written
+  in TypeScript or JavaScript.
+overrides:
+  - R0045
+existing: exempt
+enforced-by:
+  - review
+principles:
+  - P0011
+explanation: |
+  What runs in a browser is written in what browsers run. Code of the same
+  product that runs on a server is a [component][D0016] of its own, and [R0045]
+  applies to it.
+rationale: |
+  Browsers run JavaScript. No other choice has the tools, the libraries and the
+  people who know them.

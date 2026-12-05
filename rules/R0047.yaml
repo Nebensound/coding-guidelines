@@ -1,0 +1,25 @@
+name: c-for-target-hardware
+statement: We may write code for target hardware in C or C++ with PlatformIO, or as a configuration of ESPHome.
+level: permitted
+status: active
+addressee: change
+repositories:
+  - own
+applies-when: |
+  A change starts a new [component][D0016] that runs on a microcontroller and is
+  written in C or C++ with PlatformIO or as a configuration of ESPHome.
+overrides:
+  - R0045
+existing: exempt
+enforced-by:
+  - review
+principles:
+  - P0011
+explanation: |
+  The microcontrollers we build for, their software development kits and their
+  libraries are written in C and C++. PlatformIO builds such code and loads it
+  onto the device. ESPHome describes a device as a configuration and generates
+  the code from it.
+rationale: |
+  The platform decides here, which is the reason [P0011] names first. Another
+  choice would mean working without the tools and libraries of the vendor.
