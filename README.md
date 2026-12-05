@@ -301,6 +301,13 @@ the named `version` or, for a document without versions, the document as it
 stood on the day in `accessed`. The `statement` still says in one sentence what
 we do; `standards` says where to look it up.
 
+The `statement`, with `applies-when` and `except`, says what is demanded. The
+adopted part binds as far as it says how to do that, and whatever else it holds
+is further reading. Where the part and the statement differ, the statement
+applies. A rule on the length of sentences that adopts a chapter on clear
+writing, for instance, does not take over what the chapter says about the length
+of a whole document.
+
 A rule adopts only a document that we trust. Such a document saves us work: we
 refer to it instead of writing everything ourselves.
 
