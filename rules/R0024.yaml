@@ -1,0 +1,26 @@
+name: readers-stated
+statement: We state in a repository's contribution rules who its documentation is written for.
+level: required
+status: active
+addressee: repository
+repositories:
+  - own
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0014
+  - P0008
+explanation: |
+  The contribution rules are the file that tells a contributor how to work in
+  the repository, such as `CONTRIBUTING.md` or `AGENTS.md`. There we name the
+  readers and what they already know, for instance "people who plan pipe
+  systems every day" or "developers who call the library". The other rules on
+  how we write follow from that statement: which terms need an explanation
+  ([R0031]) and which abbreviations need writing out ([R0030]). Hint 2 of the
+  booklet [How to write clearly](https://doi.org/10.2782/54318) explains why
+  the readers come first; we recommend it as further reading.
+rationale: |
+  A writer who does not know the readers explains too much or too little.
+  Readers who know the field read what they already know, and the others cannot
+  follow.
