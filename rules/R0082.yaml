@@ -1,0 +1,20 @@
+name: no-rule-restated
+statement: We restate no rule of the coding guidelines in a repository's contribution rules.
+level: required
+status: active
+addressee: repository
+repositories:
+  - own
+existing: on-touch
+enforced-by:
+  - review
+principles:
+  - P0004
+explanation: |
+  The contribution rules hold what is the repository's own: what it adds to the
+  guidelines and where it departs from them. A sentence that says what a rule of
+  the guidelines already says is a copy, even when the words differ.
+rationale: |
+  A copy is right on the day it is written. When the rule changes, the copy
+  stays, and a reader meets two versions without knowing which one holds
+  ([P0004]).
