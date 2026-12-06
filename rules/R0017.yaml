@@ -5,6 +5,7 @@ status: active
 addressee: change
 existing: exempt
 enforced-by:
+  - pipeline/dotenv
   - review
 principles:
   - P0010
@@ -14,6 +15,14 @@ explanation: |
   It is also the set of characters that POSIX gives for the names its own
   utilities use. For further reading, see
   [The Open Group Base Specifications Issue 8, IEEE Std 1003.1-2024, Base Definitions, section 8.1](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap08.html).
+
+  The check
+  [`dotenv` of the central pipeline](https://github.com/Nebensound/pipeline/blob/main/docs/tool.md#the-example-of-an-environment-file)
+  holds the names in an example of an environment file (`.env.example`,
+  `.env.sample`, `.env.template`) to this rule; a variable that no example names
+  stays with review. An older name in another form is allowed in such a file one
+  by one, by the comment `# nebensound:allow(R0017) <reason>` on the line above
+  it.
 rationale: |
   A name with other characters cannot be set in every shell, and a name in
   another case is a different variable. `DATABASE_URL` and `databaseUrl` can
