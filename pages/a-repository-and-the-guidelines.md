@@ -17,6 +17,7 @@ We link the coding guidelines from the README of a repository.
 - `status`: `active`
 - `addressee`: `repository`
 - `repositories`: `own`
+- `except`: The repository of the coding guidelines itself.
 - `existing`: `required`
 - `enforced-by`: `pipeline/phase-0`, `review`
 - `principles`: [P0008 (explicit-and-defaults)](items/P0008.md), [P0014 (made-for-people)](items/P0014.md)
@@ -26,9 +27,7 @@ We link the coding guidelines from the README of a repository.
 The link points to these guidelines, at
 `https://github.com/Nebensound/coding-guidelines` or a page below it. A good
 place for it is where the README speaks to whoever wants to contribute. The
-pipeline's phase 0 warns when the README holds no such link. In the
-repository of the guidelines itself, the README is part of the guidelines, so
-it needs no link to itself.
+pipeline's phase 0 warns when the README holds no such link.
 
 ### Rationale
 
@@ -43,6 +42,7 @@ We link the coding guidelines from the contribution rules of a repository.
 - `status`: `active`
 - `addressee`: `repository`
 - `repositories`: `own`
+- `except`: The repository of the coding guidelines itself.
 - `existing`: `required`
 - `enforced-by`: `pipeline/phase-0`, `review`
 - `principles`: [P0008 (explicit-and-defaults)](items/P0008.md), [P0014 (made-for-people)](items/P0014.md)
@@ -52,8 +52,7 @@ We link the coding guidelines from the contribution rules of a repository.
 The contribution rules are the file that tells whoever changes the repository
 how to work in it (`AGENTS.md`). A good place for the link is near its start,
 before the repository's own rules. The pipeline's phase 0 warns when it is
-missing. In the repository of the guidelines itself, the contribution rules
-are part of the guidelines, so they need no link to themselves.
+missing.
 
 ### Rationale
 
