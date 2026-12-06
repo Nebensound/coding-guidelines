@@ -1,0 +1,24 @@
+name: readme-links-the-guidelines
+statement: We link the coding guidelines from the README of a repository.
+level: required
+status: active
+addressee: repository
+repositories:
+  - own
+existing: required
+enforced-by:
+  - pipeline/phase-0
+  - review
+principles:
+  - P0008
+  - P0014
+explanation: |
+  The link points to these guidelines, at
+  `https://github.com/Nebensound/coding-guidelines` or a page below it. A good
+  place for it is where the README speaks to whoever wants to contribute. The
+  pipeline's phase 0 warns when the README holds no such link. In the
+  repository of the guidelines itself, the README is part of the guidelines, so
+  it needs no link to itself.
+rationale: |
+  The README is where a person starts. Somebody who never opens the
+  contribution rules still learns that general rules exist and where they are.

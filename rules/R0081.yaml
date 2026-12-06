@@ -1,0 +1,23 @@
+name: contribution-rules-link-the-guidelines
+statement: We link the coding guidelines from the contribution rules of a repository.
+level: required
+status: active
+addressee: repository
+repositories:
+  - own
+existing: required
+enforced-by:
+  - pipeline/phase-0
+  - review
+principles:
+  - P0008
+  - P0014
+explanation: |
+  The contribution rules are the file that tells whoever changes the repository
+  how to work in it (`AGENTS.md`). A good place for the link is near its start,
+  before the repository's own rules. The pipeline's phase 0 warns when it is
+  missing. In the repository of the guidelines itself, the contribution rules
+  are part of the guidelines, so they need no link to themselves.
+rationale: |
+  An agent or a person who reads only this file otherwise takes the repository's
+  own rules for all the rules there are.

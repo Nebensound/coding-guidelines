@@ -29,3 +29,5 @@ These rules apply whatever the [programming language](items/D0013.md).
   [natural language](items/D0012.md) we write in, how we write, and how we name things.
 - [Comments in code](comments-in-code.md): what a comment in code says and what
   it leaves out.
+- [A repository and the guidelines](a-repository-and-the-guidelines.md): how a
+  repository refers to these guidelines.
