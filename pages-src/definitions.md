@@ -57,3 +57,9 @@ the two we mean.
 What a product shows or sends to the people who use it.
 
 <!-- item: D0011 -->
+
+## How a text speaks
+
+How a text refers to its writer and to its reader.
+
+<!-- item: D0014 -->

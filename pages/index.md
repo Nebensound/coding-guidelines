@@ -18,4 +18,4 @@ Every topic's rules rest on these pages.
 These rules apply whatever the [programming language](items/D0013.md).
 
 - [Natural language and naming](natural-language-and-naming.md): which
-  [natural language](items/D0012.md) we write in, and how we name things.
+  [natural language](items/D0012.md) we write in, how we write, and how we name things.

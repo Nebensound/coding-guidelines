@@ -136,3 +136,15 @@ people who build or operate the product, such as comments, logs and technical
 error messages, is not user-facing text.
 
 - `status`: `active`
+
+## How a text speaks
+
+How a text refers to its writer and to its reader.
+
+### D0014 (grammatical-person)
+
+**grammatical person**: Who a text speaks as and whom it addresses: the first person ("we"), the
+second person ("you"), or the third person, which names neither the writer
+nor the reader.
+
+- `status`: `active`
