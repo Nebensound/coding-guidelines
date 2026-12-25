@@ -1,0 +1,20 @@
+name: only-what-the-task-needs
+statement: We change only what the task asks for and what it needs to be complete.
+level: required
+status: active
+addressee: change
+existing: exempt
+enforced-by:
+  - review
+principles:
+  - P0002
+  - P0009
+explanation: |
+  What a task needs to be complete is what [R0039] lists. Improving what the
+  change touches anyway belongs to it ([P0001]). What we notice beside it, such
+  as a fault somewhere else or a clean-up that is due, becomes a change of its
+  own.
+rationale: |
+  Review looks for what the task asked for, so a part that nobody asked for gets
+  little attention there. It also adds to what can break and makes the history
+  hard to follow.

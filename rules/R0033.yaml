@@ -1,0 +1,19 @@
+name: read-before-changing
+statement: We read the specification, the code, the tests and the configuration that a change touches before we make it.
+level: required
+status: active
+addressee: change
+existing: exempt
+enforced-by:
+  - review
+principles:
+  - P0001
+  - P0015
+explanation: |
+  The code alone does not say what the [problem domain][D0001] needs. Where the
+  specification and the code differ, the specification says what was meant;
+  where it says nothing, [R0034] applies.
+rationale: |
+  A change made without reading repeats a mistake that is already there,
+  contradicts a decision that was made, or breaks a case that only a test or a
+  setting shows. Each of these is found late, in review or in use.
